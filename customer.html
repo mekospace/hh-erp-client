@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>客户自助下单门户 · 使用指南与在线体验</title>
+<meta name="description" content="专属客户自助下单平台在线体验：24小时查有效报价、一键下单、透明跟踪Backlog交期、按需申请发货与月度对账，省去反复微信沟通。" />
+<style>
+:root {
+  --bg: #060913;
+  --bg2: #0b1024;
+  --panel: rgba(255, 255, 255, 0.035);
+  --panel2: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #eef2ff;
+  --muted: #9aa8c7;
+  --dim: #6b789b;
+  --blue: #5b8cff;
+  --cyan: #35e6ff;
+  --purple: #a06bff;
+  --gold: #ffc857;
+  --green: #2ee6a8;
+  --red: #ff6b81;
+  --grad: linear-gradient(120deg, #5b8cff 0%, #35e6ff 45%, #a06bff 100%);
+  --hero-grad: linear-gradient(100deg, #ffffff 0%, #35e6ff 38%, #ffc857 72%, #ff6b81 100%);
+  --maxw: 1180px;
+  --ant-blue: #1677ff;
+  --ant-blue-hover: #4096ff;
+  --ant-bg: #f5f7fa;
+  --ant-text: #1f2937;
+  --ant-muted: #6b7280;
+  --ant-border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 42% at 12% 8%, rgba(91, 140, 255, 0.20), transparent 65%),
+    radial-gradient(50% 40% at 88% 12%, rgba(160, 107, 255, 0.16), transparent 62%),
+    radial-gradient(45% 40% at 50% 92%, rgba(53, 230, 255, 0.10), transparent 65%),
+    linear-gradient(180deg, #070b18 0%, #060913 60%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.35;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
+}
+
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--grad);
+  box-shadow: 0 0 14px rgba(91, 140, 255, 0.8);
+  z-index: 200;
+  transition: width 0.08s linear;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+section {
+  padding: 94px 0;
+  position: relative;
+}
+section + section {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Top Navbar (generous desktop typography matching user feedback) */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  height: 76px;
+  background: rgba(6, 9, 19, 0.80);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #35e6ff 0%, #5b8cff 52%, #a06bff 100%);
+  box-shadow: 0 0 20px rgba(53, 230, 255, 0.35);
+  display: grid;
+  place-items: center;
+}
+.brand-text {
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-text .accent {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.brand-pill {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cyan);
+  background: rgba(53, 230, 255, 0.12);
+  border: 1px solid rgba(53, 230, 255, 0.3);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-links a {
+  color: #cbd5f0;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  transition: color 0.18s;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: #ffffff; }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-actions .btn-primary {
+  font-size: 15px;
+  padding: 10px 20px;
+}
+.menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-drawer {
+  display: none;
+  position: fixed;
+  top: 76px;
+  left: 0;
+  right: 0;
+  background: rgba(9, 14, 30, 0.96);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px 20px;
+  z-index: 140;
+  flex-direction: column;
+  gap: 6px;
+}
+.m-drawer.open { display: flex; }
+.m-drawer a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.03);
+}
+.m-drawer a:hover { background: rgba(91, 140, 255, 0.14); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 11px;
+  padding: 11px 20px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+  font-family: inherit;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: var(--grad);
+  color: #06101f;
+  box-shadow: 0 8px 24px rgba(91, 140, 255, 0.32);
+}
+.btn-primary:hover { box-shadow: 0 12px 30px rgba(53, 230, 255, 0.42); }
+.btn-gold {
+  background: linear-gradient(120deg, #ffd97a 0%, #ffb733 100%);
+  color: #06101f;
+  box-shadow: 0 8px 22px rgba(255, 200, 87, 0.25);
+}
+.btn-ghost {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-strong);
+}
+.btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 9px; }
+
+/* Eyebrow & Headings */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  margin-bottom: 14px;
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad);
+}
+h1.hero-title {
+  margin: 0 0 16px;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.14;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.hero-title .g {
+  background: var(--hero-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-sub {
+  margin: 0 0 34px;
+  max-width: 740px;
+  color: var(--muted);
+  font-size: 16.5px;
+}
+.sec-title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3.6vw, 40px);
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+}
+.sec-title .g {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sec-lead {
+  margin: 0 0 36px;
+  max-width: 740px;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+/* Hero */
+.hero { padding: 126px 0 72px; }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 18px;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green);
+  background: rgba(46, 230, 168, 0.1);
+  border: 1px solid rgba(46, 230, 168, 0.28);
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.3); }
+}
+
+/* 4-Card Gradient Grid */
+.four {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 12px;
+}
+.four a.card4 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 186px;
+  padding: 22px 22px 20px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: #06101f;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.four a.card4:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+}
+.four a.card4::after {
+  content: "";
+  position: absolute;
+  right: -24px;
+  bottom: -24px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+.c1 { background: linear-gradient(145deg, #7af0ff 0%, #2f7bff 100%); }
+.c2 { background: linear-gradient(145deg, #ffe08a 0%, #ff8a3d 100%); }
+.c3 { background: linear-gradient(145deg, #9dffd2 0%, #12c48a 100%); }
+.c4 { background: linear-gradient(145deg, #ff9ad5 0%, #a06bff 55%, #5b8cff 100%); }
+.card4 .idx {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  opacity: 0.85;
+}
+.card4 .lbl {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.25;
+  margin-top: 18px;
+}
+.card4 .sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+
+.hero-cta-row {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.hero-stats {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.stat-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.stat-box .num {
+  font-size: 24px;
+  font-weight: 900;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.stat-box .desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* Section 1: Customer Benefits */
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.b-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 22px 20px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.b-card:hover {
+  border-color: rgba(53, 230, 255, 0.35);
+  transform: translateY(-2px);
+}
+.b-card .b-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: rgba(53, 230, 255, 0.12);
+  border: 1px solid rgba(53, 230, 255, 0.26);
+  margin-bottom: 14px;
+}
+.b-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.b-card p {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--muted);
+}
+
+.cmp-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow-x: auto;
+}
+table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+table.cmp th, table.cmp td {
+  padding: 15px 18px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 14px;
+}
+table.cmp th {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 800;
+  color: var(--text);
+}
+table.cmp th.hl { color: var(--cyan); }
+table.cmp tr:last-child td { border-bottom: none; }
+table.cmp td.col-dim { color: var(--text); font-weight: 700; width: 150px; }
+table.cmp td.col-old { color: var(--dim); }
+table.cmp td.col-new { color: #dcfce7; }
+
+/* Section 2: 7-Step Customer Guide */
+.flow-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.flow-node {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px 12px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.flow-node:hover {
+  border-color: rgba(53, 230, 255, 0.45);
+  background: rgba(91, 140, 255, 0.08);
+  transform: translateY(-2px);
+}
+.flow-node.active {
+  background: linear-gradient(145deg, rgba(91, 140, 255, 0.22), rgba(53, 230, 255, 0.10));
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px rgba(53, 230, 255, 0.35), 0 10px 26px rgba(53, 230, 255, 0.14);
+}
+.flow-node .seq {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--cyan);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flow-node .opt {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 200, 87, 0.16);
+  color: var(--gold);
+  border: 1px solid rgba(255, 200, 87, 0.3);
+}
+.flow-node .title { font-size: 15px; font-weight: 800; margin-top: 6px; }
+.flow-node .tip { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+.flow-detail-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  padding: 26px 28px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.fd-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.fd-title {
+  font-size: 22px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fd-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: #06101f;
+  background: var(--grad);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.fd-purpose { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
+.fd-list-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.fd-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.fd-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text);
+}
+.fd-steps li .n {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: rgba(53, 230, 255, 0.16);
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.fd-side { display: flex; flex-direction: column; gap: 14px; }
+.fd-box {
+  background: rgba(6, 9, 19, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.fd-box.gain-box {
+  border-color: rgba(46, 230, 168, 0.3);
+  background: rgba(46, 230, 168, 0.06);
+}
+.fd-box.tip-box {
+  border-color: rgba(255, 200, 87, 0.28);
+  background: rgba(255, 200, 87, 0.05);
+}
+.fd-box h4 {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fd-box.gain-box h4 { color: var(--green); }
+.fd-box.tip-box h4 { color: var(--gold); }
+.fd-box p, .fd-box li {
+  margin: 0;
+  font-size: 13.2px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.fd-box ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Section 3: Interactive Client Portal Practice Sandbox */
+.sim-intro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sim-tips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-chip {
+  font-size: 12.5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(91, 140, 255, 0.12);
+  border: 1px solid rgba(91, 140, 255, 0.28);
+  color: #cfe0ff;
+}
+.browser-shell {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(53, 230, 255, 0.12);
+  background: #0d1324;
+}
+.browser-bar {
+  height: 44px;
+  padding: 0 16px;
+  background: #10172b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dots { display: flex; gap: 7px; }
+.dots span { width: 11px; height: 11px; border-radius: 50%; }
+.dots .r { background: #ff5f57; }
+.dots .y { background: #febc2e; }
+.dots .g { background: #28c840; }
+.url-bar {
+  flex: 1;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.url-bar .lock { color: var(--green); }
+.sim-reset-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.sim-reset-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+.portal-app {
+  background: var(--ant-bg);
+  color: var(--ant-text);
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.portal-topbar {
+  height: 52px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--ant-border);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.portal-company {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #111827;
+  min-width: 0;
+  white-space: nowrap;
+}
+.portal-chip-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #e6f4ff;
+  color: var(--ant-blue);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.portal-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #374151;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.portal-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1677ff;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.portal-body { flex: 1; display: flex; min-height: 568px; }
+.portal-sidebar {
+  width: 186px;
+  background: #ffffff;
+  border-right: 1px solid var(--ant-border);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.portal-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #374151;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+.portal-nav-item:hover { background: #f3f4f6; }
+.portal-nav-item.active { background: #e6f4ff; color: var(--ant-blue); font-weight: 700; }
+.portal-nav-item .left { display: flex; align-items: center; gap: 8px; }
+.portal-nav-badge {
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-weight: 600;
+}
+.portal-nav-item.active .portal-nav-badge { background: #bae0ff; color: #0958d9; }
+.portal-mobile-tabs {
+  display: none;
+  background: #fff;
+  border-bottom: 1px solid var(--ant-border);
+  padding: 8px 12px;
+  overflow-x: auto;
+  gap: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+.portal-mobile-tabs button {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #374151;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.portal-mobile-tabs button.active {
+  background: var(--ant-blue);
+  color: #fff;
+  border-color: var(--ant-blue);
+}
+
+.portal-main { flex: 1; padding: 18px 20px; overflow-x: auto; min-width: 0; }
+.p-card {
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid var(--ant-border);
+  padding: 16px 18px;
+}
+.p-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.p-toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.p-title { font-size: 16px; font-weight: 700; color: #111827; margin: 0; }
+.p-sub { font-size: 12.5px; color: var(--ant-muted); }
+.p-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #374151;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.p-btn:hover { border-color: var(--ant-blue); color: var(--ant-blue); }
+.p-btn-primary { background: var(--ant-blue); border-color: var(--ant-blue); color: #fff; }
+.p-btn-primary:hover { background: var(--ant-blue-hover); border-color: var(--ant-blue-hover); color: #fff; }
+.p-btn-link { border: none; background: transparent; color: var(--ant-blue); padding: 2px 6px; font-weight: 600; }
+.p-btn-link:hover { text-decoration: underline; }
+.p-btn-xs { padding: 3px 9px; font-size: 12px; }
+
+.p-pills {
+  display: inline-flex;
+  background: #f3f4f6;
+  border-radius: 7px;
+  padding: 3px;
+  gap: 2px;
+}
+.p-pills button {
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.p-pills button.active {
+  background: #fff;
+  color: var(--ant-blue);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.p-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+}
+table.p-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  background: #fff;
+  min-width: 720px;
+}
+table.p-table.backlog-table { min-width: 1120px; }
+table.p-table th {
+  background: #fafafa;
+  color: #374151;
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid #eceef2;
+  white-space: nowrap;
+}
+table.p-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid #f2f4f7;
+  color: #1f2937;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.p-table tr:last-child td { border-bottom: none; }
+table.p-table tr:hover td { background: #f8fbff; }
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tag-green { background: #f6ffed; color: #389e0d; border: 1px solid #b7eb8f; }
+.tag-blue { background: #e6f4ff; color: #0958d9; border: 1px solid #91caff; }
+.tag-orange { background: #fff7e6; color: #d46b08; border: 1px solid #ffd591; }
+.tag-red { background: #fff1f0; color: #cf1322; border: 1px solid #ffa39e; }
+.tag-gray { background: #f5f5f5; color: #595959; border: 1px solid #d9d9d9; }
+
+.p-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.p-kpi {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 11px 13px;
+}
+.p-kpi .k { font-size: 11.5px; color: #6b7280; }
+.p-kpi .v { font-size: 18px; font-weight: 800; color: #111827; margin-top: 2px; }
+.p-kpi .v.blue { color: var(--ant-blue); }
+.p-kpi .v.red { color: #cf1322; }
+.p-kpi .v.green { color: #15803d; }
+
+.sim-home-timeline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 20px 10px 18px;
+  position: relative;
+  overflow-x: auto;
+}
+.sim-home-timeline::before {
+  content: "";
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 50%;
+  height: 2px;
+  background: #e5e7eb;
+  z-index: 0;
+}
+.sim-step-btn {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 11px;
+  min-width: 104px;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  transition: all 0.16s;
+}
+.sim-step-btn:hover { border-color: var(--ant-blue); transform: translateY(-2px); }
+.sim-step-btn.active {
+  border-color: var(--ant-blue);
+  background: #e6f4ff;
+  box-shadow: 0 4px 12px rgba(22, 119, 255, 0.16);
+}
+.sim-step-btn .s { font-size: 14px; font-weight: 800; color: var(--ant-blue); }
+.sim-step-btn .t { font-size: 12.5px; font-weight: 700; color: #111827; margin-top: 2px; }
+.sim-step-btn .d { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+.sim-home-guide {
+  margin-top: 12px;
+  border: 1px solid #dbeafe;
+  background: #f8fbff;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+/* Modal */
+.p-modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 19, 0.68);
+  backdrop-filter: blur(4px);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.p-modal-mask.open { display: flex; }
+.p-modal {
+  width: 100%;
+  max-width: 760px;
+  max-height: 88vh;
+  background: #fff;
+  color: #1f2937;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.p-modal-hd {
+  padding: 14px 20px;
+  border-bottom: 1px solid #eceef2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+}
+.p-modal-close {
+  border: none;
+  background: #f3f4f6;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #4b5563;
+}
+.p-modal-bd { padding: 18px 20px; overflow-y: auto; font-size: 13px; }
+.p-modal-ft {
+  padding: 12px 20px;
+  border-top: 1px solid #eceef2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: #fafafa;
+}
+.p-section-bar {
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  margin-bottom: 12px;
+}
+.p-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.p-field label { display: block; font-size: 12px; color: #4b5563; margin-bottom: 4px; font-weight: 600; }
+.p-field input, .p-field select {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+.p-field input:focus, .p-field select:focus { border-color: var(--ant-blue); }
+.p-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+}
+.p-meta-grid span.k { color: #6b7280; }
+.p-meta-grid span.v { color: #111827; font-weight: 600; }
+
+.toast {
+  position: fixed;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  background: #0f172a;
+  color: #fff;
+  border: 1px solid rgba(53, 230, 255, 0.45);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  z-index: 400;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Section 4: Auto-Play Customer Order Journey */
+.journey-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 20px;
+  align-items: stretch;
+}
+.journey-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+.journey-panel-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.journey-panel-hd .t { font-size: 15px; font-weight: 800; }
+.journey-panel-hd .s { font-size: 12px; color: var(--cyan); font-weight: 700; }
+.journey-feed { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.journey-item {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  opacity: 0.34;
+  transform: translateY(4px);
+  transition: all 0.35s ease;
+}
+.journey-item.done {
+  opacity: 0.9;
+  transform: translateY(0);
+  border-color: rgba(46, 230, 168, 0.28);
+}
+.journey-item.active {
+  opacity: 1;
+  transform: translateY(0);
+  background: rgba(91, 140, 255, 0.14);
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(53, 230, 255, 0.16);
+}
+.journey-item .row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.8px;
+  font-weight: 800;
+}
+.journey-item .row2 { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+.order-card-mirror {
+  background: #f4f6f8;
+  color: #1f2937;
+  border-radius: 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.order-card-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.order-card-hd .title { font-size: 15px; font-weight: 800; color: #0f172a; }
+.mirror-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.m-field {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 9px 11px;
+  transition: all 0.3s;
+}
+.m-field.flash {
+  border-color: #1677ff;
+  background: #e6f4ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.18);
+}
+.m-field .k { font-size: 11px; color: #6b7280; }
+.m-field .v { font-size: 13px; font-weight: 700; color: #111827; margin-top: 2px; min-height: 19px; }
+
+/* Section 5: FAQ */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.faq-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 22px;
+}
+.faq-card h4 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.faq-card h4 .q {
+  color: var(--cyan);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.faq-card p {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* CTA */
+.cta-box {
+  background: linear-gradient(135deg, rgba(91, 140, 255, 0.18), rgba(53, 230, 255, 0.10) 50%, rgba(160, 107, 255, 0.18));
+  border: 1px solid rgba(53, 230, 255, 0.3);
+  border-radius: 26px;
+  padding: 46px 36px;
+  text-align: center;
+}
+.cta-box h2 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 36px); font-weight: 900; }
+.cta-box p { margin: 0 auto 26px; max-width: 640px; color: var(--muted); font-size: 15px; }
+.cta-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+footer {
+  padding: 30px 0 46px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--dim);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* Bottom Sheet */
+.sheet-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  z-index: 350;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet-mask.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  background: #101827;
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 22px 28px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.sheet-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.sheet-hd h3 { margin: 0; font-size: 18px; font-weight: 800; }
+.sheet-close {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .four { grid-template-columns: repeat(2, 1fr); }
+  .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+  .flow-strip { grid-template-columns: repeat(4, 1fr); }
+  .flow-detail-card, .journey-wrap { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 820px) {
+  .nav-links, .nav-actions .hide-m { display: none; }
+  .menu-btn { display: inline-flex; }
+  .nav { height: 64px; }
+  .m-drawer { top: 64px; }
+  .brand-icon { width: 34px; height: 34px; }
+  .brand-text { font-size: 17.5px; }
+  .brand-pill { font-size: 11.5px; padding: 2px 8px; }
+  .wrap { padding: 0 16px; }
+  .nav-inner { padding: 0 16px; }
+  section { padding: 64px 0; }
+  .hero { padding: 94px 0 48px; }
+  .four { gap: 12px; }
+  .four a.card4 { min-height: 138px; padding: 16px; border-radius: 18px; }
+  .card4 .idx { font-size: 32px; }
+  .card4 .lbl { font-size: 16px; margin-top: 10px; }
+  .card4 .sub { font-size: 11.5px; }
+  .benefit-grid, .faq-grid { grid-template-columns: 1fr; }
+  .flow-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .flow-detail-card { padding: 18px 16px; }
+  .portal-sidebar { display: none; }
+  .portal-mobile-tabs { display: flex; }
+  .portal-topbar { height: auto; min-height: 48px; padding: 8px 12px; }
+  .portal-topbar .hide-m { display: none !important; }
+  .portal-company { font-size: 14px; }
+  .portal-main { padding: 12px; }
+  .sim-home-guide-grid { grid-template-columns: 1fr !important; }
+  .p-kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .p-form-grid, .p-meta-grid, .mirror-grid { grid-template-columns: 1fr; }
+  .url-bar { display: none; }
+  .cta-box { padding: 30px 18px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="toast" class="toast"></div>
+
+<!-- Top Navigation -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <rect x="5" y="5" width="14" height="14" rx="3" stroke="#ffffff" stroke-width="2.2"/>
+          <path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span>客户自助</span><span class="accent">下单门户</span>
+        <span class="brand-pill">使用指南</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#benefits">为您省什么事</a>
+      <a href="#workflow">7 步上手指南</a>
+      <a href="#simulator">在线模拟体验</a>
+      <a href="#journey">下单过程演示</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary hide-m" href="#simulator">立即体验下单</a>
+      <button class="menu-btn" id="menuBtn" aria-label="打开菜单">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="m-drawer" id="mDrawer">
+  <a href="#benefits">01 · 使用客户端为您带来哪些便利</a>
+  <a href="#workflow">02 · 7 步快速上手指南</a>
+  <a href="#simulator">03 · 客户端在线模拟练习</a>
+  <a href="#journey">04 · 一笔订单的省心之旅</a>
+  <a href="#faq">05 · 客户常见问题 FAQ</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-meta">
+      <div class="eyebrow" style="margin-bottom:0;">CLIENT PORTAL · 专属在线服务门户</div>
+      <span class="live-badge"><span class="live-dot"></span>免装软件 · 浏览器即开即用 · 手机 / 电脑均可体验</span>
+    </div>
+
+    <h1 class="hero-title">
+      您的专属在线下单工作台，<br /><span class="g">查价、下单、盯交期、对账更省心</span>
+    </h1>
+    <p class="hero-sub">
+      告别在微信群里翻聊天记录、反复催问交期、到处找旧报价单和对账表格。
+      开通您的专属客户端账号后，从报备、申样、询价下单到发货签收与月结对账，<strong>随时随地自助查询与办理，每一笔进度清清楚楚。</strong>
+    </p>
+
+    <!-- 4 Customer Benefit Cards -->
+    <div class="four">
+      <a class="card4 c1" href="#simulator" onclick="openSimModule('quote')">
+        <div class="idx">01</div>
+        <div>
+          <div class="lbl">随时查价 · 一键下单</div>
+          <div class="sub">有效报价与截止日期清晰可见，直接勾选下单不抄错</div>
+        </div>
+      </a>
+      <a class="card4 c2" href="#simulator" onclick="openSimModule('backlog')">
+        <div class="idx">02</div>
+        <div>
+          <div class="lbl">交期透明 · 随时可查</div>
+          <div class="sub">未发数量、确认交期一目了然，窗口内支持在线调期</div>
+        </div>
+      </a>
+      <a class="card4 c3" href="#simulator" onclick="openSimModule('ship')">
+        <div class="idx">03</div>
+        <div>
+          <div class="lbl">按需拉货 · 物流直达</div>
+          <div class="sub">随时在线发起发货申请，快递单号同步可见、拍照传回签</div>
+        </div>
+      </a>
+      <a class="card4 c4" href="#simulator" onclick="openSimModule('stmt')">
+        <div class="idx">04</div>
+        <div>
+          <div class="lbl">账单归档 · 对账超快</div>
+          <div class="sub">月度对账 PDF 一键下载核对，盖章扫描直接线上回传</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="hero-cta-row">
+      <a class="btn btn-primary" href="#simulator">先模拟体验一下客户端 ↓</a>
+      <a class="btn btn-ghost" href="#workflow">3 分钟看懂 7 步怎么用</a>
+      <button class="btn btn-ghost" onclick="openSheet()">如何开通我的专属账号？</button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="num">24 小时</div>
+        <div class="desc">随时登录查价、查交期、下订单，不用等回复</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">3 分钟上手</div>
+        <div class="desc">首页自带向导式流程图，点哪步教哪步</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">0 翻聊天记录</div>
+        <div class="desc">历史报价、合同、快递单号、对账单永久集中留存</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">100% 专属保密</div>
+        <div class="desc">一客一独立账号，仅您本人/本司可见往来数据</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: CUSTOMER BENEFITS & COMPARISON -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="eyebrow">01 · DESIGNED FOR YOU</div>
+    <h2 class="sec-title">用客户端向我们下单，<span class="g">能为您省下多少麻烦？</span></h2>
+    <p class="sec-lead">
+      无论是采购同事日常下单跟交期，还是财务同事月底核对往来账单，客户端都把最耗时、最容易出错的环节变成了“点两下就能办完”。
+    </p>
+
+    <div class="benefit-grid">
+      <div class="b-card">
+        <div class="b-ico">⚡</div>
+        <h3>不用反复问价，下单不怕填错</h3>
+        <p>所有审批通过的报价和有效期都集中列在「询价单」里。下单时直接从有效报价中勾选型号，自动带出准确单价与含税总价，省去手抄，不会因填错价被退回耽误交期。</p>
+      </div>
+      <div class="b-card">
+        <div class="b-ico">📅</div>
+        <h3>交期进度全透明，心里随时有底</h3>
+        <p>在「Backlog」里一眼看到每个型号还剩多少未发货、最初要的日期与最新确认交期分别是什么时候，不用每天发微信追问进度，合理窗口内还能直接在线调整要求交期。</p>
+      </div>
+      <div class="b-card">
+        <div class="b-ico">📦</div>
+        <h3>样品与大货发货，物流单号在线查</h3>
+        <p>申请样品自动带出已报备客户的地址，不用每次重填；大货按您的生产节奏随时在线提交发货申请，寄出后快递单号直接显示在列表里，收货拍照上传回签即可。</p>
+      </div>
+      <div class="b-card">
+        <div class="b-ico">📑</div>
+        <h3>月底对账不用翻微信和邮件</h3>
+        <p>每月对账单按期间整齐归档，一键下载清晰版式 PDF 核对明细，盖章后直接线上回传双章件。往期账单随时可下载复查，财务审计和报销极省心。</p>
+      </div>
+      <div class="b-card">
+        <div class="b-ico">🛡️</div>
+        <h3>终端项目先报备，合作权益有留痕</h3>
+        <p>经销商在线提交终端客户报备，提交时间、审核结果清清楚楚留档，后续为该客户申请样品和下单直接关联，沟通更顺畅、权益更有保障。</p>
+      </div>
+      <div class="b-card">
+        <div class="b-ico">🤝</div>
+        <h3>同事请假或交接，业务零断档</h3>
+        <p>所有报价、合同文档、交期变更记录、发货回签和历史对账单都沉淀在您公司的专属门户中，不再散落在个人微信里，团队协作与岗位交接一秒上手。</p>
+      </div>
+    </div>
+
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>日常采购场景</th>
+            <th>以前：微信 / 邮件 / Excel 沟通</th>
+            <th class="hl">现在：使用客户自助门户</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-dim">查历史报价</td>
+            <td class="col-old">翻半天微信聊天记录，不确定价格有没有过期</td>
+            <td class="col-new">「询价单」集中查看，核准单价与有效期一目了然</td>
+          </tr>
+          <tr>
+            <td class="col-dim">下采购订单</td>
+            <td class="col-old">手动填 Excel / 做 PDF 再发微信，容易敲错型号或单价</td>
+            <td class="col-new">从有效报价一键勾选，自动算税额与总价，30 秒完成下单</td>
+          </tr>
+          <tr>
+            <td class="col-dim">盯货期 / 改交期</td>
+            <td class="col-old">频繁微信问“这批货什么时候能发？”，变更靠口头约定</td>
+            <td class="col-new">「Backlog」实时看未发数量与四维交期，窗口内自助调期并留痕</td>
+          </tr>
+          <tr>
+            <td class="col-dim">申请发货与签收</td>
+            <td class="col-old">微信留言通知拉货，纸质回签单容易弄丢、补签很麻烦</td>
+            <td class="col-new">在线按需发起发货申请，收货后手机拍照/PDF 一键传回签单</td>
+          </tr>
+          <tr>
+            <td class="col-dim">月底对账</td>
+            <td class="col-old">邮件附件来回发多版表格，双章扫描件到处找</td>
+            <td class="col-new">一键下载标准对账 PDF，盖章后线上回传双章件，随时可查历史账单</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: 7-STEP ONBOARDING GUIDE -->
+<section id="workflow">
+  <div class="wrap">
+    <div class="eyebrow">02 · 7-STEP QUICK GUIDE</div>
+    <h2 class="sec-title">第一次用也不怕，<span class="g">7 步看懂全部操作</span></h2>
+    <p class="sec-lead">
+      客户端界面非常简洁，首页本身就内置了流程导航。点击下面任意一步，提前熟悉您平时最常用的操作方式（如果不需送样，第 2 步可直接跳过）。
+    </p>
+
+    <div class="flow-strip" id="flowStrip"></div>
+    <div class="flow-detail-card" id="flowDetailCard"></div>
+  </div>
+</section>
+
+<!-- SECTION 3: INTERACTIVE CLIENT PORTAL SANDBOX -->
+<section id="simulator">
+  <div class="wrap">
+    <div class="eyebrow">03 · TRY IT YOURSELF</div>
+    <h2 class="sec-title">现在就能亲自点一点，<span class="g">1:1 在线模拟练习</span></h2>
+    <p class="sec-lead">
+      下面为您准备了可直接操作的模拟客户端（页面中公司名称、手机号等均为脱敏模拟数据）。
+      您可以放心地切换左侧菜单，亲自试一遍<strong>查报价、一键下采购单、调整 Backlog 交期、申请发货与下载对账单</strong>！
+    </p>
+
+    <div class="sim-intro-bar">
+      <div class="sim-tips">
+        <span class="sim-chip">试试点：询价单号 → 预览核准单价</span>
+        <span class="sim-chip">试试点：从有效询价直接下采购单</span>
+        <span class="sim-chip">试试点：Backlog 在线调整要求交期</span>
+        <span class="sim-chip">试试点：下载对账单 PDF &amp; 上传双章件</span>
+      </div>
+    </div>
+
+    <div class="browser-shell">
+      <div class="browser-bar">
+        <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+        <div class="url-bar">
+          <span class="lock">🔒</span>
+          <span id="simUrl">https://portal.demo.com/client/</span>
+        </div>
+        <button class="sim-reset-btn" onclick="resetSimData()">重置模拟数据</button>
+      </div>
+
+      <div class="portal-app">
+        <div class="portal-topbar">
+          <div class="portal-company">
+            <span class="portal-chip-icon">IC</span>
+            <span>上海XXX有限公司</span>
+            <span class="tag tag-blue hide-m" style="margin-left:4px;">模拟练习环境</span>
+          </div>
+          <div class="portal-user">
+            <span class="p-sub hide-m" style="display:inline-block;">客户编号：SO078</span>
+            <span class="portal-avatar">张</span>
+            <strong style="cursor:pointer;" onclick="openProfileModal()">张总 ▾</strong>
+          </div>
+        </div>
+
+        <div class="portal-mobile-tabs" id="portalMobileTabs"></div>
+
+        <div class="portal-body">
+          <aside class="portal-sidebar" id="portalSidebar"></aside>
+          <main class="portal-main" id="portalMain"></main>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: AUTO-PLAY CUSTOMER ORDER JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="eyebrow">04 · ORDER JOURNEY</div>
+    <h2 class="sec-title">看一遍就全明白：<span class="g">一笔订单如何轻松完成</span></h2>
+    <p class="sec-lead">
+      以一笔 50,000 颗芯片的日常采购为例，看看使用客户端从询价到月结对账有多省心。
+    </p>
+
+    <div style="margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-sm" onclick="startJourneyDemo()">▶ 再看一遍下单全过程</button>
+      <span style="font-size:13.5px;color:var(--muted);" id="journeyStatusText">自动演示中：一笔订单的全流程体验…</span>
+    </div>
+
+    <div class="journey-wrap">
+      <div class="journey-panel">
+        <div class="journey-panel-hd">
+          <span class="t">您在客户端的极简操作</span>
+          <span class="s">STEP BY STEP</span>
+        </div>
+        <div class="journey-feed" id="journeyFeed"></div>
+      </div>
+
+      <div class="order-card-mirror">
+        <div class="order-card-hd">
+          <div>
+            <div class="title">您随时可见的订单与交付进展</div>
+            <div style="font-size:12px;color:#6b7280;">价格、交期、物流、账单集中留痕，告别翻聊天记录</div>
+          </div>
+          <span class="tag tag-blue" id="jStageTag">准备演示</span>
+        </div>
+
+        <div class="mirror-grid">
+          <div class="m-field" id="jf-rfq">
+            <div class="k">确认报价与有效期</div>
+            <div class="v" id="jv-rfq">—</div>
+          </div>
+          <div class="m-field" id="jf-so">
+            <div class="k">我的采购订单与合同号</div>
+            <div class="v" id="jv-so">—</div>
+          </div>
+          <div class="m-field" id="jf-prod">
+            <div class="k">采购型号 / 封装 / 数量</div>
+            <div class="v" id="jv-prod">—</div>
+          </div>
+          <div class="m-field" id="jf-amt">
+            <div class="k">含税总金额（自动核算）</div>
+            <div class="v" id="jv-amt">—</div>
+          </div>
+          <div class="m-field" id="jf-date">
+            <div class="k">最新交期确认（CRD / CSD）</div>
+            <div class="v" id="jv-date">—</div>
+          </div>
+          <div class="m-field" id="jf-ship">
+            <div class="k">发货进度与签收回执</div>
+            <div class="v" id="jv-ship">—</div>
+          </div>
+        </div>
+
+        <div class="m-field" id="jf-stmt">
+          <div class="k">月度对账单与双章归档</div>
+          <div class="v" id="jv-stmt">—</div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:11px 13px;font-size:12.5px;color:#374151;">
+          <strong style="color:#0f172a;">这一步给您带来的便利：</strong>
+          <span id="jBenefitTip">等待演示开始…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: CUSTOMER FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">05 · QUICK FAQ</div>
+    <h2 class="sec-title">开始使用前，<span class="g">大家最关心的 6 个问题</span></h2>
+    <p class="sec-lead">我们把新客户第一次使用时最常问的问题整理好了，30 秒就能全部看懂。</p>
+
+    <div class="faq-grid">
+      <div class="faq-card">
+        <h4><span class="q">Q1</span>需要下载安装软件吗？怎么登录？</h4>
+        <p>不需要安装任何软件。用电脑或手机浏览器打开我们发给您的专属网址，输入手机号用<strong>短信验证码</strong>或<strong>账号密码</strong>就能直接登录使用。</p>
+      </div>
+      <div class="faq-card">
+        <h4><span class="q">Q2</span>不需要样品，可以直接询价和下采购单吗？</h4>
+        <p>完全可以！「样品申请」是可选环节。如果您已经确认好型号，可以直接发起询价；如果已有在有效期内的核准报价，更能直接进入「采购订单」一键下单。</p>
+      </div>
+      <div class="faq-card">
+        <h4><span class="q">Q3</span>为什么下采购单时要从“有效询价”里选产品？</h4>
+        <p>这样系统会自动带出双方已经确认好的准确单价、币种和税率，帮您省去手动填写，避免填错单价或误用旧价格导致订单被退回重提，加快您的订单处理速度。</p>
+      </div>
+      <div class="faq-card">
+        <h4><span class="q">Q4</span>Backlog 里的 ORD / CRD / OSD / CSD 分别指什么？</h4>
+        <p><strong>ORD</strong>：您最初下单时要求的交期；<strong>CRD</strong>：您当前最新要求的交期；<strong>OSD</strong>：最初回复给您的预计交期；<strong>CSD</strong>：当前最新确认的预计交期。四个日期同屏展示，变更一目了然。</p>
+      </div>
+      <div class="faq-card">
+        <h4><span class="q">Q5</span>订单下完后，交期可以修改吗？</h4>
+        <p>可以！在 Backlog 页面中，距离今天超过 30 天的交期，您每张订单最多可在线自助修改 <strong>2 次</strong>要求交期（CRD）。若在 30 天内有紧急插单/提前需求，直接联系您的专属业务员为您优先协调处理。</p>
+      </div>
+      <div class="faq-card">
+        <h4><span class="q">Q6</span>回签单或双章对账单传错文件了怎么办？</h4>
+        <p>不用担心！直接点击对应单据的「覆盖回签单」或「重传双章件」，选择正确的新文件上传即可自动替换更新，历史凭证安全云端留存，不怕丢失。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="eyebrow" style="justify-content:center;">WELCOME ONBOARD</div>
+      <h2>准备好体验更轻松的在线下单方式了吗？</h2>
+      <p>
+        只需联系您的专属业务员确认手机号，1 分钟即可为您开通专属客户端账号。
+        开通后，您的有效报价、历史订单与对账资料将整齐呈现，开启高效顺畅的合作体验！
+      </p>
+      <div class="cta-btns">
+        <a class="btn btn-primary" href="#simulator">再回模拟练习场试试 ↑</a>
+        <a class="btn btn-gold" href="#journey" onclick="startJourneyDemo()">重播下单过程演示</a>
+        <button class="btn btn-ghost" onclick="openSheet()">查看 3 步开通账号流程</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    客户自助下单门户 · 在线演示与使用指南（页面中展示的客户名称、订单与金额均为脱敏模拟演示数据）
+  </div>
+</footer>
+
+<!-- Portal Modal -->
+<div class="p-modal-mask" id="portalModalMask" onclick="if(event.target===this)closePortalModal()">
+  <div class="p-modal">
+    <div class="p-modal-hd">
+      <span id="portalModalTitle">详情</span>
+      <button class="p-modal-close" onclick="closePortalModal()">×</button>
+    </div>
+    <div class="p-modal-bd" id="portalModalBody"></div>
+    <div class="p-modal-ft" id="portalModalFooter"></div>
+  </div>
+</div>
+
+<!-- Onboarding Bottom Sheet -->
+<div class="sheet-mask" id="sheetMask" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <h3>3 步开通您的专属下单账号</h3>
+      <button class="sheet-close" onclick="closeSheet()">×</button>
+    </div>
+    <div style="font-size:14px;color:var(--muted);line-height:1.75;">
+      <div style="background:rgba(53,230,255,.08);border:1px solid rgba(53,230,255,.26);border-radius:12px;padding:13px 15px;margin-bottom:10px;">
+        <strong style="color:#eef2ff;">第 1 步 · 确认登录手机号</strong><br/>
+        将您常用手机号与姓名发给您的专属业务员，我们即刻为您开通独立客户账号（数据仅您本司可见）。
+      </div>
+      <div style="background:rgba(46,230,168,.08);border:1px solid rgba(46,230,168,.26);border-radius:12px;padding:13px 15px;margin-bottom:10px;">
+        <strong style="color:#eef2ff;">第 2 步 · 浏览器打开即登</strong><br/>
+        无需安装软件，在电脑或手机浏览器输入网址，手机验证码或密码一键登录。
+      </div>
+      <div style="background:rgba(255,200,87,.08);border:1px solid rgba(255,200,87,.26);border-radius:12px;padding:13px 15px;">
+        <strong style="color:#eef2ff;">第 3 步 · 随时查价、下单、查交期</strong><br/>
+        登录后直接可见您的有效报价与往来进度，使用中如有任何疑问，专属业务员随时为您协助。
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   1. 7-STEP CUSTOMER GUIDE DATA (100% Customer-Centric Copy)
+   ========================= */
+const FLOW_NODES = [
+  {
+    id: 'report', seq: '01', title: '客户报备', tip: '备案终端客户', simModule: 'report',
+    purpose: '如果您是经销商，可先在此将终端客户信息备案，确立项目归属，后续申样和关联下单时无需重复填写资料。',
+    steps: [
+      '点击左侧「客户报备」，点右上角「新增」。',
+      '填写终端客户名称、所在区域、联系人与主要产品信息后提交。',
+      '在列表即可随时查看审核状态，审核通过后立即可选。'
+    ],
+    gain: '一次建档长期复用：报备通过后，后续申请样品会自动带出该客户的联系人和收货地址，省去反复填表，项目归属也清晰留档。',
+    notes: [
+      '如果需要为某个终端客户申请样品，请先完成该客户的报备。',
+      '如果直接为贵司自用采购（无需区分终端客户），可直接跳过从「询价单」开始。'
+    ]
+  },
+  {
+    id: 'sample', seq: '02', title: '样品申请', tip: '可选；查快递单号', optional: true, simModule: 'sample',
+    purpose: '项目前期需要寄送样品做测试验证时，在线提交申样需求并随时跟踪寄出进度与快递单号；无需送样可直接跳过。',
+    steps: [
+      '进入「样品申请」点击「新建」，选择已报备客户（自动带出联系人与收货地址）。',
+      '选择需要测试的型号、封装、数量及应用信息，确认无误提交即可。',
+      '寄出后在列表直接查看发货状态与顺丰等快递单号，不用反复追问。'
+    ],
+    gain: '告别口头要样漏记信息：申样进度、审批结果、寄出时间与快递单号一目了然，方便您的研发同事及时收样安排测试。',
+    notes: [
+      '支持在「列表」与「明细」之间自由切换，并按全部 / 待审核 / 未发货 / 已发货一键筛选。',
+      '支持先保存草稿，核对完信息后再正式提交。'
+    ]
+  },
+  {
+    id: 'quote', seq: '03', title: '询价单', tip: '获取正式有效报价', simModule: 'quote',
+    purpose: '在线提交您需要采购的产品型号、月用量与目标单价；确认通过后，清晰展示正式核准单价与有效截止日期。',
+    steps: [
+      '进入「询价单」点击「新建」，添加产品型号、数量需求与期望单价并提交。',
+      '报价确认后，在列表即可看到审核状态、有效期（如 90 天）及截止日期。',
+      '点击任意询价单号即可预览明细，并在有效期内直接用于采购下单。'
+    ],
+    gain: '再也不用翻聊天记录找报价：所有确认过的价格、币种、税率和有效期整齐归档，新同事接手也能一眼查清。',
+    notes: [
+      '如果一次询价包含多条不同产品线的型号，系统可能会自动拆成几张询价单加快报价反馈，以列表展示为准。',
+      '有效期内随时可用来下单，过期报价会自动标灰提醒，防止误用旧价。'
+    ]
+  },
+  {
+    id: 'so', seq: '04', title: '采购订单', tip: '有效报价一键下单', simModule: 'so',
+    purpose: '直接在线向我们提交正式采购订单，确认型号、数量、交货地址与期望交期，全程免手抄、零错价。',
+    steps: [
+      '进入「采购订单」点击「新建」，系统自动生成订单编号并带出支付期限与默认收货地址。',
+      '点击「添加产品」，从当前仍在有效期内的询价产品中勾选物料。',
+      '填入本次采购数量与目标交期，系统自动算出含税总金额，确认无误后提交即可。'
+    ],
+    gain: '30 秒完成正式下单：自动带出准确单价与税率，彻底避免手动填表抄错料号或单价；订单合同文档与发货进度随时可查。',
+    notes: [
+      '如果提交后发现数量需要微调，在审核前支持一键撤回修改后重新提交。',
+      '支持切换「采购订单列表」和「采购订单明细」，快速核对每一颗料的历史下单记录。'
+    ]
+  },
+  {
+    id: 'backlog', seq: '05', title: 'Backlog', tip: '查交期 / 自助调期', simModule: 'backlog',
+    purpose: '您的专属未交货看板：随时查看还有多少数量未出库、最新确认交期是什么时候，需求变动时还能在线自助调整要求交期。',
+    steps: [
+      '进入「Backlog」页面，查看每一行未出库数量及 ORD / CRD / OSD / CSD 四个交期。',
+      '若产线计划有调整，在符合条件的订单行点击「调整要求交期」更新 CRD。',
+      '每次调整都会自动保留变更历史，方便双方随时核对交期约定。'
+    ],
+    gain: '不用天天微信问交期：哪个型号按期齐套、哪个型号有延迟风险标红一眼可见，帮您提前做好生产与备料安排。',
+    notes: [
+      '每张订单最多可在客户端自助修改 2 次「当前要求交期（CRD）」，页面会贴心提示剩余次数。',
+      '距离今天 ≤ 30 天内的订单已进入备料发运窗口，暂不支持在线自助修改，如需加急变动请直接联系专属业务员优先协调。'
+    ]
+  },
+  {
+    id: 'ship', seq: '06', title: '发货申请', tip: '按需拉货 · 传回签', simModule: 'ship',
+    purpose: '根据您的库存和产线排程，随时按已确认的采购订单在线发起拉货/发货申请，收货后直接上传电子回签单。',
+    steps: [
+      '进入「发货申请」点击「新建」，勾选需要安排发货的采购订单及本次拉货数量。',
+      '填好期望发货日期与收货地址提交，列表实时反馈审批与发货状态。',
+      '收到货物后，拍照或扫描签收单，在对应发货单点击「上传回签单」即完成签收。'
+    ],
+    gain: '分批拉货更灵活、签收单不丢失：按需随时发起发货，电子回签直接云端留存，再也不用保存一堆易丢的纸质送货单。',
+    notes: [
+      '回签单支持 PDF 或常见图片格式（JPG/PNG）。',
+      '如果不小心传错文件，点击「覆盖回签单」上传新文件即可自动替换。'
+    ]
+  },
+  {
+    id: 'stmt', seq: '07', title: '对账单', tip: '下载 PDF · 传双章', simModule: 'stmt',
+    purpose: '每月集中查看清晰的对账单明细，一键下载标准 PDF 交给财务核对盖章，再直接线上回传双章扫描件。',
+    steps: [
+      '进入「对账单」页面，点击单号可先在线预览明细，或直接点击「下载 PDF」。',
+      '财务核对期间明细与金额无误后，打印加盖贵司公章（双章件）。',
+      '回到列表点击「上传双章件」回传扫描件，状态即刻更新为「已上传」。'
+    ],
+    gain: '月底对账 3 分钟搞定：往期所有对账单和双章归档集中保存，随时一键下载复查，彻底告别在邮件和微信里到处翻附件。',
+    notes: [
+      '上传双章件后支持覆盖重传，确保最新版本清晰可查。',
+      '每一笔出库日期、订单号、单价与小计都在 PDF 里清晰列明，对账一目了然。'
+    ]
+  }
+];
+
+let activeFlowId = 'report';
+
+function renderWorkflow() {
+  const strip = document.getElementById('flowStrip');
+  strip.innerHTML = FLOW_NODES.map(n => `
+    <button class="flow-node ${n.id === activeFlowId ? 'active' : ''}" onclick="selectFlow('${n.id}')">
+      <div class="seq">
+        <span>${n.seq}</span>
+        ${n.optional ? '<span class="opt">可选</span>' : ''}
+      </div>
+      <div class="title">${n.title}</div>
+      <div class="tip">${n.tip}</div>
+    </button>
+  `).join('');
+
+  const cur = FLOW_NODES.find(n => n.id === activeFlowId) || FLOW_NODES[0];
+  document.getElementById('flowDetailCard').innerHTML = `
+    <div>
+      <div class="fd-header">
+        <div class="fd-title">
+          <span class="fd-badge">STEP ${cur.seq}</span>
+          <span>${cur.title}</span>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="jumpToSim('${cur.simModule}')">去下方模拟练习这一步 →</button>
+      </div>
+      <p class="fd-purpose">${cur.purpose}</p>
+      <div class="fd-list-title">只需 3 步轻松完成</div>
+      <ol class="fd-steps">
+        ${cur.steps.map((s, i) => `<li><span class="n">${i + 1}</span><span>${s}</span></li>`).join('')}
+      </ol>
+    </div>
+    <div class="fd-side">
+      <div class="fd-box gain-box">
+        <h4>✨ 给您带来的便利</h4>
+        <p>${cur.gain}</p>
+      </div>
+      <div class="fd-box tip-box">
+        <h4>💡 贴心使用提示</h4>
+        <ul>${cur.notes.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+    </div>
+  `;
+}
+
+function selectFlow(id) { activeFlowId = id; renderWorkflow(); }
+function jumpToSim(mod) {
+  openSimModule(mod);
+  document.getElementById('simulator').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* =========================
+   2. DESENSITIZED INTERACTIVE SIMULATOR STATE
+   ========================= */
+function createInitialState() {
+  return {
+    module: 'home',
+    homeStep: 'report',
+    sampleView: 'list',
+    sampleFilter: 'all',
+    soView: 'list',
+    shipView: 'list',
+    reports: [
+      { id: 1, company: '北京XXX有限公司', area: '华北区', nature: '终端整机厂', products: '工业电源 / 逆变器', status: '已通过', contact: '李明', phone: '138****8801', email: 'liming@xxx-demo.cn', address: '北京市海淀区XX软件园二期8号楼', remark: '重点年度项目', creator: '张总', createdAt: '2026-09-12 10:15:00' },
+      { id: 2, company: '苏州XXX有限公司', area: '华东区', nature: '汽车电子客户', products: '车载 OBC / BMS', status: '已通过', contact: '王强', phone: '139****5678', email: 'wangqiang@xxx-demo.cn', address: '苏州市工业园区XX路328号', remark: '车规电源项目', creator: '张总', createdAt: '2026-11-04 14:32:18' },
+      { id: 3, company: '深圳XXX有限公司', area: '华南区', nature: '工控方案商', products: '伺服驱动器', status: '待审核', contact: '陈芳', phone: '136****5432', email: 'chenfang@xxx-demo.cn', address: '深圳市南山区XX科技园R2-B栋', remark: '新报备项目，预计Q2试产', creator: '张总', createdAt: '2026-12-15 16:40:05' }
+    ],
+    samples: [
+      { id: 1, no: 'SMP-20261202-01', submitTime: '2026-12-02 09:42', customer: '北京XXX有限公司', operator: 'SO078-01', totalQty: 200, auditStatus: '已通过', shipStatus: '已发货', shipTime: '2026-12-03 17:20', trackingNo: 'SF149820394812', brand: 'DEMO-IC', model: 'PM9512ES8', pkg: 'ESOP-8', app: '24V工业电源', stage: '工程验证(EVT)', monthly: '40,000' },
+      { id: 2, no: 'SMP-20261211-03', submitTime: '2026-12-11 15:18', customer: '苏州XXX有限公司', operator: 'SO078-01', totalQty: 150, auditStatus: '已通过', shipStatus: '未发货', shipTime: '-', trackingNo: '-', brand: 'DEMO-IC', model: 'PM2401QFN', pkg: 'QFN-16', app: '车载BMS采样', stage: '设计验证(DVT)', monthly: '80,000' },
+      { id: 3, no: 'SMP-20261216-02', submitTime: '2026-12-16 11:05', customer: '北京XXX有限公司', operator: 'SO078-01', totalQty: 100, auditStatus: '待审核', shipStatus: '未发货', shipTime: '-', trackingNo: '-', brand: 'DEMO-IC', model: 'PM3308SOT', pkg: 'SOT23-6', app: '便携储能LDO', stage: '前期选型', monthly: '25,000' }
+    ],
+    quotes: [
+      {
+        id: 1, no: 'RFQ-20261023-14', dealer: '上海XXX有限公司', customer: '北京XXX有限公司',
+        startDate: '2026-10-23', validDays: '90天', endDate: '2027-01-21', creator: '业务员A', operator: '业务员A',
+        status: '已通过', createdAt: '2026-10-23 10:27:17', remark: '北京XXX项目报价，PM9512ES8，单价已核准',
+        valid: true,
+        items: [
+          { brand: 'DEMO-IC', model: 'PM9512ES8', pkg: 'ESOP-8', unit: '颗', monthlyQty: 40000, targetPrice: 0.228, stdPrice: 0.228, currency: 'RMB', taxRate: 13 }
+        ]
+      },
+      {
+        id: 2, no: 'RFQ-20261118-06', dealer: '上海XXX有限公司', customer: '苏州XXX有限公司',
+        startDate: '2026-11-18', validDays: '90天', endDate: '2027-02-16', creator: '张总', operator: '业务员B',
+        status: '已通过', createdAt: '2026-11-18 14:12:08', remark: '车规级电源方案阶梯报价，已审批生效',
+        valid: true,
+        items: [
+          { brand: 'DEMO-IC', model: 'PM2401QFN', pkg: 'QFN-16', unit: '颗', monthlyQty: 80000, targetPrice: 1.45, stdPrice: 1.48, currency: 'RMB', taxRate: 13 },
+          { brand: 'DEMO-IC', model: 'PM3308SOT', pkg: 'SOT23-6', unit: '颗', monthlyQty: 25000, targetPrice: 0.36, stdPrice: 0.36, currency: 'RMB', taxRate: 13 }
+        ]
+      },
+      {
+        id: 3, no: 'RFQ-20260727-01', dealer: '上海XXX有限公司', customer: '北京XXX有限公司',
+        startDate: '2026-07-27', validDays: '90天', endDate: '2026-10-25', creator: '业务员A', operator: '业务员A',
+        status: '已通过', createdAt: '2026-07-27 09:00:00', remark: '上季度历史报价（已过有效期，如需继续采购请重新询价）',
+        valid: false,
+        items: [
+          { brand: 'DEMO-IC', model: 'PM8205TSS', pkg: 'TSSOP-8', unit: '颗', monthlyQty: 50000, targetPrice: 0.41, stdPrice: 0.41, currency: 'RMB', taxRate: 13 }
+        ]
+      }
+    ],
+    orders: [
+      {
+        id: 1, soNo: 'SO-20261125-02', contractNo: 'HT-DEMO-20261125', customer: '北京XXX有限公司',
+        dealer: '上海XXX有限公司', dealerCode: 'SO078', orderDate: '2026-11-25', payTerm: '月结30天',
+        address: '上海市XX科技园6幢C座402室', creator: '张总', status: '已通过', contractDoc: '已生成',
+        shipStatus: '部分发货', totalAmt: 11400.00,
+        items: [
+          { brand: 'DEMO-IC', model: 'PM9512ES8', pkg: 'ESOP-8', qty: 50000, shipped: 20000, unit: '颗', price: 0.228, currency: 'RMB', taxRate: 13, targetDate: '2027-01-25' }
+        ]
+      },
+      {
+        id: 2, soNo: 'SO-20261204-01', contractNo: 'HT-DEMO-20261204', customer: '苏州XXX有限公司',
+        dealer: '上海XXX有限公司', dealerCode: 'SO078', orderDate: '2026-12-04', payTerm: '月结30天',
+        address: '苏州市工业园区XX路328号B仓库', creator: '张总', status: '已通过', contractDoc: '已生成',
+        shipStatus: '未发货', totalAmt: 29600.00,
+        items: [
+          { brand: 'DEMO-IC', model: 'PM2401QFN', pkg: 'QFN-16', qty: 20000, shipped: 0, unit: '颗', price: 1.48, currency: 'RMB', taxRate: 13, targetDate: '2027-02-15' }
+        ]
+      }
+    ],
+    backlogs: [
+      {
+        id: 1, orderDate: '2026-11-25', customer: '北京XXX有限公司', model: 'PM9512ES8', pkg: 'ESOP-8',
+        unshipped: 30000, ord: '2027-01-05', crd: '2027-01-05', osd: '2027-01-08', csd: '2027-01-12',
+        delay: '延迟 7 天', orderRemark: '分批交货', dateRemark: '封装排产微调', sales: '业务员A',
+        outStatus: '部分出库', soNo: 'SO-20261125-02', contractNo: 'HT-DEMO-20261125',
+        editCount: 0, locked30: true, history: []
+      },
+      {
+        id: 2, orderDate: '2026-12-04', customer: '苏州XXX有限公司', model: 'PM2401QFN', pkg: 'QFN-16',
+        unshipped: 20000, ord: '2027-02-15', crd: '2027-02-15', osd: '2027-02-15', csd: '2027-02-15',
+        delay: '正常', orderRemark: '卷盘包装', dateRemark: '按期齐套', sales: '业务员A',
+        outStatus: '未出库', soNo: 'SO-20261204-01', contractNo: 'HT-DEMO-20261204',
+        editCount: 0, locked30: false, history: []
+      }
+    ],
+    ships: [
+      {
+        id: 1, reqNo: 'SHIP-20261208-01', soNo: 'SO-20261125-02', contractNo: 'HT-DEMO-20261125',
+        expectDate: '2026-12-10', address: '上海市XX科技园6幢C座402室', auditStatus: '已通过',
+        receiveStatus: '已收货', creator: '张总', createdAt: '2026-12-08 10:20:11',
+        signBack: false, signBackFile: '',
+        brand: 'DEMO-IC', model: 'PM9512ES8', pkg: 'ESOP-8', unit: '颗', qty: 20000, lineRemark: '顺丰标快，附出厂检验报告'
+      }
+    ],
+    statements: [
+      {
+        id: 1, stmtNo: 'AR-202611-008', customer: '上海XXX有限公司', period: '2026-11-01 ~ 2026-11-30',
+        auditStatus: '已通过', dualSeal: true, dualSealFile: 'AR-202611-008_双章扫描件.pdf',
+        creator: '财务专员', createdAt: '2026-12-02 11:05:00', remark: '11月对账已确认归档', amount: 34200.00,
+        lines: [
+          { date: '2026-11-12', shipNo: 'OUT-20261112-03', soNo: 'SO-20261018-01', model: 'PM9512ES8', qty: 150000, price: 0.228, amt: 34200.00 }
+        ]
+      },
+      {
+        id: 2, stmtNo: 'AR-202612-012', customer: '上海XXX有限公司', period: '2026-12-01 ~ 2026-12-15',
+        auditStatus: '已通过', dualSeal: false, dualSealFile: '',
+        creator: '财务专员', createdAt: '2026-12-16 09:30:00', remark: '请核对12月上半月出库明细并回传双章件', amount: 4560.00,
+        lines: [
+          { date: '2026-12-10', shipNo: 'OUT-20261210-01', soNo: 'SO-20261125-02', model: 'PM9512ES8', qty: 20000, price: 0.228, amt: 4560.00 }
+        ]
+      }
+    ]
+  };
+}
+
+let simState = createInitialState();
+
+const SIM_MENUS = [
+  { key: 'home', label: '首页', icon: '⌂', url: '/client/' },
+  { key: 'report', label: '客户报备', icon: '👥', url: '/client/dealer-customer' },
+  { key: 'sample', label: '样品申请', icon: '🧪', url: '/client/sample' },
+  { key: 'quote', label: '询价单', icon: '📄', url: '/client/quote/list' },
+  { key: 'so', label: '采购订单', icon: '🛒', url: '/client/so/list' },
+  { key: 'backlog', label: 'Backlog', icon: '📅', url: '/client/backlog' },
+  { key: 'ship', label: '发货申请', icon: '🚚', url: '/client/ship/list' },
+  { key: 'stmt', label: '对账单', icon: '📑', url: '/client/account-statement/list' }
+];
+
+function getMenuCount(key) {
+  if (key === 'report') return simState.reports.length;
+  if (key === 'sample') return simState.samples.length;
+  if (key === 'quote') return simState.quotes.length;
+  if (key === 'so') return simState.orders.length;
+  if (key === 'backlog') return simState.backlogs.length;
+  if (key === 'ship') return simState.ships.length;
+  if (key === 'stmt') return simState.statements.length;
+  return null;
+}
+
+function openSimModule(key) { simState.module = key; renderSimulator(); }
+function resetSimData() {
+  const curMod = simState.module;
+  simState = createInitialState();
+  simState.module = curMod;
+  renderSimulator();
+  showToast('已重置为初始模拟数据');
+}
+
+function renderSimulator() {
+  const curMenu = SIM_MENUS.find(m => m.key === simState.module) || SIM_MENUS[0];
+  document.getElementById('simUrl').textContent = 'https://portal.demo.com' + curMenu.url;
+
+  document.getElementById('portalSidebar').innerHTML = SIM_MENUS.map(m => {
+    const cnt = getMenuCount(m.key);
+    return `
+      <button class="portal-nav-item ${m.key === simState.module ? 'active' : ''}" onclick="openSimModule('${m.key}')">
+        <span class="left"><span>${m.icon}</span><span>${m.label}</span></span>
+        ${cnt !== null ? `<span class="portal-nav-badge">${cnt}</span>` : ''}
+      </button>
+    `;
+  }).join('');
+
+  document.getElementById('portalMobileTabs').innerHTML = SIM_MENUS.map(m => `
+    <button class="${m.key === simState.module ? 'active' : ''}" onclick="openSimModule('${m.key}')">${m.label}</button>
+  `).join('');
+
+  const main = document.getElementById('portalMain');
+  if (simState.module === 'home') main.innerHTML = renderSimHome();
+  else if (simState.module === 'report') main.innerHTML = renderSimReport();
+  else if (simState.module === 'sample') main.innerHTML = renderSimSample();
+  else if (simState.module === 'quote') main.innerHTML = renderSimQuote();
+  else if (simState.module === 'so') main.innerHTML = renderSimSo();
+  else if (simState.module === 'backlog') main.innerHTML = renderSimBacklog();
+  else if (simState.module === 'ship') main.innerHTML = renderSimShip();
+  else if (simState.module === 'stmt') main.innerHTML = renderSimStmt();
+}
+
+function statusTag(st) {
+  if (['已通过', '已发货', '已收货', '已上传', '正常', '已生成'].includes(st)) return `<span class="tag tag-green">${st}</span>`;
+  if (['待审核', '部分发货', '部分出库', '未发货', '未出库'].includes(st)) return `<span class="tag tag-orange">${st}</span>`;
+  if (st.includes('延迟')) return `<span class="tag tag-red">${st}</span>`;
+  return `<span class="tag tag-gray">${st}</span>`;
+}
+
+function renderSimHome() {
+  const cur = FLOW_NODES.find(n => n.id === simState.homeStep) || FLOW_NODES[0];
+  return `
+    <div class="p-card">
+      <div style="text-align:center;margin-bottom:8px;">
+        <h3 style="margin:0 0 4px;font-size:20px;color:#111827;">业务办理流程</h3>
+        <div class="p-sub">从客户报备到订单交付，带您快速了解每一步怎么办理。点击任意节点即可查看说明。</div>
+      </div>
+
+      <div class="sim-home-timeline">
+        ${FLOW_NODES.map(n => `
+          <button class="sim-step-btn ${n.id === simState.homeStep ? 'active' : ''}" onclick="simState.homeStep='${n.id}';renderSimulator()">
+            <div class="s">${n.seq}</div>
+            <div class="t">${n.title}</div>
+            <div class="d">${n.tip}</div>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="sim-home-guide">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div style="font-size:16px;font-weight:800;color:#111827;">
+            <span style="color:var(--ant-blue);margin-right:6px;">${cur.seq}</span>${cur.title}
+          </div>
+          <button class="p-btn p-btn-primary" onclick="openSimModule('${cur.simModule}')">前往办理 →</button>
+        </div>
+        <div style="font-size:13px;color:#374151;margin-bottom:10px;"><strong>业务用途：</strong>${cur.purpose}</div>
+        <div class="sim-home-guide-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12.5px;">
+          <div style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:700;color:#1677ff;margin-bottom:6px;">办理步骤</div>
+            <ol style="margin:0;padding-left:18px;color:#4b5563;">
+              ${cur.steps.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join('')}
+            </ol>
+          </div>
+          <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;">
+            <div style="font-weight:700;color:#b45309;margin-bottom:6px;">温馨提示</div>
+            <ul style="margin:0;padding-left:18px;color:#78350f;">
+              ${cur.notes.map(s => `<li style="margin-bottom:4px;">${s}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-kpi-row" style="margin-top:14px;margin-bottom:0;">
+        <div class="p-kpi"><div class="k">当前有效询价单</div><div class="v blue">${simState.quotes.filter(q=>q.valid).length} 张</div></div>
+        <div class="p-kpi"><div class="k">进行中采购订单</div><div class="v">${simState.orders.length} 单</div></div>
+        <div class="p-kpi"><div class="k">待交付数量 (Backlog)</div><div class="v red">${simState.backlogs.reduce((s,b)=>s+b.unshipped,0).toLocaleString()} 颗</div></div>
+        <div class="p-kpi"><div class="k">待核对对账单</div><div class="v green">${simState.statements.filter(s=>!s.dualSeal).length} 份</div></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSimReport() {
+  return `
+    <div class="p-card">
+      <div class="p-toolbar">
+        <div class="p-toolbar-left">
+          <h3 class="p-title">客户报备</h3>
+          <span class="p-sub">一次报备通过后，后续申请样品自动带出联系人与地址</span>
+        </div>
+        <button class="p-btn p-btn-primary" onclick="openCreateReportModal()">+ 新增报备</button>
+      </div>
+      <div class="p-table-wrap">
+        <table class="p-table">
+          <thead>
+            <tr><th>序号</th><th>客户公司名称</th><th>所在区域</th><th>客户性质</th><th>主要产品</th><th>审批状态</th><th>联系人</th><th>联系电话</th><th>创建时间</th></tr>
+          </thead>
+          <tbody>
+            ${simState.reports.map((r, i) => `
+              <tr>
+                <td>${i + 1}</td><td><strong>${r.company}</strong></td><td>${r.area}</td><td>${r.nature}</td>
+                <td>${r.products}</td><td>${statusTag(r.status)}</td><td>${r.contact}</td><td>${r.phone}</td><td>${r.createdAt}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderSimSample() {
+  const list = simState.samples.filter(s => {
+    if (simState.sampleFilter === 'waiting') return s.auditStatus === '待审核';
+    if (simState.sampleFilter === 'unshipped') return s.shipStatus === '未发货';
+    if (simState.sampleFilter === 'shipped') return s.shipStatus === '已发货';
+    return true;
+  });
+  return `
+    <div class="p-card">
+      <div class="p-toolbar">
+        <div class="p-toolbar-left">
+          <div class="p-pills">
+            <button class="${simState.sampleView==='list'?'active':''}" onclick="simState.sampleView='list';renderSimulator()">样品申请列表</button>
+            <button class="${simState.sampleView==='detail'?'active':''}" onclick="simState.sampleView='detail';renderSimulator()">样品申请明细</button>
+          </div>
+          <div class="p-pills">
+            <button class="${simState.sampleFilter==='all'?'active':''}" onclick="simState.sampleFilter='all';renderSimulator()">全部</button>
+            <button class="${simState.sampleFilter==='waiting'?'active':''}" onclick="simState.sampleFilter='waiting';renderSimulator()">待审核</button>
+            <button class="${simState.sampleFilter==='unshipped'?'active':''}" onclick="simState.sampleFilter='unshipped';renderSimulator()">未发货</button>
+            <button class="${simState.sampleFilter==='shipped'?'active':''}" onclick="simState.sampleFilter='shipped';renderSimulator()">已发货</button>
+          </div>
+        </div>
+        <button class="p-btn p-btn-primary" onclick="openCreateSampleModal()">+ 新建样品申请</button>
+      </div>
+      <div class="p-table-wrap">
+        ${simState.sampleView === 'list' ? `
+          <table class="p-table">
+            <thead>
+              <tr><th>序号</th><th>样品申请单号</th><th>提交时间</th><th>终端客户</th><th>数量合计</th><th>审批状态</th><th>发货状态</th><th>快递单号</th></tr>
+            </thead>
+            <tbody>
+              ${list.map((s, i) => `
+                <tr>
+                  <td>${i + 1}</td><td><strong style="color:var(--ant-blue);">${s.no}</strong></td><td>${s.submitTime}</td>
+                  <td>${s.customer}</td><td>${s.totalQty} 颗</td><td>${statusTag(s.auditStatus)}</td><td>${statusTag(s.shipStatus)}</td>
+                  <td>${s.trackingNo === '-' ? '<span style="color:#9ca3af;">备货中</span>' : `<span class="tag tag-blue">${s.trackingNo}</span>`}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : `
+          <table class="p-table">
+            <thead>
+              <tr><th>序号</th><th>样品单号</th><th>品牌</th><th>产品型号</th><th>封装</th><th>数量</th><th>应用领域</th><th>项目阶段</th><th>预计月用量</th></tr>
+            </thead>
+            <tbody>
+              ${list.map((s, i) => `
+                <tr>
+                  <td>${i + 1}</td><td>${s.no}</td><td>${s.brand}</td><td><strong>${s.model}</strong></td>
+                  <td>${s.pkg}</td><td>${s.totalQty}</td><td>${s.app}</td><td><span class="tag tag-blue">${s.stage}</span></td><td>${s.monthly}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function renderSimQuote() {
+  return `
+    <div class="p-card">
+      <div class="p-toolbar">
+        <div class="p-toolbar-left">
+          <h3 class="p-title">询价单</h3>
+          <span class="p-sub">点击单号可预览确认单价；有效期内的报价可直接一键下单</span>
+        </div>
+        <button class="p-btn p-btn-primary" onclick="openCreateSoModal()">用有效报价去下单 →</button>
+      </div>
+      <div class="p-table-wrap">
+        <table class="p-table">
+          <thead>
+            <tr><th>序号</th><th>询价单号</th><th>客户</th><th>起始日期</th><th>有效期</th><th>截止日期</th><th>创建人</th><th>审批状态</th><th>操作</th></tr>
+          </thead>
+          <tbody>
+            ${simState.quotes.map((q, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td><button class="p-btn p-btn-link" onclick="openQuoteDetailModal(${q.id})">${q.no}</button></td>
+                <td>${q.customer}</td><td>${q.startDate}</td><td>${q.validDays}</td>
+                <td>${q.endDate} ${q.valid ? '<span class="tag tag-blue">有效</span>' : '<span class="tag tag-gray">已过期</span>'}</td>
+                <td>${q.creator}</td><td>${statusTag(q.status)}</td>
+                <td><button class="p-btn p-btn-xs" onclick="openQuoteDetailModal(${q.id})">查看详情</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderSimSo() {
+  return `
+    <div class="p-card">
+      <div class="p-toolbar">
+        <div class="p-toolbar-left">
+          <div class="p-pills">
+            <button class="${simState.soView==='list'?'active':''}" onclick="simState.soView='list';renderSimulator()">采购订单列表</button>
+            <button class="${simState.soView==='detail'?'active':''}" onclick="simState.soView='detail';renderSimulator()">采购订单明细</button>
+          </div>
+          <span class="p-sub">自动带出有效询价单价与含税总价，省去手填防出错</span>
+        </div>
+        <button class="p-btn p-btn-primary" onclick="openCreateSoModal()">+ 新建采购订单</button>
+      </div>
+      <div class="p-table-wrap">
+        ${simState.soView === 'list' ? `
+          <table class="p-table">
+            <thead>
+              <tr><th>序号</th><th>采购订单编号</th><th>采购订单合同</th><th>终端客户</th><th>下单日期</th><th>含税总额</th><th>审批状态</th><th>合同文档</th><th>发货状态</th></tr>
+            </thead>
+            <tbody>
+              ${simState.orders.map((o, i) => `
+                <tr>
+                  <td>${i + 1}</td><td><strong style="color:var(--ant-blue);">${o.soNo}</strong></td><td>${o.contractNo}</td>
+                  <td>${o.customer}</td><td>${o.orderDate}</td>
+                  <td><strong>¥${o.totalAmt.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</strong></td>
+                  <td>${statusTag(o.status)}</td><td>${statusTag(o.contractDoc)}</td><td>${statusTag(o.shipStatus)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : `
+          <table class="p-table">
+            <thead>
+              <tr><th>订单编号</th><th>产品型号</th><th>封装</th><th>采购数量</th><th>已发数量</th><th>核准单价</th><th>含税金额</th><th>目标交期</th></tr>
+            </thead>
+            <tbody>
+              ${simState.orders.flatMap(o => o.items.map(it => `
+                <tr>
+                  <td>${o.soNo}</td><td><strong>${it.model}</strong></td><td>${it.pkg}</td>
+                  <td>${it.qty.toLocaleString()} ${it.unit}</td><td>${it.shipped.toLocaleString()}</td>
+                  <td>¥${it.price}</td><td><strong>¥${(it.qty * it.price).toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</strong></td>
+                  <td>${it.targetDate}</td>
+                </tr>
+              `)).join('')}
+            </tbody>
+          </table>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function renderSimBacklog() {
+  return `
+    <div class="p-card">
+      <div class="p-toolbar">
+        <div class="p-toolbar-left">
+          <h3 class="p-title">Backlog（未交货数量与交期看板）</h3>
+          <span class="p-sub">超过 30 天的交期支持在线调整要求交期（每单最多 2 次）</span>
+        </div>
+      </div>
+      <div class="p-table-wrap">
+        <table class="p-table backlog-table">
+          <thead>
+            <tr>
+              <th>采购订单号</th><th>客户</th><th>产品型号 / 封装</th><th>未出库数量</th>
+              <th>原始要求 ORD</th><th>当前要求 CRD</th><th>原始回复 OSD</th><th>最新确认 CSD</th>
+              <th>交期状态</th><th>出库状态</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${simState.backlogs.map(b => `
+              <tr>
+                <td><strong>${b.soNo}</strong></td><td>${b.customer}</td>
+                <td><strong>${b.model}</strong> <span class="p-sub">${b.pkg}</span></td>
+                <td><strong>${b.unshipped.toLocaleString()}</strong></td>
+                <td>${b.ord}</td>
+                <td><strong style="color:var(--ant-blue);">${b.crd}</strong>${b.editCount>0?` <span class="tag tag-blue">已改${b.editCount}次</span>`:''}</td>
+                <td>${b.osd}</td><td>${b.csd}</td><td>${statusTag(b.delay)}</td><td>${statusTag(b.outStatus)}</td>
+                <td>
+                  <button class="p-btn p-btn-xs ${b.locked30 ? '' : 'p-btn-primary'}" onclick="openEditCrdModal(${b.id})">
+                    ${b.locked30 ? '🔒 30天内备货期' : `调整要求交期 (剩${2 - b.editCount}次)`}
+                  </button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderSimShip() {
+  return `
+    <div class="p-card">
+      <div class="p-toolbar">
+        <div class="p-toolbar-left">
+          <div class="p-pills">
+            <button class="${simState.shipView==='list'?'active':''}" onclick="simState.shipView='list';renderSimulator()">发货申请列表</button>
+            <button class="${simState.shipView==='detail'?'active':''}" onclick="simState.shipView='detail';renderSimulator()">发货明细列表</button>
+          </div>
+          <span class="p-sub">按您的需要随时发起发货申请，收货后拍照上传回签单</span>
+        </div>
+        <button class="p-btn p-btn-primary" onclick="openCreateShipModal()">+ 申请发货</button>
+      </div>
+      <div class="p-table-wrap">
+        ${simState.shipView === 'list' ? `
+          <table class="p-table">
+            <thead>
+              <tr><th>发货申请单号</th><th>采购订单编号</th><th>期望发货日期</th><th>收货地址</th><th>审批状态</th><th>收货状态</th><th>回签单</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              ${simState.ships.map(s => `
+                <tr>
+                  <td><strong style="color:var(--ant-blue);">${s.reqNo}</strong></td><td>${s.soNo}</td><td>${s.expectDate}</td>
+                  <td>${s.address}</td><td>${statusTag(s.auditStatus)}</td><td>${statusTag(s.receiveStatus)}</td>
+                  <td>${s.signBack ? `<span class="tag tag-blue">已上传</span>` : `<span class="tag tag-gray">未上传</span>`}</td>
+                  <td><button class="p-btn p-btn-xs p-btn-primary" onclick="openSignBackModal(${s.id})">${s.signBack ? '覆盖回签单' : '上传回签单'}</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : `
+          <table class="p-table">
+            <thead>
+              <tr><th>发货申请单号</th><th>采购订单号</th><th>品牌</th><th>产品型号</th><th>封装</th><th>发货申请数量</th><th>行备注</th><th>审批状态</th></tr>
+            </thead>
+            <tbody>
+              ${simState.ships.map(s => `
+                <tr>
+                  <td>${s.reqNo}</td><td>${s.soNo}</td><td>${s.brand}</td><td><strong>${s.model}</strong></td>
+                  <td>${s.pkg}</td><td><strong>${s.qty.toLocaleString()} ${s.unit}</strong></td><td>${s.lineRemark}</td><td>${statusTag(s.auditStatus)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function renderSimStmt() {
+  return `
+    <div class="p-card">
+      <div class="p-toolbar">
+        <div class="p-toolbar-left">
+          <h3 class="p-title">对账单</h3>
+          <span class="p-sub">一键下载清晰 PDF 核对账目，盖章后线上回传双章件，历史账单随时可查</span>
+        </div>
+      </div>
+      <div class="p-table-wrap">
+        <table class="p-table">
+          <thead>
+            <tr><th>序号</th><th>对账单编号</th><th>客户</th><th>对账期间</th><th>对账金额</th><th>状态</th><th>双章件</th><th>操作</th></tr>
+          </thead>
+          <tbody>
+            ${simState.statements.map((st, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td><button class="p-btn p-btn-link" onclick="openStmtPdfModal(${st.id})">${st.stmtNo}</button></td>
+                <td>${st.customer}</td><td>${st.period}</td>
+                <td><strong>¥${st.amount.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</strong></td>
+                <td>${statusTag(st.auditStatus)}</td>
+                <td>${st.dualSeal ? '<span class="tag tag-blue">已上传</span>' : '<span class="tag tag-gray">待上传</span>'}</td>
+                <td style="white-space:nowrap;">
+                  <button class="p-btn p-btn-xs p-btn-primary" onclick="openStmtPdfModal(${st.id})">下载 PDF</button>
+                  <button class="p-btn p-btn-xs" onclick="openDualSealModal(${st.id})">${st.dualSeal ? '重传双章件' : '上传双章件'}</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================
+   3. MODALS (Customer-friendly messaging)
+   ========================= */
+function openPortalModal(title, bodyHtml, footerHtml) {
+  document.getElementById('portalModalTitle').textContent = title;
+  document.getElementById('portalModalBody').innerHTML = bodyHtml;
+  document.getElementById('portalModalFooter').innerHTML = footerHtml;
+  document.getElementById('portalModalMask').classList.add('open');
+}
+function closePortalModal() { document.getElementById('portalModalMask').classList.remove('open'); }
+
+function openProfileModal() {
+  openPortalModal('我的账号信息', `
+    <div class="p-section-bar">当前登录信息（模拟示例）</div>
+    <div class="p-meta-grid">
+      <div><span class="k">姓名：</span><span class="v">张总</span></div>
+      <div><span class="k">绑定手机：</span><span class="v">138****8888</span></div>
+      <div><span class="k">客户编号：</span><span class="v">SO078</span></div>
+      <div><span class="k">所属公司：</span><span class="v">上海XXX有限公司</span></div>
+      <div><span class="k">隐私保护：</span><span class="v">仅本司可见专属数据</span></div>
+      <div><span class="k">安全设置：</span><span class="v">支持随时修改登录密码</span></div>
+    </div>
+  `, `<button class="p-btn p-btn-primary" onclick="closePortalModal()">关闭</button>`);
+}
+
+function openCreateReportModal() {
+  openPortalModal('新增客户报备', `
+    <div class="p-section-bar">填写终端客户信息（审核通过后申样可自动带出）</div>
+    <div class="p-form-grid">
+      <div class="p-field"><label>客户公司名称 *</label><input id="fRepCompany" value="杭州XXX有限公司" /></div>
+      <div class="p-field"><label>所在区域 *</label><select id="fRepArea"><option>华东区</option><option>华南区</option><option>华北区</option><option>西南区</option></select></div>
+      <div class="p-field"><label>客户性质</label><input id="fRepNature" value="储能逆变器整机厂" /></div>
+      <div class="p-field"><label>主要产品</label><input id="fRepProd" value="工商业储能PCS" /></div>
+      <div class="p-field"><label>联系人 *</label><input id="fRepContact" value="周工" /></div>
+      <div class="p-field"><label>联系电话 *</label><input id="fRepPhone" value="137****9900" /></div>
+    </div>
+  `, `
+    <button class="p-btn" onclick="closePortalModal()">取消</button>
+    <button class="p-btn p-btn-primary" onclick="submitCreateReport()">提交报备</button>
+  `);
+}
+function submitCreateReport() {
+  const company = document.getElementById('fRepCompany').value.trim();
+  if (!company) return showToast('请填写客户公司名称');
+  simState.reports.unshift({
+    id: Date.now(), company, area: document.getElementById('fRepArea').value,
+    nature: document.getElementById('fRepNature').value || '终端客户',
+    products: document.getElementById('fRepProd').value || '-',
+    status: '待审核', contact: document.getElementById('fRepContact').value || '-',
+    phone: document.getElementById('fRepPhone').value || '-', email: '-', address: '-',
+    remark: '在线报备', creator: '张总', createdAt: '2026-12-17 10:30:00'
+  });
+  closePortalModal();
+  renderSimulator();
+  showToast('报备已提交！您可以在列表随时查看审核结果');
+}
+
+function openCreateSampleModal() {
+  const approvedCustomers = simState.reports.filter(r => r.status === '已通过');
+  openPortalModal('新建样品申请', `
+    <div class="p-section-bar">选择已报备客户，自动带出联系人与收货地址</div>
+    <div class="p-form-grid">
+      <div class="p-field"><label>已报备终端客户 *</label>
+        <select id="fSmpCust">${approvedCustomers.map(c => `<option value="${c.company}">${c.company}</option>`).join('')}</select>
+      </div>
+      <div class="p-field"><label>申请产品型号 *</label>
+        <select id="fSmpModel">
+          <option value="PM9512ES8|ESOP-8">PM9512ES8 (ESOP-8)</option>
+          <option value="PM2401QFN|QFN-16">PM2401QFN (QFN-16)</option>
+          <option value="PM3308SOT|SOT23-6">PM3308SOT (SOT23-6)</option>
+        </select>
+      </div>
+      <div class="p-field"><label>申请数量（颗）*</label><input type="number" id="fSmpQty" value="100" /></div>
+      <div class="p-field"><label>项目阶段</label><select id="fSmpStage"><option>前期选型</option><option>工程验证(EVT)</option><option>设计验证(DVT)</option></select></div>
+    </div>
+  `, `
+    <button class="p-btn" onclick="closePortalModal()">取消</button>
+    <button class="p-btn p-btn-primary" onclick="submitCreateSample()">提交样品申请</button>
+  `);
+}
+function submitCreateSample() {
+  const [model, pkg] = document.getElementById('fSmpModel').value.split('|');
+  simState.samples.unshift({
+    id: Date.now(), no: 'SMP-20261217-0' + (simState.samples.length + 1),
+    submitTime: '2026-12-17 10:32', customer: document.getElementById('fSmpCust').value,
+    operator: 'SO078-01', totalQty: Number(document.getElementById('fSmpQty').value) || 100,
+    auditStatus: '待审核', shipStatus: '未发货', shipTime: '-', trackingNo: '-',
+    brand: 'DEMO-IC', model, pkg, app: '新导入电源项目', stage: document.getElementById('fSmpStage').value, monthly: '30,000'
+  });
+  closePortalModal();
+  renderSimulator();
+  showToast('样品申请已提交！寄出后您可在列表直接查看快递单号');
+}
+
+function openQuoteDetailModal(id) {
+  const q = simState.quotes.find(x => x.id === id);
+  if (!q) return;
+  openPortalModal('询价单详情', `
+    <div class="p-section-bar">基本信息</div>
+    <div class="p-meta-grid">
+      <div><span class="k">询价单号：</span><span class="v">${q.no}</span></div>
+      <div><span class="k">采购方：</span><span class="v">${q.dealer}</span></div>
+      <div><span class="k">终端客户：</span><span class="v">${q.customer}</span></div>
+      <div><span class="k">起始日期：</span><span class="v">${q.startDate}</span></div>
+      <div><span class="k">有效期：</span><span class="v">${q.validDays}</span></div>
+      <div><span class="k">截止日期：</span><span class="v">${q.endDate}</span></div>
+    </div>
+    <div style="margin-bottom:14px;font-size:12.5px;"><span style="color:#6b7280;">备注：</span>${q.remark}</div>
+    <div class="p-section-bar">已确认报价明细</div>
+    <div class="p-table-wrap">
+      <table class="p-table" style="min-width:560px;">
+        <thead><tr><th>序号</th><th>品牌</th><th>产品型号</th><th>封装</th><th>单位</th><th>月用量</th><th>核准单价</th><th>币种</th><th>税率</th></tr></thead>
+        <tbody>
+          ${q.items.map((it, idx) => `
+            <tr>
+              <td>${idx + 1}</td><td>${it.brand}</td><td><strong>${it.model}</strong></td><td>${it.pkg}</td>
+              <td>${it.unit}</td><td>${it.monthlyQty.toLocaleString()}</td>
+              <td><strong style="color:var(--ant-blue);">¥${it.stdPrice}</strong></td><td>${it.currency}</td><td>${it.taxRate}%</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `, `
+    ${q.valid ? `<button class="p-btn p-btn-primary" onclick="closePortalModal();openCreateSoModal()">直接用此报价下单 →</button>` : `<span class="tag tag-gray" style="margin-right:auto;">该报价已过截止日期，如需采购可重新发起询价获取最新价格</span>`}
+    <button class="p-btn" onclick="closePortalModal()">关闭</button>
+  `);
+}
+
+function openCreateSoModal() {
+  const validItems = simState.quotes.filter(q => q.valid).flatMap(q => q.items.map(it => ({ ...it, quoteNo: q.no, customer: q.customer, endDate: q.endDate })));
+  openPortalModal('新建采购订单（自动带出有效单价）', `
+    <div class="p-section-bar">订单基本信息（已自动带出您的常用账期与收货地址）</div>
+    <div class="p-meta-grid">
+      <div><span class="k">采购订单号：</span><span class="v">SO-20261217-0${simState.orders.length + 1}</span></div>
+      <div><span class="k">采购公司：</span><span class="v">上海XXX有限公司</span></div>
+      <div><span class="k">结算方式：</span><span class="v">月结30天</span></div>
+      <div><span class="k">下单日期：</span><span class="v">2026-12-17</span></div>
+      <div style="grid-column:span 2;"><span class="k">默认收货地址：</span><span class="v">上海市XX科技园6幢C座402室</span></div>
+    </div>
+    <div class="p-section-bar">从当前有效报价中一键选料（自动核算含税总金额）</div>
+    <div class="p-form-grid">
+      <div class="p-field"><label>选择已确认报价型号 *</label>
+        <select id="fSoItem" onchange="recalcSoPreview()">
+          ${validItems.map((it, idx) => `<option value="${idx}">${it.model} (${it.pkg}) · 核准价 ¥${it.stdPrice} · 有效期至 ${it.endDate}</option>`).join('')}
+        </select>
+      </div>
+      <div class="p-field"><label>采购数量（颗）*</label><input type="number" id="fSoQty" value="30000" min="1000" step="1000" oninput="recalcSoPreview()" /></div>
+      <div class="p-field"><label>期望交期（ORD）*</label><input type="date" id="fSoDate" value="2027-02-28" /></div>
+      <div class="p-field"><label>含税金额合计（自动计算）</label><input id="fSoAmtPreview" readonly style="background:#f3f4f6;font-weight:700;color:#1677ff;" /></div>
+    </div>
+  `, `
+    <button class="p-btn" onclick="closePortalModal()">取消</button>
+    <button class="p-btn p-btn-primary" onclick="submitCreateSo()">提交采购订单</button>
+  `);
+  window._validSoItems = validItems;
+  recalcSoPreview();
+}
+function recalcSoPreview() {
+  const sel = document.getElementById('fSoItem');
+  const qty = Number(document.getElementById('fSoQty').value) || 0;
+  const item = window._validSoItems[Number(sel.value)];
+  if (!item) return;
+  document.getElementById('fSoAmtPreview').value = '¥ ' + (qty * item.stdPrice).toLocaleString('zh-CN', { minimumFractionDigits: 2 });
+}
+function submitCreateSo() {
+  const sel = document.getElementById('fSoItem');
+  const item = window._validSoItems[Number(sel.value)];
+  const qty = Number(document.getElementById('fSoQty').value) || 0;
+  const targetDate = document.getElementById('fSoDate').value || '2027-02-28';
+  if (qty <= 0) return showToast('请输入大于 0 的采购数量');
+  const soNo = 'SO-20261217-0' + (simState.orders.length + 1);
+  const contractNo = 'HT-DEMO-20261217-0' + (simState.orders.length + 1);
+  simState.orders.unshift({
+    id: Date.now(), soNo, contractNo, customer: item.customer,
+    dealer: '上海XXX有限公司', dealerCode: 'SO078', orderDate: '2026-12-17', payTerm: '月结30天',
+    address: '上海市XX科技园6幢C座402室', creator: '张总', status: '待审核', contractDoc: '待生成',
+    shipStatus: '未发货', totalAmt: qty * item.stdPrice,
+    items: [{ brand: item.brand, model: item.model, pkg: item.pkg, qty, shipped: 0, unit: item.unit, price: item.stdPrice, currency: item.currency, taxRate: item.taxRate, targetDate }]
+  });
+  simState.backlogs.unshift({
+    id: Date.now() + 1, orderDate: '2026-12-17', customer: item.customer, model: item.model, pkg: item.pkg,
+    unshipped: qty, ord: targetDate, crd: targetDate, osd: targetDate, csd: targetDate,
+    delay: '正常', orderRemark: '客户端在线下单', dateRemark: '待确认交期', sales: '业务员A',
+    outStatus: '未出库', soNo, contractNo, editCount: 0, locked30: false, history: []
+  });
+  closePortalModal();
+  simState.module = 'so';
+  renderSimulator();
+  showToast(`采购订单 ${soNo} 已提交成功！您可随时在 Backlog 跟踪交期进度`);
+}
+
+function openEditCrdModal(id) {
+  const b = simState.backlogs.find(x => x.id === id);
+  if (!b) return;
+  if (b.locked30) {
+    openPortalModal('温馨提示：该笔订单已进入 30 天内备货发运窗口', `
+      <div style="background:#fff7e6;border:1px solid #ffd591;border-radius:8px;padding:14px 16px;color:#ad4e00;">
+        <strong>当前要求交期（${b.crd}）距离今天不足 30 天，正在为您加紧备货安排发运。</strong>
+        <p style="margin:8px 0 0;font-size:13px;">为保障按期交付，30 天内的交期暂不支持在线自助修改；如果您这边产线有紧急变动需要提前或延后，请直接联系您的专属业务员为您优先协调！</p>
+      </div>
+    `, `<button class="p-btn p-btn-primary" onclick="closePortalModal()">我知道了</button>`);
+    return;
+  }
+  if (b.editCount >= 2) {
+    showToast('该订单已达在线修改 2 次上限，如需继续调整请联系专属业务员协助');
+    return;
+  }
+  openPortalModal(`在线调整要求交期（CRD） · ${b.soNo}`, `
+    <div class="p-meta-grid">
+      <div><span class="k">产品型号：</span><span class="v">${b.model}</span></div>
+      <div><span class="k">原始要求交期：</span><span class="v">${b.ord}</span></div>
+      <div><span class="k">剩余可自助调整：</span><span class="v" style="color:var(--ant-blue);">${2 - b.editCount} 次</span></div>
+    </div>
+    <div class="p-form-grid">
+      <div class="p-field"><label>新的要求交期（CRD）*</label><input type="date" id="fNewCrd" value="${b.crd}" /></div>
+      <div class="p-field"><label>调整说明（选填）</label><input id="fCrdReason" value="配合产线排程微调交期" /></div>
+    </div>
+    ${b.history.length ? `<div style="font-size:12px;color:#6b7280;"><strong>历史修改记录：</strong>${b.history.join('；')}</div>` : ''}
+  `, `
+    <button class="p-btn" onclick="closePortalModal()">取消</button>
+    <button class="p-btn p-btn-primary" onclick="submitEditCrd(${b.id})">确认修改</button>
+  `);
+}
+function submitEditCrd(id) {
+  const b = simState.backlogs.find(x => x.id === id);
+  const newCrd = document.getElementById('fNewCrd').value;
+  if (!b || !newCrd) return;
+  b.history.push(`${b.crd} → ${newCrd}`);
+  b.crd = newCrd;
+  b.editCount += 1;
+  closePortalModal();
+  renderSimulator();
+  showToast(`要求交期已更新为 ${newCrd}（已自动留存变更记录，剩余可改 ${2 - b.editCount} 次）`);
+}
+
+function openCreateShipModal() {
+  const approvedOrders = simState.orders.filter(o => o.status === '已通过');
+  openPortalModal('发起发货申请', `
+    <div class="p-section-bar">选择需要安排发货的订单与数量</div>
+    <div class="p-form-grid">
+      <div class="p-field"><label>选择已确认订单 *</label>
+        <select id="fShipSo">
+          ${approvedOrders.map(o => `<option value="${o.soNo}">${o.soNo} · ${o.items[0].model} (未发 ${(o.items[0].qty - o.items[0].shipped).toLocaleString()} 颗)</option>`).join('')}
+        </select>
+      </div>
+      <div class="p-field"><label>本次发货数量（颗）*</label><input type="number" id="fShipQty" value="10000" /></div>
+      <div class="p-field"><label>期望发货日期 *</label><input type="date" id="fShipDate" value="2026-12-22" /></div>
+      <div class="p-field"><label>收货地址</label><input id="fShipAddr" value="上海市XX科技园6幢C座402室" /></div>
+    </div>
+  `, `
+    <button class="p-btn" onclick="closePortalModal()">取消</button>
+    <button class="p-btn p-btn-primary" onclick="submitCreateShip()">提交发货申请</button>
+  `);
+}
+function submitCreateShip() {
+  const soNo = document.getElementById('fShipSo').value;
+  const ord = simState.orders.find(o => o.soNo === soNo);
+  const qty = Number(document.getElementById('fShipQty').value) || 10000;
+  const reqNo = 'SHIP-20261217-0' + (simState.ships.length + 1);
+  simState.ships.unshift({
+    id: Date.now(), reqNo, soNo, contractNo: ord ? ord.contractNo : '-',
+    expectDate: document.getElementById('fShipDate').value || '2026-12-22',
+    address: document.getElementById('fShipAddr').value,
+    auditStatus: '待审核', receiveStatus: '待发货', creator: '张总', createdAt: '2026-12-17 10:35:00',
+    signBack: false, signBackFile: '',
+    brand: ord ? ord.items[0].brand : 'DEMO-IC', model: ord ? ord.items[0].model : 'PM9512ES8',
+    pkg: ord ? ord.items[0].pkg : 'ESOP-8', unit: '颗', qty, lineRemark: '客户端在线发起拉货'
+  });
+  closePortalModal();
+  renderSimulator();
+  showToast(`发货申请 ${reqNo} 已提交，我们确认后将尽快为您安排发运！`);
+}
+
+function openSignBackModal(id) {
+  const s = simState.ships.find(x => x.id === id);
+  if (!s) return;
+  openPortalModal(`上传回签单 · ${s.reqNo}`, `
+    <div class="p-section-bar">电子回签单云端存档（省去寄送纸质回单，支持随时覆盖更新）</div>
+    <p style="color:#4b5563;margin-top:0;">支持 PDF / JPG / PNG 格式。收货签字后拍照或扫描上传即可永久留档，月底对账核查更方便。</p>
+    <div style="border:2px dashed #93c5fd;background:#f8fbff;border-radius:10px;padding:22px;text-align:center;">
+      <div style="font-size:14px;font-weight:700;color:#1d4ed8;">${s.signBack ? `当前已存档：${s.signBackFile}` : '点击下方按钮模拟上传签收单'}</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:6px;">示例文件：${s.reqNo}_签收回执.pdf（1.2 MB）</div>
+    </div>
+  `, `
+    <button class="p-btn" onclick="closePortalModal()">取消</button>
+    <button class="p-btn p-btn-primary" onclick="confirmSignBack(${s.id})">${s.signBack ? '覆盖上传新回签单' : '模拟上传回签单'}</button>
+  `);
+}
+function confirmSignBack(id) {
+  const s = simState.ships.find(x => x.id === id);
+  if (!s) return;
+  s.signBack = true;
+  s.signBackFile = `${s.reqNo}_签收回执.pdf`;
+  closePortalModal();
+  renderSimulator();
+  showToast('回签单已成功上传存档，随时可在线查阅！');
+}
+
+function openStmtPdfModal(id) {
+  const st = simState.statements.find(x => x.id === id);
+  if (!st) return;
+  openPortalModal(`对账单 PDF 预览 · ${st.stmtNo}`, `
+    <div style="border:1px solid #d1d5db;border-radius:8px;padding:18px;background:#fcfcfd;">
+      <div style="text-align:center;font-size:17px;font-weight:800;margin-bottom:4px;">月 度 往 来 对 账 单（PDF 示意）</div>
+      <div style="text-align:center;font-size:12px;color:#6b7280;margin-bottom:14px;">对账单号：${st.stmtNo} ｜ 对账期间：${st.period}</div>
+      <div class="p-table-wrap">
+        <table class="p-table" style="min-width:520px;">
+          <thead><tr><th>出库日期</th><th>出库单号</th><th>采购订单号</th><th>产品型号</th><th>对账数量</th><th>含税单价</th><th>金额(RMB)</th></tr></thead>
+          <tbody>
+            ${st.lines.map(l => `
+              <tr><td>${l.date}</td><td>${l.shipNo}</td><td>${l.soNo}</td><td><strong>${l.model}</strong></td><td>${l.qty.toLocaleString()}</td><td>¥${l.price}</td><td><strong>¥${l.amt.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</strong></td></tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;flex-wrap:wrap;gap:8px;">
+        <span>供方盖章：<strong>（已电子预签）</strong></span>
+        <span>需方盖章：<strong>${st.dualSeal ? '已完成双章回传' : '核对无误后盖章回传'}</strong></span>
+        <span style="font-size:15px;font-weight:800;color:#1677ff;">本期合计：¥${st.amount.toLocaleString('zh-CN', { minimumFractionDigits: 2 })}</span>
+      </div>
+    </div>
+  `, `
+    <button class="p-btn" onclick="showToast('已模拟下载 ${st.stmtNo}.pdf')">⬇ 模拟下载 PDF</button>
+    <button class="p-btn p-btn-primary" onclick="closePortalModal();openDualSealModal(${st.id})">上传双章件 →</button>
+  `);
+}
+
+function openDualSealModal(id) {
+  const st = simState.statements.find(x => x.id === id);
+  if (!st) return;
+  openPortalModal(`上传双章对账单 · ${st.stmtNo}`, `
+    <div class="p-section-bar">上传盖章扫描件，完成本期对账归档</div>
+    <div style="border:2px dashed #93c5fd;background:#f8fbff;border-radius:10px;padding:22px;text-align:center;">
+      <div style="font-size:14px;font-weight:700;color:#1d4ed8;">${st.dualSeal ? `已存档双章件：${st.dualSealFile}` : '点击下方按钮模拟回传双章 PDF'}</div>
+      <div style="font-size:12px;color:#6b7280;margin-top:6px;">上传后永久留存在您的对账单列表中，后续随时可下载备查</div>
+    </div>
+  `, `
+    <button class="p-btn" onclick="closePortalModal()">取消</button>
+    <button class="p-btn p-btn-primary" onclick="confirmDualSeal(${st.id})">${st.dualSeal ? '覆盖上传双章件' : '模拟上传双章件'}</button>
+  `);
+}
+function confirmDualSeal(id) {
+  const st = simState.statements.find(x => x.id === id);
+  if (!st) return;
+  st.dualSeal = true;
+  st.dualSealFile = `${st.stmtNo}_双章扫描件.pdf`;
+  closePortalModal();
+  renderSimulator();
+  showToast('双章对账单已上传完成，随时可在列表查阅下载！');
+}
+
+/* =========================
+   4. AUTO-PLAY CUSTOMER ORDER JOURNEY
+   ========================= */
+const JOURNEY_STEPS = [
+  {
+    step: '① 在线发起产品询价',
+    desc: '选择型号 PM9512ES8 与目标数量，30 秒提交询价',
+    stage: '1/6 报价已确认',
+    field: 'jf-rfq', valId: 'jv-rfq', val: 'RFQ-20261217-01 · 核准价 ¥0.228（90天有效）',
+    tip: '不用反复发微信等报价表，核准后的价格与有效期自动归档，随时查阅。'
+  },
+  {
+    step: '② 从有效报价一键下采购单',
+    desc: '勾选 PM9512ES8，输入 50,000 颗，自动算出总价并提交',
+    stage: '2/6 订单已受理',
+    field: 'jf-so', valId: 'jv-so', val: 'SO-20261217-08 / 合同 HT-DEMO-20261217',
+    extra: [['jf-prod','jv-prod','PM9512ES8 / ESOP-8 / 50,000 颗'], ['jf-amt','jv-amt','¥ 11,400.00（自动核算，免手算）']],
+    tip: '自动带出准确单价与收货地址，省去手抄 Excel，不会因为填错价格反复修改。'
+  },
+  {
+    step: '③ 在 Backlog 随时查看确认交期',
+    desc: '交期确认后立即可见，不用发消息反复追问',
+    stage: '3/6 交期清晰透明',
+    field: 'jf-date', valId: 'jv-date', val: '要求交期 CRD: 2027-01-20 ｜ 确认交期 CSD: 2027-01-20',
+    tip: '未发数量与确认交期同屏透明展示，若您的产线有变化还能在窗口内自助调期。'
+  },
+  {
+    step: '④ 按您的节奏在线申请拉货',
+    desc: '先安排发货 20,000 颗，填好期望日期提交发货申请',
+    stage: '4/6 发货安排中',
+    field: 'jf-ship', valId: 'jv-ship', val: 'SHIP-20261217-02（已安排发运 · 顺丰单号同步可见）',
+    tip: '支持分批灵活拉货，发货进度与快递单号直接在线查看，收货安排更有序。'
+  },
+  {
+    step: '⑤ 收货拍照上传电子回签单',
+    desc: '签收后直接拍照或上传 PDF，云端永久留档',
+    stage: '5/6 已签收归档',
+    field: 'jf-ship', valId: 'jv-ship', val: '已签收 20,000 颗 · ✅ 电子回签单已存档',
+    tip: '再也不用保存一叠纸质送货单，也不用担心财务要回单时找不到。'
+  },
+  {
+    step: '⑥ 下载月度对账 PDF & 回传双章',
+    desc: '一键下载明细对账单核对，盖章后线上回传完成闭环',
+    stage: '6/6 月度对账完成',
+    field: 'jf-stmt', valId: 'jv-stmt', val: 'AR-202612-018（¥4,560.00）· ✅ 双章件已归档',
+    tip: '所有往来账目按月清晰归档，财务核对 3 分钟搞定，历史账单随时一键下载！'
+  }
+];
+
+let journeyTimers = [];
+function renderJourneyFeed(activeIdx) {
+  document.getElementById('journeyFeed').innerHTML = JOURNEY_STEPS.map((s, idx) => `
+    <div class="journey-item ${idx < activeIdx ? 'done' : idx === activeIdx ? 'active' : ''}">
+      <div class="row1">
+        <span>${s.step}</span>
+        <span style="font-size:11.5px;color:${idx <= activeIdx ? 'var(--green)' : 'var(--dim)'};">${idx < activeIdx ? '已完成 ✓' : idx === activeIdx ? '进行中…' : '待开始'}</span>
+      </div>
+      <div class="row2">${s.desc}</div>
+    </div>
+  `).join('');
+}
+
+function clearJourneyMirror() {
+  ['jv-rfq','jv-so','jv-prod','jv-amt','jv-date','jv-ship','jv-stmt'].forEach(id => {
+    document.getElementById(id).textContent = '—';
+  });
+  document.querySelectorAll('.m-field').forEach(el => el.classList.remove('flash'));
+  document.getElementById('jStageTag').textContent = '演示启动中…';
+  document.getElementById('jBenefitTip').textContent = '马上为您演示每一步的省心体验…';
+}
+
+function startJourneyDemo() {
+  journeyTimers.forEach(t => clearTimeout(t));
+  journeyTimers = [];
+  clearJourneyMirror();
+  renderJourneyFeed(-1);
+  document.getElementById('journeyStatusText').textContent = '正在为您演示一笔订单的全流程自助体验…';
+
+  JOURNEY_STEPS.forEach((s, idx) => {
+    const t = setTimeout(() => {
+      renderJourneyFeed(idx);
+      document.querySelectorAll('.m-field').forEach(el => el.classList.remove('flash'));
+      document.getElementById(s.valId).textContent = s.val;
+      document.getElementById(s.field).classList.add('flash');
+      if (s.extra) {
+        s.extra.forEach(([fId, vId, val]) => {
+          document.getElementById(vId).textContent = val;
+          document.getElementById(fId).classList.add('flash');
+        });
+      }
+      document.getElementById('jStageTag').textContent = s.stage;
+      document.getElementById('jBenefitTip').textContent = s.tip;
+      if (idx === JOURNEY_STEPS.length - 1) {
+        const doneTimer = setTimeout(() => {
+          renderJourneyFeed(JOURNEY_STEPS.length);
+          document.getElementById('journeyStatusText').textContent = '演示完成！可点击「再看一遍」重新播放。';
+        }, 700);
+        journeyTimers.push(doneTimer);
+      }
+    }, 650 + idx * 1750);
+    journeyTimers.push(t);
+  });
+}
+
+/* =========================
+   5. SHEET, TOAST, SCROLL & INIT
+   ========================= */
+function openSheet() { document.getElementById('sheetMask').classList.add('open'); }
+function closeSheet() { document.getElementById('sheetMask').classList.remove('open'); }
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = Math.min(100, Math.max(0, pct)) + '%';
+});
+
+const menuBtn = document.getElementById('menuBtn');
+const mDrawer = document.getElementById('mDrawer');
+menuBtn.addEventListener('click', () => mDrawer.classList.toggle('open'));
+mDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mDrawer.classList.remove('open')));
+
+let journeyStarted = false;
+const journeyObserver = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting && !journeyStarted) {
+    journeyStarted = true;
+    startJourneyDemo();
+  }
+}, { threshold: 0.25 });
+
+renderWorkflow();
+renderSimulator();
+renderJourneyFeed(-1);
+journeyObserver.observe(document.getElementById('journey'));
+</script>
+</body>
+</html>
