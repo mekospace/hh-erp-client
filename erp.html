@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>HH ERP · 完整版介绍与 1:1 实机菜单演示</title>
+<meta name="description" content="HH ERP 完整介绍与实机互动演示：老板驾驶舱、1:1真实8大菜单28子功能可操作模拟器、全流程微信操作、私有化部署、AI对话下单与版本对比。" />
+<style>
+:root {
+  --bg: #060913;
+  --bg2: #0b1024;
+  --panel: rgba(255, 255, 255, 0.035);
+  --panel2: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #eef2ff;
+  --muted: #9aa8c7;
+  --dim: #6b789b;
+  --blue: #5b8cff;
+  --cyan: #35e6ff;
+  --purple: #a06bff;
+  --gold: #ffc857;
+  --green: #2ee6a8;
+  --red: #ff6b81;
+  --grad: linear-gradient(120deg, #5b8cff 0%, #35e6ff 45%, #a06bff 100%);
+  --hero-grad: linear-gradient(100deg, #ffffff 0%, #35e6ff 38%, #ffc857 72%, #ff6b81 100%);
+  --maxw: 1220px;
+  --ant-blue: #1677ff;
+  --ant-blue-hover: #4096ff;
+  --ant-bg: #f5f7fa;
+  --ant-text: #1f2937;
+  --ant-muted: #6b7280;
+  --ant-border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 42% at 12% 8%, rgba(91, 140, 255, 0.20), transparent 65%),
+    radial-gradient(50% 40% at 88% 12%, rgba(160, 107, 255, 0.16), transparent 62%),
+    radial-gradient(45% 40% at 50% 92%, rgba(53, 230, 255, 0.10), transparent 65%),
+    linear-gradient(180deg, #070b18 0%, #060913 60%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.35;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
+}
+
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--grad);
+  box-shadow: 0 0 14px rgba(91, 140, 255, 0.8);
+  z-index: 200;
+  transition: width 0.08s linear;
+}
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+section { padding: 88px 0; position: relative; }
+section + section { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.hide { display: none !important; }
+
+/* Enlarged Crisp Top Navbar */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 150;
+  height: 76px;
+  background: rgba(6, 9, 19, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--maxw); margin: 0 auto; height: 100%; padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 12px;
+  text-decoration: none; color: var(--text); font-weight: 800; flex-shrink: 0;
+}
+.brand-icon {
+  width: 40px; height: 40px; border-radius: 11px;
+  background: linear-gradient(135deg, #35e6ff 0%, #5b8cff 52%, #a06bff 100%);
+  box-shadow: 0 0 20px rgba(53, 230, 255, 0.35);
+  display: grid; place-items: center;
+}
+.brand-text { font-size: 22px; display: flex; align-items: center; gap: 6px; }
+.brand-text .accent {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.nav-links a {
+  color: #cbd5f0; text-decoration: none; font-size: 15.5px; font-weight: 600;
+  transition: color 0.18s; white-space: nowrap;
+}
+.nav-links a:hover { color: #ffffff; }
+.nav-links a.hl { color: var(--cyan); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-actions .btn-primary { font-size: 15px; padding: 10px 18px; }
+.menu-btn {
+  display: none; width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--panel2); color: var(--text);
+  cursor: pointer; align-items: center; justify-content: center;
+}
+.m-drawer {
+  display: none; position: fixed; top: 76px; left: 0; right: 0;
+  background: rgba(9, 14, 30, 0.96); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border); padding: 14px 20px 20px; z-index: 140;
+  flex-direction: column; gap: 6px;
+}
+.m-drawer.open { display: flex; }
+.m-drawer a {
+  color: var(--text); text-decoration: none; padding: 11px 12px;
+  border-radius: 10px; font-size: 15px; font-weight: 600; background: rgba(255, 255, 255, 0.03);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 11px; padding: 11px 20px; font-size: 14.5px; font-weight: 700;
+  text-decoration: none; cursor: pointer; border: none; font-family: inherit;
+  transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--grad); color: #06101f; box-shadow: 0 8px 24px rgba(91, 140, 255, 0.32); }
+.btn-gold { background: linear-gradient(120deg, #ffd97a 0%, #ffb733 100%); color: #06101f; box-shadow: 0 8px 22px rgba(255, 200, 87, 0.25); }
+.btn-ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--border-strong); }
+.btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 9px; }
+
+/* Typography */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--cyan); margin-bottom: 14px;
+}
+.eyebrow::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: var(--grad); }
+.sec-title { margin: 0 0 12px; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.2; font-weight: 900; letter-spacing: -0.015em; }
+.sec-title .g, .g { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sec-lead { margin: 0 0 30px; max-width: 780px; color: var(--muted); font-size: 15.5px; }
+
+/* Hero (Boss v2 heritage + Live Simulator CTA) */
+.hero { padding: 120px 0 64px; }
+.hero-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.hero-brand .mark {
+  width: 52px; height: 52px; border-radius: 15px;
+  background: linear-gradient(135deg, #35e6ff 0%, #5b8cff 52%, #a06bff 100%);
+  box-shadow: 0 0 28px rgba(53, 230, 255, 0.35);
+  display: grid; place-items: center;
+}
+.hero-brand .hb-name { font-size: 28px; font-weight: 900; }
+.hero-brand .hb-tag { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+h1.v2-h1 {
+  margin: 0 0 24px;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.12; font-weight: 900;
+  background: var(--hero-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.four a.card4 {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 168px; padding: 22px; border-radius: 22px; text-decoration: none; color: #06101f;
+  position: relative; overflow: hidden; transition: transform 0.22s, box-shadow 0.22s;
+}
+.four a.card4:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35); }
+.c1 { background: linear-gradient(145deg, #7af0ff 0%, #2f7bff 100%); }
+.c2 { background: linear-gradient(145deg, #ffe08a 0%, #ff8a3d 100%); }
+.c3 { background: linear-gradient(145deg, #9dffd2 0%, #12c48a 100%); }
+.c4 { background: linear-gradient(145deg, #ff9ad5 0%, #a06bff 55%, #5b8cff 100%); }
+.card4 .idx { font-size: 42px; font-weight: 900; line-height: 1; opacity: 0.85; }
+.card4 .lbl { font-size: 21px; font-weight: 900; margin-top: 18px; }
+.hero-sim-banner {
+  margin-top: 22px;
+  background: linear-gradient(120deg, rgba(91, 140, 255, 0.16), rgba(53, 230, 255, 0.10), rgba(160, 107, 255, 0.16));
+  border: 1px solid rgba(53, 230, 255, 0.34);
+  border-radius: 18px;
+  padding: 16px 22px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+
+/* =========================
+   1:1 REAL 8-MENU / 28-SUBMENU ERP SIMULATOR
+   ========================= */
+.sim-tips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.sim-chip {
+  font-size: 12.5px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(91, 140, 255, 0.12); border: 1px solid rgba(91, 140, 255, 0.28); color: #cfe0ff;
+}
+.browser-shell {
+  border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(53, 230, 255, 0.12);
+  background: #0d1324;
+}
+.browser-bar {
+  height: 44px; padding: 0 16px; background: #10172b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.dots { display: flex; gap: 7px; }
+.dots span { width: 11px; height: 11px; border-radius: 50%; }
+.dots .r { background: #ff5f57; } .dots .y { background: #febc2e; } .dots .g { background: #28c840; }
+.url-bar {
+  flex: 1; max-width: 560px; background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 4px 12px;
+  font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.sim-reset-btn {
+  background: rgba(255, 255, 255, 0.08); color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 7px; padding: 4px 10px;
+  font-size: 12px; cursor: pointer; font-family: inherit;
+}
+
+.erp-app { background: var(--ant-bg); color: var(--ant-text); min-height: 690px; display: flex; flex-direction: column; }
+.erp-topbar {
+  height: 52px; background: #fff; border-bottom: 1px solid var(--ant-border);
+  padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.erp-company { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; color: #111827; white-space: nowrap; }
+.erp-chip-icon {
+  width: 28px; height: 28px; border-radius: 7px; background: #e6f4ff; color: var(--ant-blue);
+  display: grid; place-items: center; font-size: 13px; font-weight: 800; flex-shrink: 0;
+}
+.erp-user { display: flex; align-items: center; gap: 12px; font-size: 13px; color: #374151; flex-shrink: 0; white-space: nowrap; }
+.erp-avatar {
+  width: 28px; height: 28px; border-radius: 50%; background: #1677ff; color: #fff;
+  display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.erp-body { flex: 1; display: flex; min-height: 638px; }
+
+/* Authentic Collapsible 8-Group Sidebar */
+.erp-sidebar {
+  width: 222px; background: #fff; border-right: 1px solid var(--ant-border);
+  padding: 8px 6px; display: flex; flex-direction: column; gap: 2px;
+  flex-shrink: 0; max-height: 680px; overflow-y: auto;
+}
+.sb-parent {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 11px; border-radius: 7px; font-size: 13.5px; font-weight: 600;
+  color: #1f2937; cursor: pointer; border: none; background: transparent; width: 100%;
+  text-align: left; font-family: inherit; transition: background 0.14s, color 0.14s;
+}
+.sb-parent:hover { background: #f3f4f6; }
+.sb-parent.active-leaf { background: #e6f4ff; color: var(--ant-blue); font-weight: 700; }
+.sb-parent .left { display: flex; align-items: center; gap: 8px; }
+.sb-parent .chev { font-size: 11px; color: #9ca3af; transition: transform 0.16s; }
+.sb-parent.open .chev { transform: rotate(180deg); color: var(--ant-blue); }
+.sb-children { display: none; flex-direction: column; gap: 2px; padding: 2px 0 4px 14px; }
+.sb-children.open { display: flex; }
+.sb-child {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 10px 7px 14px; border-radius: 6px; font-size: 12.8px; color: #4b5563;
+  cursor: pointer; border: none; background: transparent; width: 100%; text-align: left;
+  font-family: inherit; transition: all 0.14s;
+}
+.sb-child:hover { background: #f3f4f6; color: #111827; }
+.sb-child.active { background: #e6f4ff; color: var(--ant-blue); font-weight: 700; }
+.erp-badge {
+  font-size: 10.5px; padding: 0 6px; border-radius: 999px;
+  background: #fff1f0; color: #cf1322; border: 1px solid #ffa39e; font-weight: 700;
+}
+
+.erp-mobile-bar {
+  display: none; background: #fff; border-bottom: 1px solid var(--ant-border);
+  padding: 8px 10px; flex-direction: column; gap: 6px;
+}
+.erp-m-groups, .erp-m-subs { display: flex; gap: 6px; overflow-x: auto; }
+.erp-m-groups button, .erp-m-subs button {
+  flex-shrink: 0; padding: 5px 11px; border-radius: 999px; border: 1px solid #d9d9d9;
+  background: #fff; color: #374151; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.erp-m-groups button.active { background: var(--ant-blue); color: #fff; border-color: var(--ant-blue); }
+.erp-m-subs button.active { background: #e6f4ff; color: var(--ant-blue); border-color: #91caff; }
+
+.erp-workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.erp-tabs-bar {
+  background: #fff; border-bottom: 1px solid #eceef2; padding: 0 12px;
+  display: flex; align-items: center; gap: 4px; overflow-x: auto; min-height: 38px;
+}
+.erp-tab {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px;
+  font-size: 12.5px; color: #6b7280; border-bottom: 2px solid transparent;
+  cursor: pointer; white-space: nowrap; background: transparent; border-top: none; border-left: none; border-right: none; font-family: inherit;
+}
+.erp-tab.active { color: var(--ant-blue); font-weight: 700; border-bottom-color: var(--ant-blue); }
+.erp-tab .x { font-size: 12px; color: #9ca3af; padding: 0 2px; border-radius: 4px; }
+.erp-tab .x:hover { background: #f3f4f6; color: #111827; }
+.erp-main { flex: 1; padding: 16px 18px; overflow-x: auto; min-width: 0; }
+
+/* Inner ERP Components */
+.p-card { background: #fff; border-radius: 10px; border: 1px solid var(--ant-border); padding: 16px 18px; }
+.p-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.p-toolbar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.p-title { font-size: 16px; font-weight: 700; color: #111827; margin: 0; }
+.p-sub { font-size: 12.5px; color: var(--ant-muted); }
+.p-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 6px;
+  font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1px solid #d9d9d9; background: #fff;
+  color: #374151; font-family: inherit; transition: all 0.15s;
+}
+.p-btn:hover { border-color: var(--ant-blue); color: var(--ant-blue); }
+.p-btn-primary { background: var(--ant-blue); border-color: var(--ant-blue); color: #fff; }
+.p-btn-primary:hover { background: var(--ant-blue-hover); border-color: var(--ant-blue-hover); color: #fff; }
+.p-btn-ai { background: linear-gradient(120deg, #eff6ff, #f5f3ff); border-color: #93c5fd; color: #4f46e5; }
+.p-btn-danger { color: #cf1322; border-color: #ffa39e; background: #fff1f0; }
+.p-btn-link { border: none; background: transparent; color: var(--ant-blue); padding: 2px 4px; font-weight: 600; }
+.p-btn-link:hover { text-decoration: underline; }
+.p-btn-xs { padding: 3px 8px; font-size: 12px; }
+.p-pills { display: inline-flex; background: #f3f4f6; border-radius: 7px; padding: 3px; gap: 2px; }
+.p-pills button { border: none; background: transparent; color: #4b5563; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 5px; cursor: pointer; font-family: inherit; }
+.p-pills button.active { background: #fff; color: var(--ant-blue); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.p-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #edf0f4; border-radius: 8px; }
+table.p-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; min-width: 680px; }
+table.p-table.wide-table { min-width: 1060px; }
+table.p-table th { background: #fafafa; color: #374151; font-weight: 700; text-align: left; padding: 9px 10px; border-bottom: 1px solid #eceef2; white-space: nowrap; }
+table.p-table td { padding: 9px 10px; border-bottom: 1px solid #f2f4f7; color: #1f2937; vertical-align: middle; white-space: nowrap; }
+table.p-table tr:last-child td { border-bottom: none; }
+table.p-table tr:hover td { background: #f8fbff; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.tag-green { background: #f6ffed; color: #389e0d; border: 1px solid #b7eb8f; }
+.tag-blue { background: #e6f4ff; color: #0958d9; border: 1px solid #91caff; }
+.tag-orange { background: #fff7e6; color: #d46b08; border: 1px solid #ffd591; }
+.tag-red { background: #fff1f0; color: #cf1322; border: 1px solid #ffa39e; }
+.tag-gray { background: #f5f5f5; color: #595959; border: 1px solid #d9d9d9; }
+
+.kpi-row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.kpi-row-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+.kpi-card-light {
+  border-radius: 10px; padding: 12px 14px; border: 1px solid #e5e7eb; background: #fafafa;
+  cursor: pointer; transition: all 0.15s;
+}
+.kpi-card-light.k-blue { background: #f0f7ff; border-color: #91caff; }
+.kpi-card-light.k-red { background: #fff2f0; border-color: #ffccc7; }
+.kpi-card-light.k-gold { background: #fffbe6; border-color: #ffe58f; }
+.kpi-card-light.k-green { background: #f6ffed; border-color: #b7eb8f; }
+.kpi-card-light .k { font-size: 12px; color: #4b5563; font-weight: 600; }
+.kpi-card-light .v { font-size: 20px; font-weight: 800; color: #111827; margin-top: 3px; }
+.kpi-card-light.k-red .v { color: #cf1322; }
+.kpi-card-light.k-gold .v { color: #d48806; }
+.kpi-card-light.k-green .v { color: #389e0d; }
+.kpi-card-light .s { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+.cfg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.cfg-item {
+  border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; background: #fafafa;
+  cursor: pointer; transition: all 0.15s;
+}
+.cfg-item:hover { border-color: var(--ant-blue); background: #f0f7ff; }
+.cfg-item .t { font-size: 13.5px; font-weight: 700; color: #111827; }
+.cfg-item .d { font-size: 11.5px; color: #6b7280; margin-top: 3px; }
+
+.split-pane { display: grid; grid-template-columns: 180px 1fr; gap: 14px; }
+.cat-tree { border: 1px solid #eceef2; border-radius: 8px; padding: 10px; background: #fafafa; }
+.cat-item {
+  display: flex; align-items: center; justify-content: space-between; padding: 7px 9px;
+  border-radius: 6px; font-size: 12.5px; cursor: pointer; border: none; background: transparent;
+  width: 100%; text-align: left; font-family: inherit; color: #374151;
+}
+.cat-item.active { background: #e6f4ff; color: var(--ant-blue); font-weight: 700; }
+
+.sim-home-timeline { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 16px 6px 14px; position: relative; overflow-x: auto; }
+.sim-home-timeline::before { content: ""; position: absolute; left: 30px; right: 30px; top: 50%; height: 2px; background: #e5e7eb; z-index: 0; }
+.sim-step-btn {
+  position: relative; z-index: 1; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+  padding: 9px 10px; min-width: 104px; cursor: pointer; text-align: center; font-family: inherit;
+}
+.sim-step-btn.active { border-color: var(--ant-blue); background: #e6f4ff; box-shadow: 0 4px 12px rgba(22, 119, 255, 0.16); }
+.sim-step-btn .s { font-size: 14px; font-weight: 800; color: var(--ant-blue); }
+.sim-step-btn .t { font-size: 12.5px; font-weight: 700; color: #111827; margin-top: 2px; }
+.sim-step-btn .d { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+.chart-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-bottom: 14px; }
+.chart-box { border: 1px solid #eceef2; border-radius: 8px; padding: 14px; background: #fff; }
+.chart-box h4 { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: #1f2937; }
+
+/* =========================
+   BOSS V2 SECTIONS (Cockpit, WeChat, On-Premise, AI Demo, Modules, Editions, Compare)
+   ========================= */
+.sales-title-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+.range-btns { display: inline-flex; gap: 8px; }
+.range-btn {
+  padding: 7px 16px; border-radius: 999px; border: 1px solid var(--border-strong);
+  background: var(--panel); color: var(--muted); font-size: 13.5px; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: all 0.18s;
+}
+.range-btn.on { background: var(--grad); color: #06101f; border-color: transparent; }
+
+.cock-panel {
+  background: rgba(12, 18, 36, 0.72); border: 1px solid var(--border-strong);
+  border-radius: 22px; padding: 22px 24px;
+}
+.cp-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.cp-left { display: flex; align-items: center; gap: 10px; }
+.cp-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.cp-dot.gold { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.cp-title { font-size: 16px; font-weight: 800; }
+.cp-chip { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; background: rgba(53, 230, 255, 0.14); color: var(--cyan); font-weight: 700; }
+.cp-date { font-size: 13px; color: var(--muted); }
+
+.dark-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.dark-kpi-row.cols3 { grid-template-columns: repeat(3, 1fr); }
+.dkpi {
+  background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px 18px; text-align: left; color: var(--text); cursor: pointer; font-family: inherit;
+  transition: all 0.18s;
+}
+.dkpi:hover { border-color: rgba(53, 230, 255, 0.45); transform: translateY(-2px); }
+.dkpi[aria-pressed="true"] { border-color: var(--cyan); background: rgba(53, 230, 255, 0.08); box-shadow: 0 0 0 1px rgba(53, 230, 255, 0.3); }
+.dkpi.late { border-color: rgba(255, 107, 129, 0.35); }
+.dkpi.late .kpi-l, .dkpi.late .kpi-v { color: var(--red); }
+.dkpi.gold .kpi-v { color: var(--gold); }
+.dkpi .kpi-l { font-size: 13px; color: var(--muted); font-weight: 600; }
+.dkpi .kpi-v { font-size: 28px; font-weight: 900; margin: 6px 0 4px; }
+.dkpi .kpi-v small { font-size: 14px; font-weight: 600; color: var(--muted); }
+.dkpi .kpi-d { font-size: 12.5px; color: var(--muted); }
+.dkpi .kpi-link { font-size: 12.5px; color: var(--cyan); font-weight: 700; margin-top: 8px; }
+
+.drill { background: rgba(6, 9, 19, 0.55); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.drill-h { font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+.drill-h span { color: var(--dim); font-weight: 500; font-size: 12px; }
+.dt-row { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1fr; gap: 10px; padding: 9px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 13px; }
+.dt-row.head { color: var(--dim); font-weight: 700; background: rgba(255, 255, 255, 0.03); border-radius: 8px; }
+.dt-row.more { color: var(--muted); font-weight: 700; border-bottom: none; }
+.dt-row .pos { color: var(--green); font-weight: 700; }
+.dt-row .tag-u { color: var(--red); font-weight: 700; }
+
+/* AR / AP Buckets */
+.ar-ap-title { font-size: 20px; font-weight: 900; margin: 26px 0 12px; }
+.buckets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 14px; }
+.buckets.ap6 { grid-template-columns: repeat(6, 1fr); }
+.bucket {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px 14px;
+}
+.bucket.over { border-color: rgba(255, 107, 129, 0.4); background: rgba(255, 107, 129, 0.06); }
+.bucket.soft { border-color: rgba(255, 107, 129, 0.25); background: rgba(255, 107, 129, 0.03); }
+.bucket.prepay { border-color: rgba(255, 200, 87, 0.45); background: rgba(255, 200, 87, 0.07); }
+.bucket .b-n { font-size: 11.5px; color: var(--dim); font-weight: 800; }
+.bucket h4 { margin: 4px 0 8px; font-size: 14.5px; font-weight: 800; }
+.bucket.over h4 { color: var(--red); }
+.bucket.prepay h4 { color: var(--gold); }
+.bucket .b-amt { font-size: 21px; font-weight: 900; margin-bottom: 6px; }
+.bucket p { margin: 0; font-size: 12px; color: var(--muted); }
+
+.rule-card {
+  background: rgba(255, 200, 87, 0.05); border: 1px solid rgba(255, 200, 87, 0.24);
+  border-radius: 14px; padding: 14px 18px; margin-bottom: 10px;
+}
+.rule-card .rc-title { color: var(--gold); font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+.rule-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+.rule-card b { color: var(--text); }
+
+/* Inventory aging strip */
+.seg-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.seg { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+.seg.warn { border-color: rgba(255, 200, 87, 0.35); background: rgba(255, 200, 87, 0.06); }
+.seg.urgent { border-color: rgba(255, 107, 129, 0.4); background: rgba(255, 107, 129, 0.07); }
+.seg-k { font-size: 13.5px; color: var(--muted); font-weight: 700; }
+.seg-v { font-size: 30px; font-weight: 900; margin: 6px 0 4px; }
+.seg.warn .seg-v { color: var(--gold); }
+.seg.urgent .seg-v { color: var(--red); }
+.seg-d { font-size: 12.5px; color: var(--dim); }
+.urgent-block { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; }
+.ub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 12px 0; }
+.ub-card { background: rgba(6, 9, 19, 0.55); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+.ub-k { color: var(--cyan); font-weight: 800; font-size: 14.5px; margin-bottom: 6px; }
+.ub-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+/* WeChat section */
+.dev-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.dev { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+.dev h4 { margin: 0 0 8px; font-size: 16.5px; font-weight: 800; }
+.dev p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.wx-shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.wx-card {
+  background: var(--panel); border: 1px solid var(--border-strong); border-radius: 22px;
+  padding: 20px; display: flex; flex-direction: column; gap: 14px;
+}
+.wx-mock {
+  background: #f3f4f6; color: #111827; border-radius: 16px; padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.wx-mock-hd { font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid #e5e7eb; margin-bottom: 10px; }
+.wx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.wx-cell { background: #fff; border-radius: 8px; padding: 8px 4px; text-align: center; font-size: 11px; font-weight: 600; color: #374151; border: 1px solid #e5e7eb; }
+.wx-push-item { background: #fff; border-radius: 10px; padding: 11px 13px; border: 1px solid #e5e7eb; margin-bottom: 8px; font-size: 12.5px; }
+
+/* On-Premise & AI Demo */
+.core-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center; }
+.core-points { margin: 14px 0 0; padding-left: 18px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.ed-box {
+  background: linear-gradient(145deg, rgba(91, 140, 255, 0.14), rgba(53, 230, 255, 0.05));
+  border: 1px solid rgba(53, 230, 255, 0.35); border-radius: 20px; padding: 24px;
+}
+.ed-box .tag-l { font-size: 12px; font-weight: 800; color: var(--cyan); letter-spacing: 0.08em; }
+.ed-box h3 { margin: 8px 0 8px; font-size: 22px; font-weight: 900; }
+.ed-box p { margin: 0; font-size: 14px; color: var(--muted); }
+
+.ai-demo { display: grid; grid-template-columns: 360px 1fr; gap: 18px; margin-top: 22px; align-items: stretch; }
+.ai-chat {
+  background: rgba(12, 18, 36, 0.85); border: 1px solid var(--border-strong);
+  border-radius: 18px; display: flex; flex-direction: column; height: 460px; overflow: hidden;
+}
+.chat-h { padding: 13px 16px; border-bottom: 1px solid var(--border); font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; }
+.chat-h span { color: var(--cyan); font-size: 12px; }
+.chat-b { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.bubble { max-width: 88%; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+.bubble small { display: block; font-size: 10.5px; opacity: 0.7; margin-bottom: 2px; font-weight: 700; }
+.bubble.me { align-self: flex-end; background: #1d4ed8; color: #fff; }
+.bubble.ai { align-self: flex-start; background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border); }
+.bubble .pick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.bubble .pick span { background: rgba(53, 230, 255, 0.18); color: var(--cyan); border: 1px solid rgba(53, 230, 255, 0.4); border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; }
+
+.po-stage {
+  background: #f4f6f8; color: #1f2937; border-radius: 18px; padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16); min-height: 460px; overflow: hidden;
+}
+.po-blank {
+  height: 100%; min-height: 420px; display: grid; place-items: center;
+  border: 2px dashed #cbd5e1; border-radius: 12px; color: #64748b; font-size: 14.5px; font-weight: 600;
+}
+.po-top { display: flex; justify-content: space-between; align-items: center; font-size: 15px; margin-bottom: 8px; }
+.po-top span { font-size: 11.5px; background: #e6f4ff; color: #1677ff; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+.po-head { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.po-f { background: #fff; border: 1px solid #e5e7eb; border-radius: 7px; padding: 6px 9px; }
+.po-f.wide { grid-column: span 3; }
+.po-f label { display: block; font-size: 11px; color: #6b7280; }
+.po-val { min-height: 18px; font-size: 12.5px; font-weight: 700; color: #111827; margin-top: 2px; }
+.po-val.filled, td.filled { color: #0958d9; background: #e6f4ff; border-radius: 4px; padding: 1px 4px; }
+.po-sec { font-size: 12px; font-weight: 800; color: #1e3a8a; background: #dbeafe; padding: 5px 10px; border-radius: 5px; margin: 10px 0 8px; }
+.po-table-wrap { overflow-x: auto; border: 1px solid #e5e7eb; border-radius: 7px; background: #fff; }
+table.po-lines { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 780px; }
+table.po-lines th, table.po-lines td { padding: 7px 8px; border-bottom: 1px solid #f1f5f9; text-align: left; white-space: nowrap; }
+table.po-lines th { background: #fafafa; color: #475569; }
+.po-total { margin-top: 10px; text-align: right; font-size: 13.5px; }
+.po-total b { color: #1677ff; font-size: 16px; }
+
+/* Features & Editions & Compare */
+.feat-wrap, .ed-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.feat-box, .ed {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 24px 26px;
+}
+.feat-box .tag-l, .ed .tag-l { font-size: 12px; font-weight: 800; color: var(--cyan); letter-spacing: 0.08em; }
+.feat-box h3, .ed h3 { margin: 8px 0 8px; font-size: 22px; font-weight: 900; }
+.feat-box p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.mod-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.mod-pills span {
+  padding: 8px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border); font-size: 13.5px; font-weight: 700;
+}
+.ed ul { margin: 14px 0 18px; padding-left: 18px; color: var(--muted); font-size: 13.8px; display: flex; flex-direction: column; gap: 7px; }
+.ed b { color: var(--text); }
+
+.cmp-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; overflow-x: auto; }
+table.cmp { width: 100%; border-collapse: collapse; min-width: 680px; }
+table.cmp th, table.cmp td { padding: 14px 18px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 13.8px; }
+table.cmp th { background: rgba(255, 255, 255, 0.04); font-weight: 800; }
+table.cmp tbody th { width: 150px; color: var(--text); background: transparent; }
+table.cmp td { color: var(--muted); }
+table.cmp td b { color: var(--text); }
+
+/* Modal & Toast */
+.p-modal-mask {
+  position: fixed; inset: 0; background: rgba(6, 9, 19, 0.68); backdrop-filter: blur(4px);
+  z-index: 300; display: none; align-items: center; justify-content: center; padding: 18px;
+}
+.p-modal-mask.open { display: flex; }
+.p-modal {
+  width: 100%; max-width: 760px; max-height: 88vh; background: #fff; color: #1f2937;
+  border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.p-modal-hd { padding: 14px 20px; border-bottom: 1px solid #eceef2; display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 700; }
+.p-modal-close { border: none; background: #f3f4f6; width: 28px; height: 28px; border-radius: 6px; font-size: 16px; cursor: pointer; }
+.p-modal-bd { padding: 18px 20px; overflow-y: auto; font-size: 13px; }
+.p-modal-ft { padding: 12px 20px; border-top: 1px solid #eceef2; display: flex; justify-content: flex-end; gap: 8px; background: #fafafa; }
+.p-section-bar { background: #dbeafe; color: #1e3a8a; font-weight: 700; font-size: 13px; padding: 7px 12px; border-radius: 5px; margin-bottom: 12px; }
+.p-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+.p-field label { display: block; font-size: 12px; color: #4b5563; margin-bottom: 4px; font-weight: 600; }
+.p-field input, .p-field select, .p-field textarea { width: 100%; border: 1px solid #d1d5db; border-radius: 6px; padding: 7px 10px; font-size: 13px; font-family: inherit; outline: none; }
+.p-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; margin-bottom: 14px; font-size: 12.5px; }
+.p-meta-grid span.k { color: #6b7280; } .p-meta-grid span.v { color: #111827; font-weight: 600; }
+
+.toast {
+  position: fixed; top: 88px; left: 50%; transform: translateX(-50%) translateY(-12px);
+  background: #0f172a; color: #fff; border: 1px solid rgba(53, 230, 255, 0.45);
+  padding: 10px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600; z-index: 400;
+  opacity: 0; pointer-events: none; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.cta-box {
+  background: linear-gradient(135deg, rgba(91, 140, 255, 0.18), rgba(53, 230, 255, 0.10) 50%, rgba(160, 107, 255, 0.18));
+  border: 1px solid rgba(53, 230, 255, 0.3); border-radius: 26px; padding: 46px 36px; text-align: center;
+}
+.cta-box h2 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 36px); font-weight: 900; }
+.cta-box p { margin: 0 auto 24px; max-width: 660px; color: var(--muted); font-size: 15px; }
+footer { padding: 30px 0 46px; border-top: 1px solid rgba(255, 255, 255, 0.06); color: var(--dim); font-size: 12.5px; text-align: center; }
+
+@media (max-width: 1120px) {
+  .four, .dark-kpi-row, .seg-strip, .kpi-row-4, .kpi-row-5, .cfg-grid { grid-template-columns: repeat(2, 1fr); }
+  .buckets, .buckets.ap6 { grid-template-columns: repeat(2, 1fr); }
+  .ai-demo, .core-grid, .chart-grid, .split-pane { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .nav-links, .nav-actions .hide-m { display: none; }
+  .menu-btn { display: inline-flex; }
+  .nav { height: 64px; }
+  .m-drawer { top: 64px; }
+  .brand-icon { width: 34px; height: 34px; }
+  .brand-text { font-size: 18px; }
+  .wrap, .nav-inner { padding: 0 16px; }
+  section { padding: 60px 0; }
+  .hero { padding: 92px 0 44px; }
+  .four { gap: 12px; }
+  .four a.card4 { min-height: 132px; padding: 16px; border-radius: 18px; }
+  .card4 .idx { font-size: 32px; } .card4 .lbl { font-size: 16px; margin-top: 10px; }
+  .dev-row, .wx-shots, .feat-wrap, .ed-grid, .ub-grid, .dark-kpi-row.cols3 { grid-template-columns: 1fr; }
+  .erp-sidebar, .erp-tabs-bar { display: none; }
+  .erp-mobile-bar { display: flex; }
+  .erp-topbar { height: auto; min-height: 48px; padding: 8px 12px; }
+  .erp-topbar .hide-m { display: none !important; }
+  .erp-company { font-size: 14px; }
+  .erp-main { padding: 12px; }
+  .sim-home-guide-grid, .p-form-grid, .p-meta-grid, .po-head { grid-template-columns: 1fr !important; }
+  .po-f.wide { grid-column: span 1; }
+  .url-bar { display: none; }
+  .cta-box { padding: 30px 18px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="toast" class="toast"></div>
+
+<!-- Top Navigation -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <path d="M5 4v16M11 4v16M5 12h6M14 4v16M19 4v16M14 12h5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text"><span>HH</span><span class="accent">ERP</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#cockpit">老板驾驶舱</a>
+      <a href="#wechat">全流程微信操作</a>
+      <a class="hl" href="#simulator">实机菜单演示</a>
+      <a href="#deploy">私有化部署</a>
+      <a href="#ai">AI 对话操作</a>
+      <a href="#features">功能模块</a>
+      <a href="#editions">版本选择</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary hide-m" href="#simulator">进入实机演示</a>
+      <button class="menu-btn" id="menuBtn" aria-label="打开菜单">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="m-drawer" id="mDrawer">
+  <a href="#cockpit">01 · 老板驾驶舱</a>
+  <a href="#wechat">02 · 全流程微信操作</a>
+  <a href="#simulator">★ 1:1 真实菜单实机演示（8 大模块）</a>
+  <a href="#deploy">03 · 私有化部署</a>
+  <a href="#ai">04 · AI 对话操作</a>
+  <a href="#features">05 · 功能模块</a>
+  <a href="#editions">06 · 版本选择与对比</a>
+</div>
+
+<!-- HERO (Preserving Boss v2 Hero + Prominent Simulator Jump) -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-brand">
+      <span class="mark">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M5 4v16M11 4v16M5 12h6M14 4v16M19 4v16M14 12h5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div>
+        <span class="hb-name">HH <span class="g">ERP</span></span>
+        <span class="hb-tag">电脑版 / 手机全端适配 · 含 1:1 真实系统交互演示</span>
+      </div>
+    </div>
+
+    <h1 class="v2-h1">四个核心，先看清楚</h1>
+
+    <div class="four">
+      <a class="card4 c1" href="#cockpit"><div class="idx">01</div><div class="lbl">老板驾驶舱</div></a>
+      <a class="card4 c2" href="#wechat"><div class="idx">02</div><div class="lbl">全流程微信操作</div></a>
+      <a class="card4 c3" href="#deploy"><div class="idx">03</div><div class="lbl">私有化部署</div></a>
+      <a class="card4 c4" href="#ai"><div class="idx">04</div><div class="lbl">AI 对话操作</div></a>
+    </div>
+
+    <div class="hero-sim-banner">
+      <div>
+        <div style="font-size:15.5px;font-weight:800;color:#fff;">新增 · 1:1 真实界面实机演示（完整 8 大菜单、28 个子功能直接点）</div>
+        <div style="font-size:13px;color:var(--muted);">按真实菜单顺序还原：系统首页 → 基础数据管理 → 采购管理 → 销售管理 → 仓库管理 → 出纳管理 → 报表管理 → 审批管理</div>
+      </div>
+      <a class="btn btn-primary" href="#simulator">立即操作实机演示 ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
+     BOSS V2 SECTION 01: BOSS COCKPIT (4 DIRECTIONS)
+     ======================================================= -->
+<section id="cockpit">
+  <div class="wrap">
+    <div class="eyebrow">01 · BOSS COCKPIT · 老板驾驶舱</div>
+    <h2 class="sec-title">老板驾驶舱：<span class="g">一块看板，看清四个方向</span></h2>
+    <p class="sec-lead">先看销售、再看应收应付、接着看库存库龄与紧急库存、最后看今日采购单——点击下方按钮均可切换周期与下钻明细。</p>
+
+    <!-- 1. SALES -->
+    <div style="margin-top:26px;" id="sales">
+      <div class="sales-title-row">
+        <h3 style="margin:0;font-size:24px;font-weight:900;">01 · 销售<span class="g">先看今天</span></h3>
+        <div class="range-btns">
+          <button type="button" class="range-btn on" data-sales-range="day">今天</button>
+          <button type="button" class="range-btn" data-sales-range="month">按月看</button>
+          <button type="button" class="range-btn" data-sales-range="year">按年看</button>
+        </div>
+      </div>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:14px;" id="v2-sales-lead">看今天接了几单、出了多少货、金额多少。点数字可下钻看明细，也可以按月看、按年看。</p>
+
+      <div class="cock-panel">
+        <div class="cp-bar">
+          <div class="cp-left"><span class="cp-dot"></span><span class="cp-title" id="v2-sales-title">今日销售</span><span class="cp-chip" id="v2-sales-chip">按天 · 示意</span></div>
+          <span class="cp-date" id="v2-sales-date">2026-12-17</span>
+        </div>
+        <div class="dark-kpi-row" id="v2SalesCards">
+          <button type="button" class="dkpi" data-panel="orders" aria-pressed="true">
+            <div class="kpi-l" id="s-ord-l">今日接单</div>
+            <div class="kpi-v" id="s-ord-v">12 <small>笔</small></div>
+            <div class="kpi-d" id="s-ord-d">金额 ¥186,400</div>
+            <div class="kpi-link">点进去看订单 →</div>
+          </button>
+          <button type="button" class="dkpi" data-panel="ship" aria-pressed="false">
+            <div class="kpi-l" id="s-ship-l">今日出货</div>
+            <div class="kpi-v" id="s-ship-v">9 <small>单</small></div>
+            <div class="kpi-d" id="s-ship-d">出货金额 ¥142,800</div>
+            <div class="kpi-link">点进去看出货 →</div>
+          </button>
+          <button type="button" class="dkpi late" data-panel="late" aria-pressed="false">
+            <div class="kpi-l">逾期未出货</div>
+            <div class="kpi-v">¥64,200</div>
+            <div class="kpi-d">已过约定出货日期，尚未出货</div>
+            <div class="kpi-link">点进去看 Backlog →</div>
+          </button>
+          <button type="button" class="dkpi gold" data-panel="profit" aria-pressed="false">
+            <div class="kpi-l" id="s-prf-l">今日盈利</div>
+            <div class="kpi-v" id="s-prf-v">¥38,620</div>
+            <div class="kpi-d">每笔出货利润可逐笔看</div>
+            <div class="kpi-link">点进去看盈利 →</div>
+          </button>
+        </div>
+
+        <div class="drill" id="drill-orders">
+          <div class="drill-h" id="dh-orders">今日接单明细 <span>（示意）</span></div>
+          <div class="dt-row head"><span>订单号</span><span>客户</span><span>金额</span><span>销售员</span></div>
+          <div class="dt-row"><span>SO-1217-01</span><span>深圳XXX电子</span><span>¥42,000</span><span>销售员A</span></div>
+          <div class="dt-row"><span>SO-1217-02</span><span>苏州XXX光电</span><span>¥28,600</span><span>销售员B</span></div>
+          <div class="dt-row"><span>SO-1217-03</span><span>北京XXX科技</span><span>¥19,800</span><span>销售员A</span></div>
+          <div class="dt-row more"><span>… 还有 9 笔</span><span></span><span id="dh-orders-sum">合计 ¥186,400</span><span></span></div>
+        </div>
+        <div class="drill hide" id="drill-ship">
+          <div class="drill-h" id="dh-ship">今日出货明细 <span>（示意）</span></div>
+          <div class="dt-row head"><span>出货单</span><span>客户</span><span>金额</span><span>利润</span></div>
+          <div class="dt-row"><span>DN-1217-01</span><span>深圳XXX电子</span><span>¥36,200</span><span class="pos">+¥9,840</span></div>
+          <div class="dt-row"><span>DN-1217-02</span><span>苏州XXX光电</span><span>¥22,400</span><span class="pos">+¥5,120</span></div>
+          <div class="dt-row"><span>DN-1217-03</span><span>北京XXX科技</span><span>¥18,000</span><span class="pos">+¥4,050</span></div>
+          <div class="dt-row more"><span>… 还有 6 单</span><span></span><span>合计 ¥142,800</span><span class="pos">盈利 ¥38,620</span></div>
+        </div>
+        <div class="drill hide" id="drill-late">
+          <div class="drill-h">Backlog 逾期未出货 <span>（示意）</span></div>
+          <div class="dt-row head"><span>订单号</span><span>客户</span><span>约定出货日</span><span>金额</span></div>
+          <div class="dt-row"><span>SO-1201-04</span><span>深圳XXX电子</span><span>2026-12-10</span><span>¥28,600</span></div>
+          <div class="dt-row"><span>SO-1202-07</span><span>北京XXX科技</span><span>2026-12-12</span><span>¥21,400</span></div>
+          <div class="dt-row"><span>SO-1204-02</span><span>苏州XXX光电</span><span>2026-12-14</span><span>¥14,200</span></div>
+          <div class="dt-row more"><span>合计</span><span></span><span></span><span>¥64,200</span></div>
+        </div>
+        <div class="drill hide" id="drill-profit">
+          <div class="drill-h" id="dh-profit">今日盈利提示 <span>（示意）</span></div>
+          <div style="padding:10px 4px;font-size:15px;">
+            <span id="dh-profit-main">今天出货盈利 <b style="color:var(--gold);font-size:20px;">¥38,620</b></span>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">每笔出货均已算出单笔利润；点任意出货单可继续下钻采购成本与售价。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. AR / AP -->
+    <div style="margin-top:48px;" id="payable">
+      <h3 style="margin:0 0 6px;font-size:24px;font-weight:900;">02 · 应收应付<span class="g">分时间段看</span></h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14px;">应收应付分时间段看，可以清晰地规划资金安排。</p>
+
+      <div class="ar-ap-title">应收</div>
+      <div class="buckets">
+        <div class="bucket over"><div class="b-n">01</div><h4>逾期 ＞60 天</h4><div class="b-amt">¥126,800</div><p>客户超过 60 天还没付</p></div>
+        <div class="bucket over soft"><div class="b-n">02</div><h4>逾期 ≤60 天</h4><div class="b-amt">¥84,200</div><p>客户已过期，但不超过 60 天</p></div>
+        <div class="bucket"><div class="b-n">03</div><h4>当月应收</h4><div class="b-amt">¥210,500</div><p>本月该收回的款</p></div>
+        <div class="bucket"><div class="b-n">04</div><h4>下月应收</h4><div class="b-amt">¥156,000</div><p>下个月该收回的款</p></div>
+        <div class="bucket"><div class="b-n">05</div><h4>下月以后应收</h4><div class="b-amt">¥98,400</div><p>下个月以后的应收</p></div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-title">预估应收怎么定</div>
+        <ul><li><b>销售出库时：</b>按客户授信预估。</li><li><b>已做对账单：</b>按对账单预估。</li></ul>
+      </div>
+
+      <div class="ar-ap-title">应付</div>
+      <div class="buckets ap6">
+        <div class="bucket over"><div class="b-n">01</div><h4>已过付款日 ＞30 天</h4><div class="b-amt">¥72,600</div><p>已过约定付款日 30 天以上</p></div>
+        <div class="bucket over soft"><div class="b-n">02</div><h4>已过付款日 ≤30 天</h4><div class="b-amt">¥48,300</div><p>已过付款日但不超过 30 天</p></div>
+        <div class="bucket"><div class="b-n">03</div><h4>当月应付</h4><div class="b-amt">¥210,500</div><p>本月该付给别人的款</p></div>
+        <div class="bucket"><div class="b-n">04</div><h4>下月应付</h4><div class="b-amt">¥156,000</div><p>下个月该付给别人的款</p></div>
+        <div class="bucket"><div class="b-n">05</div><h4>再下月应付</h4><div class="b-amt">¥98,400</div><p>再下个月该付给别人的款</p></div>
+        <div class="bucket prepay"><div class="b-n">06</div><h4>预付款</h4><div class="b-amt">¥36,000</div><p>已申请或已付出的预付款</p></div>
+      </div>
+      <div class="rule-card">
+        <div class="rc-title">预估付款日怎么定</div>
+        <ul>
+          <li><b>采购入仓时：</b>可按入仓日期起算预估付款日。</li>
+          <li><b>已做对账单：</b>再按对账单调整 / 估算。</li>
+          <li><b>预付款：</b>单独列在应付这一块，不并进其他档。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. INVENTORY -->
+    <div style="margin-top:48px;" id="inventory-cockpit">
+      <h3 style="margin:0 0 6px;font-size:24px;font-weight:900;">03 · 库存<span class="g">库龄三档 + 紧急库存</span></h3>
+      <p style="margin:0 0 16px;color:var(--muted);font-size:14px;">货放了多久，一眼分段；催货进来的货单独进<strong style="color:#fff;">紧急库存</strong>，并记下是谁要求的。</p>
+      <div class="seg-strip">
+        <div class="seg"><div class="seg-k">不满一年</div><div class="seg-v">¥2.48M</div><div class="seg-d">周转正常</div></div>
+        <div class="seg"><div class="seg-k">1–2 年</div><div class="seg-v">¥620K</div><div class="seg-d">关注消化</div></div>
+        <div class="seg warn"><div class="seg-k">＞2 年</div><div class="seg-v">¥186K</div><div class="seg-d">积压风险</div></div>
+        <div class="seg urgent"><div class="seg-k">紧急库存</div><div class="seg-v">¥94K</div><div class="seg-d">催货入库未出</div></div>
+      </div>
+      <div class="urgent-block">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h4 style="margin:0;font-size:16px;font-weight:800;">紧急库存怎么记</h4>
+          <span class="cp-chip">入库必标记</span>
+        </div>
+        <div class="ub-grid">
+          <div class="ub-card"><div class="ub-k">紧急采购库存</div><p>紧急采购入库时标记。记下<strong style="color:#fff;">谁要求的</strong>：对应销售员、对应客户。</p></div>
+          <div class="ub-card"><div class="ub-k">紧急委外库存</div><p>紧急委外入库时标记（催货场景，可标「紧急委外」）。同样记下销售员与客户。</p></div>
+        </div>
+        <div style="font-size:13px;color:var(--muted);"><b style="color:#fff;">委外单：</b>含委外出去的生产型号和数量。催货入库时必须标清类型（紧急采购 / 紧急委外）+ 要求人。</div>
+      </div>
+    </div>
+
+    <!-- 4. PURCHASE -->
+    <div style="margin-top:48px;" id="purchase-cockpit">
+      <div class="sales-title-row">
+        <h3 style="margin:0;font-size:24px;font-weight:900;">04 · 采购<span class="g">最后看今日采购单</span></h3>
+        <div class="range-btns">
+          <button type="button" class="range-btn on" data-po-range="day">今天</button>
+          <button type="button" class="range-btn" data-po-range="month">按月看</button>
+          <button type="button" class="range-btn" data-po-range="year">按年看</button>
+        </div>
+      </div>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:14px;" id="v2-po-lead">今天看申购单、采购单和紧急采购单。点进去看明细，也可以按月看、按年看。</p>
+      <div class="cock-panel">
+        <div class="cp-bar">
+          <div class="cp-left"><span class="cp-dot gold"></span><span class="cp-title" id="v2-po-title">今日采购</span><span class="cp-chip" id="v2-po-chip">按天 · 示意</span></div>
+          <span class="cp-date" id="v2-po-date">2026-12-17</span>
+        </div>
+        <div class="dark-kpi-row cols3" id="v2PoCards">
+          <button type="button" class="dkpi" data-po="req" aria-pressed="true">
+            <div class="kpi-l" id="p-req-l">今日申购单</div><div class="kpi-v" id="p-req-v">3 <small>张</small></div>
+            <div class="kpi-d" id="p-req-d">申请金额 ¥54,800</div><div class="kpi-link">点进去看申购单 →</div>
+          </button>
+          <button type="button" class="dkpi" data-po="po" aria-pressed="false">
+            <div class="kpi-l" id="p-po-l">今日采购单</div><div class="kpi-v" id="p-po-v">7 <small>张</small></div>
+            <div class="kpi-d" id="p-po-d">采购金额 ¥268,900</div><div class="kpi-link">点进去看采购单 →</div>
+          </button>
+          <button type="button" class="dkpi late" data-po="urgent" aria-pressed="false">
+            <div class="kpi-l" id="p-urg-l">今日紧急采购单</div><div class="kpi-v" id="p-urg-v">2 <small>张</small></div>
+            <div class="kpi-d" id="p-urg-d">紧急采购金额 ¥58,600</div><div class="kpi-link">点进去看紧急采购单 →</div>
+          </button>
+        </div>
+        <div class="drill" id="drill-po-box"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
+     BOSS V2 SECTION 02: WECHAT FULL FLOW
+     ======================================================= -->
+<section id="wechat">
+  <div class="wrap">
+    <div class="eyebrow">02 · 全流程微信操作</div>
+    <h2 class="sec-title">全流程微信操作：<span class="g">电脑用网页，手机用微信公众号</span></h2>
+    <p class="sec-lead"><b style="color:#fff;">采购、入库、出库、订单等环节的流程，都会通过微信公众号推送。</b>在微信里就可以看到推送并直接点开审批或查库存。</p>
+
+    <div class="dev-row">
+      <div class="dev"><h4>💻 电脑 · 网页</h4><p>电脑上用网页打开 HH ERP，直接操作基础数据、采购、销售、仓库、出纳、报表与审批</p></div>
+      <div class="dev"><h4>📱 手机 · 微信公众号入口</h4><p>手机上在微信公众号里打开「ERP 移动端」，审批、库存查询、Backlog、出库记录随手查看，不用另装独立 App</p></div>
+      <div class="dev"><h4>🔔 微信公众号推送</h4><p>采购订单、销售出库等公司流程都会通过公众号实时推送，点击推送卡片即可在手机端直达审批详情页</p></div>
+    </div>
+
+    <div class="wx-shots">
+      <div class="wx-card">
+        <div class="wx-mock">
+          <div class="wx-mock-hd"><span>微信公众号 · ERP 移动端首页</span><span style="color:#1677ff;">免装 App</span></div>
+          <div style="font-size:11.5px;font-weight:700;color:#6b7280;margin-bottom:6px;">ERP 功能区</div>
+          <div class="wx-grid" style="margin-bottom:10px;">
+            <div class="wx-cell">✅ 审批</div><div class="wx-cell">📋 任务简报</div><div class="wx-cell">📦 库存查询</div><div class="wx-cell">📊 审批报表</div>
+            <div class="wx-cell">💰 价格历史</div><div class="wx-cell">📑 标准成本</div><div class="wx-cell">📅 Backlog</div><div class="wx-cell">🚚 出库记录</div>
+          </div>
+          <div style="font-size:11.5px;font-weight:700;color:#6b7280;margin-bottom:6px;">OA 功能区</div>
+          <div class="wx-grid"><div class="wx-cell">🧪 样品申请</div><div class="wx-cell">👤 用户中心</div></div>
+        </div>
+        <div><strong style="font-size:15px;">ERP 移动端入口</strong><div style="font-size:13px;color:var(--muted);">在微信公众号里直接打开，ERP 功能区和 OA 功能区都在手机上。</div></div>
+      </div>
+
+      <div class="wx-card">
+        <div class="wx-mock">
+          <div class="wx-mock-hd"><span>微信服务号 · 审批流程推送</span><span style="color:#16a34a;">实时提醒</span></div>
+          <div class="wx-push-item">
+            <div style="font-weight:800;color:#111827;margin-bottom:4px;">采购订单审批流提醒</div>
+            <div style="color:#6b7280;">单据编号：PO202612170002 ｜ 金额：¥6,400.00（紧急采购）</div>
+            <div style="color:#1677ff;font-weight:700;margin-top:5px;">节点：待您审批 · 点击查看详情 ›</div>
+          </div>
+          <div class="wx-push-item" style="margin-bottom:0;">
+            <div style="font-weight:800;color:#111827;margin-bottom:4px;">销售出库申请审批流</div>
+            <div style="color:#6b7280;">单据编号：OUT202612170001 ｜ 客户：深圳XXX科技有限公司</div>
+            <div style="color:#1677ff;font-weight:700;margin-top:5px;">节点：抄送给您 · 点击查看详情 ›</div>
+          </div>
+        </div>
+        <div><strong style="font-size:15px;">流程推送到微信</strong><div style="font-size:13px;color:var(--muted);">销售出库申请、采购订单等流程实时推送到微信，一键打开处理。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
+     1:1 REAL 8-MENU / 28-SUBMENU INTERACTIVE SIMULATOR
+     ======================================================= -->
+<section id="simulator">
+  <div class="wrap">
+    <div class="eyebrow">LIVE INTERACTIVE DEMO · 1:1 实机菜单演示</div>
+    <h2 class="sec-title">按真实菜单直接操作，<span class="g">体验 HH ERP 通用版</span></h2>
+    <p class="sec-lead">
+      左侧严格按照真实系统的 <strong>8 大菜单顺序（共 28 个子页面）</strong> 可展开切换，顶部保留多标签页工作台，演示数据已全面脱敏。
+      你可以实际体验<strong>新建采购单 → 审批列表通过 → 仓库核验入库 → 出纳支付打款 → 报表 AI 智能分析</strong>的完整联动。
+    </p>
+
+    <div class="sim-tips">
+      <span class="sim-chip">8 大真实菜单：系统首页 · 基础数据 · 采购 · 销售 · 仓库 · 出纳 · 报表 · 审批</span>
+      <span class="sim-chip">可实操：采购/销售新增 → 审批通过 → 核验入出库 → 出纳核销</span>
+      <span class="sim-chip">可实操：库存报表 &amp; 进销毛利「AI 智能分析建议」</span>
+    </div>
+
+    <div class="browser-shell">
+      <div class="browser-bar">
+        <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+        <div class="url-bar">
+          <span style="color:var(--green);">🔒</span>
+          <span id="erpUrl">https://erp.demo.com/generic/#/home</span>
+        </div>
+        <button class="sim-reset-btn" onclick="resetErpState()">重置演示数据</button>
+      </div>
+
+      <div class="erp-app">
+        <div class="erp-topbar">
+          <div class="erp-company">
+            <span class="erp-chip-icon">HH</span>
+            <span>上海XXX科技有限公司</span>
+            <span class="tag tag-blue hide-m" style="margin-left:4px;">HH ERP 通用版</span>
+          </div>
+          <div class="erp-user">
+            <button class="p-btn p-btn-xs hide-m" onclick="openRoute('home')">📖 使用说明</button>
+            <span class="erp-avatar">管</span>
+            <strong>演示管理员</strong>
+          </div>
+        </div>
+
+        <!-- Mobile 2-Row Selector (Group -> Submenu) -->
+        <div class="erp-mobile-bar" id="erpMobileBar"></div>
+
+        <div class="erp-body">
+          <aside class="erp-sidebar" id="erpSidebar"></aside>
+          <div class="erp-workspace">
+            <div class="erp-tabs-bar" id="erpTabsBar"></div>
+            <main class="erp-main" id="erpMain"></main>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
+     BOSS V2 SECTION 03: ON-PREMISE DEPLOYMENT
+     ======================================================= -->
+<section id="deploy">
+  <div class="wrap">
+    <div class="core-grid">
+      <div>
+        <div class="eyebrow">03 · ON-PREMISE</div>
+        <h2 class="sec-title">私有化部署</h2>
+        <p class="sec-lead" style="margin-bottom:14px;">系统装在你购买的自己的服务器，或者你购买的云服务器上。数据在你自己的服务器上，用本地密钥做加密备份。</p>
+        <ul class="core-points">
+          <li>购买自己的服务器，或者购买云服务器（均属私有化部署）</li>
+          <li>先放本地隐藏密钥文件，再安装 ERP</li>
+          <li>安装后独立生成数据库，数据保存在这台服务器上</li>
+          <li>每天 23:00 自动加密备份，备份与该机密钥绑定</li>
+          <li>备份带得走，离开本机打不开；拷到别的电脑上是乱码，只能在装有对应密钥的那台服务器上打开</li>
+        </ul>
+      </div>
+      <div class="ed-box">
+        <div class="tag-l">ON-PREMISE · 装在你自己的服务器</div>
+        <h3>备份带得走，离开本机打不开</h3>
+        <p>核心经营数据、客户报价、成本利润 100% 留在企业自己的环境里，一机一密钥，从底层保障数据主权与防泄密。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
+     BOSS V2 SECTION 04: AI CONVERSATIONAL PO DEMO
+     ======================================================= -->
+<section id="ai">
+  <div class="wrap">
+    <div class="eyebrow">04 · AI</div>
+    <h2 class="sec-title">AI 对话操作：<span class="g">聊几句就能自动填完采购单</span></h2>
+    <p class="sec-lead" style="margin-bottom:10px;">
+      不用逐格填写。你在对话框里说「下采购订单」，右边出现空白采购订单；AI 按供应商、料号、数量、价格一项项问你，料号说不全时自动给出完整料号供选择，每确认一项自动填入表单。
+    </p>
+    <button type="button" class="btn btn-primary btn-sm" id="ai-replay">▶ 再看一遍 AI 对话填单</button>
+
+    <div class="ai-demo" id="ai-demo">
+      <div class="ai-chat">
+        <div class="chat-h">对话示意 <span>采购下单</span></div>
+        <div class="chat-b" id="ai-chat-b"></div>
+      </div>
+      <div class="po-stage">
+        <div class="po-blank" id="po-blank">说「下采购订单」后，这里出现空白采购订单</div>
+        <div class="hide" id="po-sheet">
+          <div class="po-top"><b>采购订单新增</b><span>AI 自动填单示意</span></div>
+          <div class="po-head">
+            <div class="po-f"><label>采购订单编号</label><div class="po-val" data-f="pono"></div></div>
+            <div class="po-f"><label>采购订单合同</label><div class="po-val" data-f="contract"></div></div>
+            <div class="po-f"><label>下单日期</label><div class="po-val" data-f="orderdate"></div></div>
+            <div class="po-f"><label>供应商</label><div class="po-val" data-f="supplier"></div></div>
+            <div class="po-f"><label>结算方式</label><div class="po-val" data-f="settle"></div></div>
+            <div class="po-f"><label>部门 / 经办人</label><div class="po-val" data-f="dept"></div></div>
+            <div class="po-f wide"><label>收货地址</label><div class="po-val" data-f="addr"></div></div>
+          </div>
+          <div class="po-sec">物料信息</div>
+          <div class="po-table-wrap">
+            <table class="po-lines">
+              <thead><tr><th>序号</th><th>物料编码</th><th>物料名称</th><th>品牌</th><th>采购型号</th><th>封装</th><th>订单数量</th><th>单位</th><th>物料单价</th><th>标准成本</th><th>币种</th><th>税率(%)</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>1</td><td data-f="part"></td><td data-f="mname"></td><td data-f="brand"></td><td data-f="pmodel"></td>
+                  <td data-f="pkg"></td><td data-f="qty"></td><td data-f="unit"></td><td data-f="price"></td>
+                  <td data-f="stdcost"></td><td data-f="currency"></td><td data-f="tax"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="po-total">金额总计（含税）：<b data-f="amount"></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
+     BOSS V2: FEATURES + EDITIONS + COMPARE
+     ======================================================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">MODULES</div>
+    <h2 class="sec-title">基础款模块 + <span class="g">扩展模块</span></h2>
+    <p class="sec-lead">基础款覆盖日常经营的核心进销存业务；扩展模块已做好，可按需叠加。</p>
+    <div class="feat-wrap">
+      <div class="feat-box">
+        <div class="tag-l">BASIC · 基础款</div>
+        <h3>基础款模块</h3>
+        <p>采购、销售、库存、出纳、基础报表与审批中心，覆盖中小企业最常用的核心业务，私有化与订阅版通用。</p>
+        <div class="mod-pills"><span>采购</span><span>销售 &amp; Backlog</span><span>库存</span><span>出纳</span><span>基础报表 + AI诊断</span><span>审批中心</span></div>
+      </div>
+      <div class="feat-box">
+        <div class="tag-l" style="color:var(--gold);">EXTENSION · 扩展模块</div>
+        <h3>扩展模块（按需叠加）</h3>
+        <p>已成熟落地、可按需开启：生产、委外、加工、OA 行政审批、项目管理以及外部「客户自助下单门户」。</p>
+        <div class="mod-pills"><span>生产管理</span><span>委外加工</span><span>加工服务</span><span>OA 行政审批</span><span>项目管理模块</span><span>外部客户自助门户</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="editions">
+  <div class="wrap">
+    <div class="eyebrow">TWO EDITIONS</div>
+    <h2 class="sec-title">两种版本，<span class="g">按你的需要选择</span></h2>
+    <p class="sec-lead">同一套 HH ERP，两种部署方式：装在你自己服务器上的<b style="color:#fff;">私有化部署（On-Premise）</b>，或开通账号即用的<b style="color:#fff;">在线订阅版（SaaS）</b>。</p>
+    <div class="ed-grid" style="margin-bottom:32px;">
+      <div class="ed">
+        <div class="tag-l">ON-PREMISE · 装在你自己的服务器</div>
+        <h3>私有化部署</h3>
+        <ul>
+          <li>安装在<b>客户自己的服务器</b>：公司自有机器，或客户自己租的云主机</li>
+          <li><b>先放隐藏密钥文件</b>，再安装 ERP，独立生成数据库文件</li>
+          <li><b>每天 23:00</b> 自动生成加密备份，与该机密钥绑定</li>
+          <li>备份拷到其他电脑是乱码，<b>只能在装有对应密钥的那台服务器上打开</b></li>
+        </ul>
+      </div>
+      <div class="ed" style="border-color:rgba(255,200,87,0.35);">
+        <div class="tag-l" style="color:var(--gold);">SAAS · 开通账号即用</div>
+        <h3>在线订阅版</h3>
+        <ul>
+          <li>系统跑在<b>厂商侧服务器</b>上，开通账号即可使用</li>
+          <li>电脑用网页、手机在<b>微信公众号</b>里办业务（两种部署都支持）</li>
+          <li><b>按月 / 年订阅</b>，无需自己安装程序、密钥和数据库</li>
+          <li>数据存储、日常备份、维护与功能升级均由厂商侧负责</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cmp-wrap" id="compare">
+      <table class="cmp">
+        <thead><tr><th>对比项</th><th style="color:var(--cyan);">私有化部署（On-Premise）</th><th style="color:var(--gold);">在线订阅版（SaaS）</th></tr></thead>
+        <tbody>
+          <tr><th>服务器在哪</th><td>装在<b>客户自己的服务器</b>或客户自租云主机</td><td>跑在<b>厂商侧服务器</b>上</td></tr>
+          <tr><th>如何开始使用</th><td>先放隐藏密钥文件，再安装 ERP 并独立生成数据库</td><td><b>开通账号即用</b></td></tr>
+          <tr><th>数据与备份</th><td>每天 <b>23:00</b> 自动加密备份，绑定本机密钥、别处打不开</td><td>数据存储与日常备份由<b>厂商侧负责</b></td></tr>
+          <tr><th>适合谁</th><td>希望系统与数据完全留在自己环境、自己掌握备份的企业</td><td>不想自建服务器、希望少运维、快速上线的中小企业</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="eyebrow" style="justify-content:center;">GET STARTED</div>
+      <h2>选好版本，<span class="g">先把管理跑起来</span></h2>
+      <p>想先体验在线订阅版，可以试用三个月；想把系统装在自己的服务器上，欢迎咨询私有化部署。</p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="#simulator">回到 1:1 真实菜单模拟器 ↑</a>
+        <a class="btn btn-gold" href="#ai" onclick="document.getElementById('ai-replay').click()">重播 AI 对话填单</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 HH ERP · 中小企业经营管理系统（页面内企业名称、供应商、客户及金额均为脱敏模拟演示数据）</div>
+</footer>
+
+<!-- Modal -->
+<div class="p-modal-mask" id="erpModalMask" onclick="if(event.target===this)closeErpModal()">
+  <div class="p-modal">
+    <div class="p-modal-hd"><span id="erpModalTitle">详情</span><button class="p-modal-close" onclick="closeErpModal()">×</button></div>
+    <div class="p-modal-bd" id="erpModalBody"></div>
+    <div class="p-modal-ft" id="erpModalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. EXACT 8-GROUP / 28-SUBMENU TREE (User's Exact Order!)
+   系统首页 → 基础数据管理 → 采购管理 → 销售管理 → 仓库管理 → 出纳管理 → 报表管理 → 审批管理
+   ========================================================= */
+const MENU_TREE = [
+  { id: 'g-home', label: '系统首页', icon: '⌂', leafRoute: 'home', children: [] },
+  { id: 'g-basic', label: '基础数据管理', icon: '🧩', children: [
+    { key: 'company', label: '公司信息管理', url: '#/basic-data/company/info' },
+    { key: 'config', label: '配置管理', url: '#/basic-data/config/manage' },
+    { key: 'product', label: '物料管理', url: '#/basic-data/product/list' },
+    { key: 'user', label: '用户管理', url: '#/basic-data/user/list' },
+    { key: 'supplier', label: '供应商管理', url: '#/basic-data/supplier/list' },
+    { key: 'customer', label: '客户管理', url: '#/basic-data/customer/list' },
+    { key: 'warehouse', label: '仓库管理', url: '#/basic-data/warehouse/list' }
+  ]},
+  { id: 'g-po', label: '采购管理', icon: '🛒', children: [
+    { key: 'po-list', label: '采购单', url: '#/purchase/list' },
+    { key: 'po-in-apply', label: '入库申请单', url: '#/purchase/inbound-apply' },
+    { key: 'po-return', label: '采购退换货', url: '#/purchase/return/list' },
+    { key: 'po-stmt', label: '采购对账单', url: '#/purchase/account-statement/list' },
+    { key: 'po-pay', label: '付款单', url: '#/purchase/payment/list' }
+  ]},
+  { id: 'g-so', label: '销售管理', icon: '📈', children: [
+    { key: 'so-list', label: '销售单', url: '#/sales/list' },
+    { key: 'so-out-apply', label: '出库申请单', url: '#/sales/outbound-apply' },
+    { key: 'so-backlog', label: 'Backlog', url: '#/sales/backlog' },
+    { key: 'so-return', label: '销售退换货', url: '#/sales/return/list' },
+    { key: 'so-stmt', label: '销售对账单', url: '#/sales/account-statement/list' },
+    { key: 'so-rec', label: '收款单', url: '#/sales/receipt/list' }
+  ]},
+  { id: 'g-stock', label: '仓库管理', icon: '📦', children: [
+    { key: 'wh-in', label: '入库申请管理', url: '#/stock/list' },
+    { key: 'wh-out', label: '出库申请管理', url: '#/stock/outbound' },
+    { key: 'wh-inv', label: '库存', url: '#/stock/inventory' }
+  ]},
+  { id: 'g-cash', label: '出纳管理', icon: '💳', children: [
+    { key: 'cash-pay', label: '支付操作', url: '#/finance/pay-operation' },
+    { key: 'cash-rec', label: '收款登记', url: '#/finance/receipt-operation' }
+  ]},
+  { id: 'g-rpt', label: '报表管理', icon: '📊', children: [
+    { key: 'rpt-po', label: '采购报表', url: '#/report/purchase' },
+    { key: 'rpt-sales', label: '销售报表', url: '#/report/sales' },
+    { key: 'rpt-inv', label: '库存报表', url: '#/report/inventory' },
+    { key: 'rpt-profit', label: '进销毛利对比', url: '#/report/profit' }
+  ]},
+  { id: 'g-appr', label: '审批管理', icon: '✅', children: [
+    { key: 'approval', label: '审批列表', url: '#/approval/list' }
+  ]}
+];
+
+const ROUTE_META = { home: { label: '系统首页', url: '#/home', groupId: 'g-home' } };
+MENU_TREE.forEach(g => g.children.forEach(c => { ROUTE_META[c.key] = { ...c, groupId: g.id }; }));
+
+const ERP_HOME_FLOW = [
+  { id: 'basic', seq: '01', title: '基础数据', tip: '物料/客户/供应商/仓库', target: 'product',
+    purpose: '先建好公司信息、11大配置项、物料分类编码、往来客户与供应商档案及仓库资料。',
+    steps: ['在「基础数据管理 → 物料管理」按芯片(CC)/元件(EE)建立标准料号。', '在「客户管理 / 供应商管理」维护联系人、授信与结算期限。', '在「仓库管理」配置良品仓与不良品仓。'],
+    notes: ['客户配置默认结算期限与销售员后，下销售单会自动带出。']
+  },
+  { id: 'po', seq: '02', title: '采购单', tip: '采购下单并提交审批', target: 'po-list',
+    purpose: '向供应商发起正式采购订单，记录合同号、数量、含税单价与是否紧急采购。',
+    steps: ['进入「采购管理 → 采购单」点击新增，选择供应商与物料明细。', '保存并提交审批，单据自动推送至「审批列表」。', '审批通过后可发起入库申请或订单变更。'],
+    notes: ['支持列表/明细视图切换与紧急采购标识。']
+  },
+  { id: 'in', seq: '03', title: '采购入库', tip: '申请入库 + 仓库核验', target: 'wh-in',
+    purpose: '采购发起入库申请，仓库核验实收数量、批次号、印字与库位后入账实时库存。',
+    steps: ['采购发起「入库申请单」。', '仓管在「仓库管理 → 入库申请管理」点击「核验入库」。', '核验后自动增加「库存」可用数量。'],
+    notes: ['申请与核验分离，严防账实不符。']
+  },
+  { id: 'so', seq: '04', title: '销售单', tip: '接单与 Backlog 排期', target: 'so-list',
+    purpose: '录入客户销售订单并自动纳入 Backlog 交期跟踪看板，监控 ORD/CRD/OSD/CSD 四维交期。',
+    steps: ['进入「销售管理 → 销售单」新建订单并提交审批。', '在「Backlog」统一查看未出库数量与延期预警。', '审批通过后一键发起销售出库申请。'],
+    notes: ['支持一键筛选全部延期订单，避免逾期漏发。']
+  },
+  { id: 'out', seq: '05', title: '销售出库', tip: '出库申请 + 核验扣库存', target: 'wh-out',
+    purpose: '按销售单发起出库申请，仓库核验拣货出库后自动扣减对应批次库存。',
+    steps: ['业务提交「出库申请单」。', '仓管在「出库申请管理」执行「核验出库」。', '实时扣减可用库存并同步更新销售单出库状态。'],
+    notes: ['出库流水自动汇总供月底销售对账单直接引用。']
+  },
+  { id: 'fin', seq: '06', title: '对账与收付款', tip: '对账单 + 出纳实付实收', target: 'cash-pay',
+    purpose: '按期间出具采销对账单，发起付款单/收款单，由出纳登记实际打款与客户回款。',
+    steps: ['分别在采购/销售模块生成对账单并提交审批。', '发起付款单或收款单进入财务审核。', '出纳在「出纳管理 → 支付操作 / 收款登记」完成核销。'],
+    notes: ['已付/未付、已收/未收自动汇总，清晰防重付。']
+  },
+  { id: 'rpt', seq: '07', title: '经营报表', tip: '销售/库龄/毛利 + AI', target: 'rpt-profit',
+    purpose: '实时查看销售接单出货盈利、库存库龄分布、进销毛利对比，并一键获取 AI 经营建议。',
+    steps: ['在「销售报表 / 采购报表」切换今天、本月、本年看 KPI。', '在「库存报表」排查积压库龄与紧急库存。', '在「进销毛利对比」点击「智能分析建议」获取 AI 诊断。'],
+    notes: ['无需月底手工拼表，单据核验实时反映到经营报表。']
+  }
+];
+
+function createState() {
+  return {
+    route: 'home',
+    openGroups: { 'g-basic': false, 'g-po': true, 'g-so': false, 'g-stock': false, 'g-cash': false, 'g-rpt': false, 'g-appr': true },
+    openTabs: ['home', 'po-list', 'wh-in', 'rpt-profit'],
+    homeStep: 'basic',
+    company: { code: '1797392331827', name: '上海XXX科技有限公司', contact: '张总', phone: '138****8888', address: '上海市XX科技园A座4楼' },
+    prodCat: 'all',
+    poView: 'list',
+    soView: 'list',
+    backlogDelayOnly: false,
+    invTab: 'stock',
+    rptSalesRange: 'month',
+    rptPoRange: 'month',
+    invRptMode: 'product',
+    approvalTab: 'pending',
+    products: [
+      { id: 1, code: 'CC00001', name: 'IC-3328 降压电源芯片', cat: '芯片', unit: '颗', spec: '36V/2A', pkg: 'ESOP-8', brand: 'DEMO-IC', desc: '高效同步降压DC-DC', status: '启用', date: '2026-11-10' },
+      { id: 2, code: 'CC00002', name: 'PM-9512 锂电保护芯片', cat: '芯片', unit: '颗', spec: '4.2V单节', pkg: 'SOT23-6', brand: 'DEMO-IC', desc: '高精度过充保护', status: '启用', date: '2026-11-18' },
+      { id: 3, code: 'EE00001', name: '贴片D2835蓝灯-0.1W', cat: '电子元件', unit: '颗', spec: '2835 0.1W', pkg: 'SMD-2835', brand: 'OPT-DEMO', desc: '高亮指示灯珠', status: '启用', date: '2026-12-01' },
+      { id: 4, code: 'EE00002', name: '贴片电容 10uF 25V', cat: '电子元件', unit: '颗', spec: '0805 X5R', pkg: '0805', brand: 'CAP-DEMO', desc: '多层陶瓷电容', status: '启用', date: '2026-12-05' }
+    ],
+    users: [
+      { id: 1, uname: 'admin', name: '演示管理员', phone: '138****8888', title: '系统管理员', email: 'admin@xxx-demo.cn' },
+      { id: 2, uname: 'sales_a', name: '销售员A', phone: '139****1102', title: '华东销售经理', email: 'salesa@xxx-demo.cn' },
+      { id: 3, uname: 'wh_01', name: '仓管员李工', phone: '136****3309', title: '仓储主管', email: 'wh@xxx-demo.cn' },
+      { id: 4, uname: 'fin_01', name: '财务出纳王姐', phone: '137****6620', title: '出纳专员', email: 'fin@xxx-demo.cn' }
+    ],
+    suppliers: [
+      { id: 1, code: 'SUP001', name: '北京XXX微电子有限公司', cat: '原厂直供', contact: '刘经理', phone: '138****2211', email: 'liu@xxx-sup.cn', address: '北京市海淀区XX科技园', enabled: true, date: '2026-10-12' },
+      { id: 2, code: 'SUP002', name: '上海XXX电子有限公司', cat: '一级代理', contact: '赵经理', phone: '139****4455', email: 'zhao@xxx-sup.cn', address: '上海市张江XX路88号', enabled: true, date: '2026-11-03' }
+    ],
+    customers: [
+      { id: 1, code: 'CUS001', name: '深圳XXX科技有限公司', cat: '核心大客户', contact: '陈总', phone: '136****7788', credit: '有授信 (¥50万)', settle: '月结30天', sales: '销售员A', address: '深圳市南山区XX大厦', status: '启用', date: '2026-10-20' },
+      { id: 2, code: 'CUS002', name: '苏州XXX汽车电子有限公司', cat: '车规客户', contact: '周工', phone: '135****9900', credit: '有授信 (¥80万)', settle: '月结60天', sales: '销售员A', address: '苏州市工业园区XX路', status: '启用', date: '2026-11-08' }
+    ],
+    warehouses: [
+      { id: 1, code: 'WH0001', name: '商品良品仓上海库', manager: '仓管员李工', phone: '136****3309', address: '上海市XX科技园A栋1楼', status: '启用', date: '2026-09-01' },
+      { id: 2, code: 'WH0002', name: '商品不良品仓上海库', manager: '仓管员李工', phone: '136****3309', address: '上海市XX科技园A栋2楼隔离区', status: '启用', date: '2026-09-01' }
+    ],
+    purchases: [
+      { id: 1, poNo: 'PO202612160001', contractNo: 'HT-PO-2026121601', supplier: '北京XXX微电子有限公司', date: '2026-12-16', amount: 13800, auditStatus: '已通过', applyInStatus: '已全部申请', actualInStatus: '部分实际入库', creator: '演示管理员', urgent: false, payMethod: '月结30天', items: [{ code: 'CC00001', name: 'IC-3328 降压电源芯片', pkg: 'ESOP-8', qty: 12000, price: 1.15, amt: 13800 }] },
+      { id: 2, poNo: 'PO202612170002', contractNo: 'HT-PO-2026121702', supplier: '上海XXX电子有限公司', date: '2026-12-17', amount: 6400, auditStatus: '待审核', applyInStatus: '未申请', actualInStatus: '未入库', creator: '演示管理员', urgent: true, payMethod: '款到发货', items: [{ code: 'CC00002', name: 'PM-9512 锂电保护芯片', pkg: 'SOT23-6', qty: 20000, price: 0.32, amt: 6400 }] }
+    ],
+    inbounds: [
+      { id: 1, inNo: 'IN202612170001', type: '采购入库', sourceNo: 'PO202612160001', contractNo: 'HT-PO-2026121601', supplier: '北京XXX微电子有限公司', warehouse: 'WH0001 商品良品仓上海库', status: '未核验', date: '2026-12-17', code: 'CC00001', name: 'IC-3328 降压电源芯片', qty: 4000, batch: 'LOT261217A', marking: '3328-2650', location: 'A-02-03' },
+      { id: 2, inNo: 'IN202612160002', type: '采购入库', sourceNo: 'PO202612160001', contractNo: 'HT-PO-2026121601', supplier: '北京XXX微电子有限公司', warehouse: 'WH0001 商品良品仓上海库', status: '已核验', date: '2026-12-16', code: 'CC00001', name: 'IC-3328 降压电源芯片', qty: 8000, batch: 'LOT261215B', marking: '3328-2649', location: 'A-02-01' }
+    ],
+    poStmts: [
+      { id: 1, stmtNo: 'PS2026120001', supplier: '北京XXX微电子有限公司', date: '2026-12-16', period: '2026-12-01 ~ 2026-12-15', amount: 13800, auditStatus: '已通过', reconStatus: '已对账', creator: '演示管理员' }
+    ],
+    poReturns: [
+      { id: 1, retNo: 'PR20261210001', poNo: 'PO202612160001', supplier: '北京XXX微电子有限公司', type: '换货', model: 'IC-3328', qty: 200, auditStatus: '已通过', outStatus: '已出库', inStatus: '待补发入库', date: '2026-12-10' }
+    ],
+    sales: [
+      { id: 1, soNo: 'SO202612150001', contractNo: 'HT-SO-2026121501', customer: '深圳XXX科技有限公司', date: '2026-12-15', amount: 18500, auditStatus: '已通过', applyOutStatus: '已申请', actualOutStatus: '部分出库', creator: '销售员A', code: 'CC00001', model: 'IC-3328 降压电源芯片', pkg: 'ESOP-8', qty: 10000, price: 1.85 },
+      { id: 2, soNo: 'SO202612160002', contractNo: 'HT-SO-2026121602', customer: '苏州XXX汽车电子有限公司', date: '2026-12-16', amount: 14400, auditStatus: '已通过', applyOutStatus: '未申请', actualOutStatus: '未出库', creator: '销售员A', code: 'CC00002', model: 'PM-9512 锂电保护芯片', pkg: 'SOT23-6', qty: 30000, price: 0.48 }
+    ],
+    outbounds: [
+      { id: 1, outNo: 'OUT202612170001', type: '销售出库', sourceNo: 'SO202612150001', contractNo: 'HT-SO-2026121501', customer: '深圳XXX科技有限公司', warehouse: 'WH0001 商品良品仓上海库', status: '未核验', date: '2026-12-17', code: 'CC00001', name: 'IC-3328 降压电源芯片', qty: 2000, batch: 'LOT261215B', location: 'A-02-01' },
+      { id: 2, outNo: 'OUT202612150002', type: '销售出库', sourceNo: 'SO202612150001', contractNo: 'HT-SO-2026121501', customer: '深圳XXX科技有限公司', warehouse: 'WH0001 商品良品仓上海库', status: '已核验', date: '2026-12-15', code: 'CC00001', name: 'IC-3328 降压电源芯片', qty: 4000, batch: 'LOT261215B', location: 'A-02-01' }
+    ],
+    backlogs: [
+      { id: 1, orderDate: '2026-12-15', customer: '深圳XXX科技有限公司', model: 'IC-3328', pkg: 'ESOP-8', unshipped: 6000, ord: '2026-12-14', crd: '2026-12-14', osd: '2026-12-16', csd: '2026-12-20', delayDays: 6, sales: '销售员A', outStatus: '部分出库', soNo: 'SO202612150001' },
+      { id: 2, orderDate: '2026-12-16', customer: '苏州XXX汽车电子有限公司', model: 'PM-9512', pkg: 'SOT23-6', unshipped: 30000, ord: '2027-01-15', crd: '2027-01-15', osd: '2027-01-15', csd: '2027-01-15', delayDays: 0, sales: '销售员A', outStatus: '未出库', soNo: 'SO202612160002' }
+    ],
+    soStmts: [
+      { id: 1, stmtNo: 'SS2026120001', customer: '深圳XXX科技有限公司', date: '2026-12-16', period: '2026-12-01 ~ 2026-12-15', amount: 18500, auditStatus: '已通过', reconStatus: '已对账', creator: '销售员A' }
+    ],
+    soReturns: [
+      { id: 1, retNo: 'SR20261214001', soNo: 'SO202612150001', customer: '深圳XXX科技有限公司', type: '退货', model: 'IC-3328', qty: 100, auditStatus: '已通过', inStatus: '待退货入库', date: '2026-12-14' }
+    ],
+    inventory: [
+      { id: 1, wh: 'WH0001 商品良品仓上海库', loc: 'A-02-01', code: 'CC00001', name: 'IC-3328 降压电源芯片', batch: 'LOT261215B', marking: '3328-2649', mfgDate: '2026-11-28', pack: '编带卷盘', minPack: 2000, qty: 8000, locked: 2000, urgent: false, partner: '北京XXX微电子有限公司', contractNo: 'HT-PO-2026121601' },
+      { id: 2, wh: 'WH0001 商品良品仓上海库', loc: 'B-01-05', code: 'CC00002', name: 'PM-9512 锂电保护芯片', batch: 'LOT261108C', marking: '9512-2645', mfgDate: '2026-10-20', pack: '编带卷盘', minPack: 3000, qty: 15000, locked: 0, urgent: true, partner: '上海XXX电子有限公司', contractNo: 'HT-PO-2026110801' },
+      { id: 3, wh: 'WH0001 商品良品仓上海库', loc: 'C-03-02', code: 'EE00001', name: '贴片D2835蓝灯-0.1W', batch: 'LOT250312A', marking: 'D2835B', mfgDate: '2025-03-10', pack: '防潮袋', minPack: 4000, qty: 40000, locked: 0, urgent: false, partner: '上海XXX电子有限公司', contractNo: 'HT-PO-2025031202' }
+    ],
+    payments: [
+      { id: 1, payNo: 'PAY202612160001', supplier: '北京XXX微电子有限公司', date: '2026-12-16', applyAmt: 13800, paidAmt: 5000, auditStatus: '已通过', status: '部分付款' },
+      { id: 2, payNo: 'PAY202612170002', supplier: '上海XXX电子有限公司', date: '2026-12-17', applyAmt: 6400, paidAmt: 0, auditStatus: '已通过', status: '待付款' }
+    ],
+    receipts: [
+      { id: 1, recNo: 'REC202612160001', customer: '深圳XXX科技有限公司', date: '2026-12-16', applyAmt: 18500, receivedAmt: 11100, status: '部分收款' },
+      { id: 2, recNo: 'REC202612170002', customer: '苏州XXX汽车电子有限公司', date: '2026-12-17', applyAmt: 14400, receivedAmt: 0, status: '待收款' }
+    ],
+    approvalsPending: [
+      { id: 1, docType: '采购单', docNo: 'PO202612170002', flowNo: 'WF-20261217-01', creator: '演示管理员', time: '2026-12-17 09:40', node: '采购主管审批', summary: '上海XXX电子有限公司 · ¥6,400.00（紧急采购）' }
+    ],
+    approvalsDone: [
+      { id: 101, docType: '采购单', docNo: 'PO202612160001', flowNo: 'WF-20261216-05', creator: '演示管理员', time: '2026-12-16 14:20', action: '通过', comment: '价格合理，同意采购', handleTime: '2026-12-16 14:35' },
+      { id: 102, docType: '销售单', docNo: 'SO202612150001', flowNo: 'WF-20261215-03', creator: '销售员A', time: '2026-12-15 11:05', action: '通过', comment: '授信额度内，通过', handleTime: '2026-12-15 11:18' }
+    ]
+  };
+}
+
+let st = createState();
+
+function resetErpState() {
+  const cur = st.route;
+  st = createState();
+  st.route = cur;
+  renderErp();
+  showToast('已重置 HH ERP 模拟数据');
+}
+
+function toggleGroup(gid) {
+  st.openGroups[gid] = !st.openGroups[gid];
+  renderErp();
+}
+
+function openRoute(key) {
+  st.route = key;
+  const meta = ROUTE_META[key];
+  if (meta && meta.groupId && meta.groupId !== 'g-home') st.openGroups[meta.groupId] = true;
+  if (!st.openTabs.includes(key)) st.openTabs.push(key);
+  renderErp();
+}
+
+function closeTab(ev, key) {
+  ev.stopPropagation();
+  if (st.openTabs.length <= 1) return;
+  st.openTabs = st.openTabs.filter(k => k !== key);
+  if (st.route === key) st.route = st.openTabs[st.openTabs.length - 1];
+  renderErp();
+}
+
+function getGroupBadge(gid) {
+  if (gid === 'g-appr' && st.approvalsPending.length) return `<span class="erp-badge">${st.approvalsPending.length}</span>`;
+  if (gid === 'g-stock') {
+    const cnt = st.inbounds.filter(i => i.status === '未核验').length + st.outbounds.filter(o => o.status === '未核验').length;
+    if (cnt) return `<span class="erp-badge">${cnt}</span>`;
+  }
+  return '';
+}
+function getChildBadge(key) {
+  if (key === 'approval' && st.approvalsPending.length) return `<span class="erp-badge">${st.approvalsPending.length}</span>`;
+  if (key === 'wh-in') { const c = st.inbounds.filter(i=>i.status==='未核验').length; if (c) return `<span class="erp-badge">${c}</span>`; }
+  if (key === 'wh-out') { const c = st.outbounds.filter(o=>o.status==='未核验').length; if (c) return `<span class="erp-badge">${c}</span>`; }
+  return '';
+}
+
+function stTag(v) {
+  if (['已通过', '已核验', '已付清', '已收齐', '启用', '通过', '已对账', '正常', '已全部入库', '已出库'].includes(v)) return `<span class="tag tag-green">${v}</span>`;
+  if (['部分实际入库', '部分出库', '部分付款', '部分收款', '已全部申请', '已申请'].includes(v)) return `<span class="tag tag-blue">${v}</span>`;
+  if (['待审核', '未核验', '待付款', '待收款', '未申请', '未入库', '未出库', '待补发入库', '待退货入库'].includes(v)) return `<span class="tag tag-orange">${v}</span>`;
+  return `<span class="tag tag-red">${v}</span>`;
+}
+
+function renderErp() {
+  const curMeta = ROUTE_META[st.route] || ROUTE_META.home;
+  document.getElementById('erpUrl').textContent = 'https://erp.demo.com/generic/' + curMeta.url;
+
+  // Desktop 8-Group Expandable Sidebar
+  document.getElementById('erpSidebar').innerHTML = MENU_TREE.map(g => {
+    if (g.leafRoute) {
+      return `<button class="sb-parent ${st.route === g.leafRoute ? 'active-leaf' : ''}" onclick="openRoute('${g.leafRoute}')"><span class="left"><span>${g.icon}</span><span>${g.label}</span></span></button>`;
+    }
+    const isOpen = !!st.openGroups[g.id];
+    return `
+      <div>
+        <button class="sb-parent ${isOpen ? 'open' : ''}" onclick="toggleGroup('${g.id}')">
+          <span class="left"><span>${g.icon}</span><span>${g.label}</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">${getGroupBadge(g.id)}<span class="chev">▾</span></span>
+        </button>
+        <div class="sb-children ${isOpen ? 'open' : ''}">
+          ${g.children.map(c => `<button class="sb-child ${st.route === c.key ? 'active' : ''}" onclick="openRoute('${c.key}')"><span>${c.label}</span>${getChildBadge(c.key)}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Mobile 2-Row Group & Submenu Selector
+  const activeGroup = MENU_TREE.find(g => g.id === curMeta.groupId) || MENU_TREE[0];
+  document.getElementById('erpMobileBar').innerHTML = `
+    <div class="erp-m-groups">
+      ${MENU_TREE.map(g => `<button class="${g.id === activeGroup.id ? 'active' : ''}" onclick="${g.leafRoute ? `openRoute('${g.leafRoute}')` : `openRoute('${g.children[0].key}')`}">${g.label}</button>`).join('')}
+    </div>
+    ${activeGroup.children.length ? `
+      <div class="erp-m-subs">
+        ${activeGroup.children.map(c => `<button class="${st.route === c.key ? 'active' : ''}" onclick="openRoute('${c.key}')">${c.label}</button>`).join('')}
+      </div>
+    ` : ''}
+  `;
+
+  // Multi-tab bar
+  document.getElementById('erpTabsBar').innerHTML = st.openTabs.map(k => {
+    const m = ROUTE_META[k];
+    if (!m) return '';
+    return `<button class="erp-tab ${k === st.route ? 'active' : ''}" onclick="openRoute('${k}')"><span>${m.label}</span>${st.openTabs.length > 1 ? `<span class="x" onclick="closeTab(event,'${k}')">×</span>` : ''}</button>`;
+  }).join('');
+
+  document.getElementById('erpMain').innerHTML = renderPage(st.route);
+}
+
+function renderPage(r) {
+  if (r === 'home') {
+    const cur = ERP_HOME_FLOW.find(x => x.id === st.homeStep) || ERP_HOME_FLOW[0];
+    return `
+      <div class="p-card">
+        <div style="text-align:center;margin-bottom:6px;">
+          <h3 style="margin:0 0 4px;font-size:20px;color:#111827;">进销存办理流程</h3>
+          <div class="p-sub">点击下方任意流程节点查看指引，或从左侧按 8 大真实菜单顺序自由切换 28 个功能页面。</div>
+        </div>
+        <div class="sim-home-timeline">
+          ${ERP_HOME_FLOW.map(n => `<button class="sim-step-btn ${n.id===st.homeStep?'active':''}" onclick="st.homeStep='${n.id}';renderErp()"><div class="s">${n.seq}</div><div class="t">${n.title}</div><div class="d">${n.tip}</div></button>`).join('')}
+        </div>
+        <div style="margin-top:10px;border:1px solid #dbeafe;background:#f8fbff;border-radius:10px;padding:15px 18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+            <div style="font-size:16px;font-weight:800;"><span style="color:var(--ant-blue);margin-right:6px;">${cur.seq}</span>${cur.title}</div>
+            <button class="p-btn p-btn-primary" onclick="openRoute('${cur.target}')">前往办理 →</button>
+          </div>
+          <div style="font-size:13px;color:#374151;margin-bottom:10px;"><strong>业务用途：</strong>${cur.purpose}</div>
+          <div class="sim-home-guide-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:12.5px;">
+            <div style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;"><div style="font-weight:700;color:#1677ff;margin-bottom:5px;">办理步骤</div><ol style="margin:0;padding-left:18px;color:#4b5563;">${cur.steps.map(s=>`<li style="margin-bottom:4px;">${s}</li>`).join('')}</ol></div>
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;"><div style="font-weight:700;color:#b45309;margin-bottom:5px;">温馨提示</div><ul style="margin:0;padding-left:18px;color:#78350f;">${cur.notes.map(s=>`<li style="margin-bottom:4px;">${s}</li>`).join('')}</ul></div>
+          </div>
+        </div>
+        <div class="kpi-row-4" style="margin-top:14px;margin-bottom:0;">
+          <div class="kpi-card-light k-blue" onclick="openRoute('approval')"><div class="k">待我审批单据</div><div class="v">${st.approvalsPending.length} 笔</div><div class="s">进入审批列表 →</div></div>
+          <div class="kpi-card-light k-gold" onclick="openRoute('wh-in')"><div class="k">待仓库核验入库</div><div class="v">${st.inbounds.filter(i=>i.status==='未核验').length} 单</div><div class="s">核验入账库存 →</div></div>
+          <div class="kpi-card-light k-red" onclick="openRoute('so-backlog')"><div class="k">逾期未出货订单</div><div class="v">${st.backlogs.filter(b=>b.delayDays>0).length} 行</div><div class="s">查看 Backlog →</div></div>
+          <div class="kpi-card-light k-green" onclick="openRoute('rpt-profit')"><div class="k">本月综合毛利率</div><div class="v">39.4%</div><div class="s">进销毛利 &amp; AI 分析 →</div></div>
+        </div>
+      </div>`;
+  }
+
+  /* ---- 2. 基础数据管理 (7) ---- */
+  if (r === 'company') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><h3 class="p-title">公司信息管理</h3><div><button class="p-btn" onclick="showToast('公司信息已刷新')">刷新</button> <button class="p-btn p-btn-primary" onclick="openEditCompanyModal()">编辑</button></div></div>
+      <div class="p-meta-grid" style="background:#fafafa;padding:16px;border-radius:8px;border:1px solid #eceef2;">
+        <div><span class="k">公司编码：</span><span class="v">${st.company.code}</span></div>
+        <div><span class="k">公司名称：</span><span class="v">${st.company.name}</span></div>
+        <div><span class="k">联系人：</span><span class="v">${st.company.contact}</span></div>
+        <div><span class="k">联系电话：</span><span class="v">${st.company.phone}</span></div>
+        <div style="grid-column:span 2;"><span class="k">公司地址：</span><span class="v">${st.company.address}</span></div>
+      </div>
+    </div>`;
+  }
+  if (r === 'config') {
+    const cfgs = [
+      ['权限中心', '菜单 × 按钮级精细权限矩阵'], ['部门管理', '组织架构与审批部门维护'], ['角色管理', '销售/采购/仓管/财务角色'], ['单位管理', '颗、卷、盘、PCS 多单位'],
+      ['品牌管理', '原厂/代理品牌主数据'], ['币种管理', 'RMB / USD / HKD 汇率'], ['税率管理', '13%、9%、6%、0% 常用税率'], ['银行管理', '企业公户收付款银行'],
+      ['收货地址管理', '常用入库仓库与交货地址'], ['供应商分类', '原厂直供 / 一级代理 / 贸易'], ['客户分类', '大客户 / 车规 / 工控分类']
+    ];
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">配置管理</h3><span class="p-sub">11 大基础参数与权限配置中心</span></div></div>
+      <div class="cfg-grid">${cfgs.map(c => `<div class="cfg-item" onclick="showToast('已打开「${c[0]}」配置项演示')"><div class="t">${c[0]}</div><div class="d">${c[1]}</div></div>`).join('')}</div>
+    </div>`;
+  }
+  if (r === 'product') {
+    const list = st.products.filter(p => st.prodCat === 'all' || p.cat === st.prodCat);
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">物料管理</h3><span class="p-sub">左侧分类树按前缀自动编码</span></div><button class="p-btn p-btn-primary" onclick="openAddProductModal()">+ 新增物料</button></div>
+      <div class="split-pane">
+        <div class="cat-tree">
+          <div style="font-size:12px;font-weight:700;color:#6b7280;margin-bottom:6px;">物料类型</div>
+          <button class="cat-item ${st.prodCat==='all'?'active':''}" onclick="st.prodCat='all';renderErp()"><span>全部</span><span>${st.products.length}</span></button>
+          <button class="cat-item ${st.prodCat==='芯片'?'active':''}" onclick="st.prodCat='芯片';renderErp()"><span>芯片 (CC)</span><span>${st.products.filter(p=>p.cat==='芯片').length}</span></button>
+          <button class="cat-item ${st.prodCat==='电子元件'?'active':''}" onclick="st.prodCat='电子元件';renderErp()"><span>电子元件 (EE)</span><span>${st.products.filter(p=>p.cat==='电子元件').length}</span></button>
+        </div>
+        <div class="p-table-wrap"><table class="p-table">
+          <thead><tr><th>物料编码</th><th>物料名称</th><th>类型</th><th>单位</th><th>规格</th><th>封装</th><th>品牌</th><th>状态</th></tr></thead>
+          <tbody>${list.map(p=>`<tr><td><strong style="color:var(--ant-blue);">${p.code}</strong></td><td><strong>${p.name}</strong></td><td>${p.cat}</td><td>${p.unit}</td><td>${p.spec}</td><td>${p.pkg}</td><td>${p.brand}</td><td>${stTag(p.status)}</td></tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+    </div>`;
+  }
+  if (r === 'user') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><h3 class="p-title">用户管理</h3><div><button class="p-btn" onclick="openRoute('config')">权限中心</button> <button class="p-btn p-btn-primary" onclick="showToast('演示环境已预设 4 个岗位角色账号')">+ 新增用户</button></div></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>序号</th><th>用户名</th><th>姓名</th><th>手机号</th><th>职位</th><th>邮箱</th><th>操作</th></tr></thead>
+        <tbody>${st.users.map((u,i)=>`<tr><td>${i+1}</td><td>${u.uname}</td><td><strong>${u.name}</strong></td><td>${u.phone}</td><td>${u.title}</td><td>${u.email}</td><td><button class="p-btn p-btn-xs" onclick="showToast('已模拟重置 ${u.name} 登录密码')">重置密码</button></td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'supplier') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><h3 class="p-title">供应商管理</h3><button class="p-btn p-btn-primary" onclick="openAddSupplierModal()">+ 新增供应商</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>编码</th><th>供应商名称</th><th>分类</th><th>联系人</th><th>联系电话</th><th>地址</th><th>状态</th></tr></thead>
+        <tbody>${st.suppliers.map(s=>`<tr><td>${s.code}</td><td><strong>${s.name}</strong></td><td>${s.cat}</td><td>${s.contact}</td><td>${s.phone}</td><td>${s.address}</td><td>${stTag(s.enabled?'启用':'停用')}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'customer') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">客户管理</h3><span class="p-sub">支持授信管理、结算账期、默认销售员与银行账号配置</span></div><button class="p-btn p-btn-primary" onclick="openAddCustomerModal()">+ 新增客户</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>编码</th><th>客户名称</th><th>分类</th><th>联系人</th><th>授信设置</th><th>结算方式</th><th>默认销售员</th><th>状态</th></tr></thead>
+        <tbody>${st.customers.map(c=>`<tr><td>${c.code}</td><td><strong>${c.name}</strong></td><td>${c.cat}</td><td>${c.contact}</td><td><span class="tag tag-blue">${c.credit}</span></td><td>${c.settle}</td><td>${c.sales}</td><td>${stTag(c.status)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'warehouse') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><h3 class="p-title">仓库管理</h3><button class="p-btn p-btn-primary" onclick="showToast('支持扩展多地良品仓 / 不良品仓 / 委外仓')">+ 新增仓库</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>仓库编码</th><th>仓库名称</th><th>负责人</th><th>联系电话</th><th>地址</th><th>状态</th><th>创建日期</th></tr></thead>
+        <tbody>${st.warehouses.map(w=>`<tr><td><strong>${w.code}</strong></td><td><strong>${w.name}</strong></td><td>${w.manager}</td><td>${w.phone}</td><td>${w.address}</td><td>${stTag(w.status)}</td><td>${w.date}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+
+  /* ---- 3. 采购管理 (5) ---- */
+  if (r === 'po-list') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">采购单</h3><div class="p-pills"><button class="${st.poView==='list'?'active':''}" onclick="st.poView='list';renderErp()">采购单列表</button><button class="${st.poView==='detail'?'active':''}" onclick="st.poView='detail';renderErp()">采购单明细</button></div></div><button class="p-btn p-btn-primary" onclick="openAddPoModal()">+ 新增采购单</button></div>
+      <div class="p-table-wrap">${st.poView==='list' ? `<table class="p-table">
+        <thead><tr><th>采购单号</th><th>订单合同号</th><th>供应商</th><th>下单日期</th><th>总金额</th><th>审批状态</th><th>实际入库状态</th><th>紧急</th><th>操作</th></tr></thead>
+        <tbody>${st.purchases.map(p=>`<tr><td><button class="p-btn p-btn-link" onclick="openPoDetailModal(${p.id})">${p.poNo}</button></td><td>${p.contractNo}</td><td>${p.supplier}</td><td>${p.date}</td><td><strong>¥${p.amount.toLocaleString('zh-CN',{minimumFractionDigits:2})}</strong></td><td>${stTag(p.auditStatus)}</td><td>${stTag(p.actualInStatus)}</td><td>${p.urgent?'<span class="tag tag-red">紧急采购</span>':'<span class="tag tag-gray">常规</span>'}</td><td><button class="p-btn p-btn-xs" onclick="openPoDetailModal(${p.id})">详情</button></td></tr>`).join('')}</tbody>
+      </table>` : `<table class="p-table">
+        <thead><tr><th>采购单号</th><th>供应商</th><th>物料编码</th><th>物料名称</th><th>封装</th><th>订单数量</th><th>含税单价</th><th>金额</th></tr></thead>
+        <tbody>${st.purchases.flatMap(p=>p.items.map(it=>`<tr><td>${p.poNo}</td><td>${p.supplier}</td><td>${it.code}</td><td><strong>${it.name}</strong></td><td>${it.pkg}</td><td>${it.qty.toLocaleString()}</td><td>¥${it.price}</td><td><strong>¥${it.amt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</strong></td></tr>`)).join('')}</tbody>
+      </table>`}</div>
+    </div>`;
+  }
+  if (r === 'po-in-apply') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">入库申请单</h3><span class="p-sub">业务发起入库申请，仓库在「入库申请管理」执行核验入库</span></div><button class="p-btn p-btn-primary" onclick="openRoute('wh-in')">去仓库核验入库 →</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>入库单号</th><th>采购单号</th><th>合同号</th><th>供应商</th><th>入库物料 / 数量</th><th>入库仓库</th><th>核验状态</th><th>创建日期</th></tr></thead>
+        <tbody>${st.inbounds.map(i=>`<tr><td><strong>${i.inNo}</strong></td><td>${i.sourceNo}</td><td>${i.contractNo}</td><td>${i.supplier}</td><td>${i.name} × ${i.qty.toLocaleString()}</td><td>${i.warehouse}</td><td>${stTag(i.status)}</td><td>${i.date}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'po-stmt') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><h3 class="p-title">采购对账单</h3><button class="p-btn p-btn-primary" onclick="showToast('按期间自动汇总已入库明细生成采购对账单')">+ 新建对账单</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>对账单号</th><th>供应商</th><th>对账日期</th><th>对账期间</th><th>对账合计</th><th>审批状态</th><th>对账状态</th><th>创建人</th></tr></thead>
+        <tbody>${st.poStmts.map(s=>`<tr><td><strong>${s.stmtNo}</strong></td><td>${s.supplier}</td><td>${s.date}</td><td>${s.period}</td><td><strong>¥${s.amount.toLocaleString('zh-CN',{minimumFractionDigits:2})}</strong></td><td>${stTag(s.auditStatus)}</td><td>${stTag(s.reconStatus)}</td><td>${s.creator}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'po-return') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><h3 class="p-title">采购退换货</h3><button class="p-btn p-btn-primary" onclick="showToast('支持采购退货出库与换货补发入库双流程追踪')">+ 新增退换货</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>退换货单号</th><th>来源采购单</th><th>供应商</th><th>类型</th><th>型号 / 数量</th><th>审批状态</th><th>出库状态</th><th>入库状态</th><th>日期</th></tr></thead>
+        <tbody>${st.poReturns.map(x=>`<tr><td><strong>${x.retNo}</strong></td><td>${x.poNo}</td><td>${x.supplier}</td><td><span class="tag tag-blue">${x.type}</span></td><td>${x.model} × ${x.qty}</td><td>${stTag(x.auditStatus)}</td><td>${stTag(x.outStatus)}</td><td>${stTag(x.inStatus)}</td><td>${x.date}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'po-pay') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">付款单</h3><span class="p-sub">审批通过后流转至「出纳管理 → 支付操作」执行打款</span></div><button class="p-btn p-btn-primary" onclick="openRoute('cash-pay')">去出纳支付操作 →</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>付款单号</th><th>供应商</th><th>申请日期</th><th>申请金额</th><th>已付金额</th><th>审批状态</th><th>付款状态</th></tr></thead>
+        <tbody>${st.payments.map(p=>`<tr><td><strong>${p.payNo}</strong></td><td>${p.supplier}</td><td>${p.date}</td><td>¥${p.applyAmt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td style="color:#15803d;font-weight:700;">¥${p.paidAmt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td>${stTag(p.auditStatus)}</td><td>${stTag(p.status)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+
+  /* ---- 4. 销售管理 (6) ---- */
+  if (r === 'so-list') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">销售单</h3><div class="p-pills"><button class="${st.soView==='list'?'active':''}" onclick="st.soView='list';renderErp()">销售单列表</button><button class="${st.soView==='detail'?'active':''}" onclick="st.soView='detail';renderErp()">销售单明细</button></div></div><button class="p-btn p-btn-primary" onclick="openAddSoModal()">+ 新增销售单</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>销售单号</th><th>合同号</th><th>客户</th><th>下单日期</th><th>型号 / 数量</th><th>总金额</th><th>审批状态</th><th>实际出库状态</th><th>操作</th></tr></thead>
+        <tbody>${st.sales.map(s=>`<tr><td><strong style="color:var(--ant-blue);">${s.soNo}</strong></td><td>${s.contractNo}</td><td>${s.customer}</td><td>${s.date}</td><td>${s.model} × ${s.qty.toLocaleString()}</td><td><strong>¥${s.amount.toLocaleString('zh-CN',{minimumFractionDigits:2})}</strong></td><td>${stTag(s.auditStatus)}</td><td>${stTag(s.actualOutStatus)}</td><td><button class="p-btn p-btn-xs p-btn-primary" onclick="createOutboundFromSo(${s.id})">销售出库</button></td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'so-out-apply') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">出库申请单</h3><span class="p-sub">业务提交出库申请后，仓管在「出库申请管理」核验出库</span></div><button class="p-btn p-btn-primary" onclick="openRoute('wh-out')">去仓库核验出库 →</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>出库单号</th><th>销售单号</th><th>合同号</th><th>客户</th><th>出库物料 / 数量</th><th>出库仓库</th><th>核验状态</th><th>日期</th></tr></thead>
+        <tbody>${st.outbounds.map(o=>`<tr><td><strong>${o.outNo}</strong></td><td>${o.sourceNo}</td><td>${o.contractNo}</td><td>${o.customer}</td><td>${o.name} × ${o.qty.toLocaleString()}</td><td>${o.warehouse}</td><td>${stTag(o.status)}</td><td>${o.date}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'so-backlog') {
+    const list = st.backlogs.filter(b => !st.backlogDelayOnly || b.delayDays > 0);
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">Backlog（四维交期跟踪）</h3><label style="font-size:12.5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" ${st.backlogDelayOnly?'checked':''} onchange="st.backlogDelayOnly=this.checked;renderErp()" /> 仅看全部延期</label></div></div>
+      <div class="p-table-wrap"><table class="p-table wide-table">
+        <thead><tr><th>销售单号</th><th>客户</th><th>销售型号</th><th>封装</th><th>未出库数量</th><th>原始 ORD</th><th>要求 CRD</th><th>原始系统 OSD</th><th>当前系统 CSD</th><th>延迟交期</th><th>出库状态</th></tr></thead>
+        <tbody>${list.map(b=>`<tr><td><strong>${b.soNo}</strong></td><td>${b.customer}</td><td><strong>${b.model}</strong></td><td>${b.pkg}</td><td><strong>${b.unshipped.toLocaleString()}</strong></td><td>${b.ord}</td><td><strong style="color:var(--ant-blue);">${b.crd}</strong></td><td>${b.osd}</td><td>${b.csd}</td><td>${b.delayDays>0?`<span class="tag tag-red">延期 ${b.delayDays} 天</span>`:'<span class="tag tag-green">正常</span>'}</td><td>${stTag(b.outStatus)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'so-rec') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><h3 class="p-title">收款单</h3><button class="p-btn p-btn-primary" onclick="openRoute('cash-rec')">去出纳收款登记 →</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>收款单号</th><th>客户</th><th>申请日期</th><th>应收金额</th><th>已收金额</th><th>收款状态</th></tr></thead>
+        <tbody>${st.receipts.map(x=>`<tr><td><strong>${x.recNo}</strong></td><td>${x.customer}</td><td>${x.date}</td><td>¥${x.applyAmt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td style="color:#15803d;font-weight:700;">¥${x.receivedAmt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td>${stTag(x.status)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'so-stmt') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><h3 class="p-title">销售对账单</h3><button class="p-btn p-btn-primary" onclick="showToast('按期间自动带出已出库明细生成销售对账单')">+ 新建对账单</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>对账单号</th><th>客户</th><th>对账日期</th><th>对账期间</th><th>对账合计</th><th>审批状态</th><th>对账状态</th><th>创建人</th></tr></thead>
+        <tbody>${st.soStmts.map(s=>`<tr><td><strong>${s.stmtNo}</strong></td><td>${s.customer}</td><td>${s.date}</td><td>${s.period}</td><td><strong>¥${s.amount.toLocaleString('zh-CN',{minimumFractionDigits:2})}</strong></td><td>${stTag(s.auditStatus)}</td><td>${stTag(s.reconStatus)}</td><td>${s.creator}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'so-return') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><h3 class="p-title">销售退换货</h3><button class="p-btn p-btn-primary" onclick="showToast('支持销售退货入库与换货补发')">+ 新增销售退换货</button></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>退换货单号</th><th>来源销售单</th><th>客户</th><th>类型</th><th>型号 / 数量</th><th>审批状态</th><th>入库状态</th><th>日期</th></tr></thead>
+        <tbody>${st.soReturns.map(x=>`<tr><td><strong>${x.retNo}</strong></td><td>${x.soNo}</td><td>${x.customer}</td><td><span class="tag tag-orange">${x.type}</span></td><td>${x.model} × ${x.qty}</td><td>${stTag(x.auditStatus)}</td><td>${stTag(x.inStatus)}</td><td>${x.date}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+
+  /* ---- 5. 仓库管理 (3) ---- */
+  if (r === 'wh-in') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">入库申请管理</h3><span class="p-sub">点击「核验入库」可真实把该批次数量入账至「库存」</span></div></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>入库单号</th><th>来源采购单</th><th>供应商</th><th>入库物料 / 数量</th><th>仓库 / 库位</th><th>批次 / 印字</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>${st.inbounds.map(i=>`<tr><td><strong>${i.inNo}</strong></td><td>${i.sourceNo}</td><td>${i.supplier}</td><td><strong>${i.name}</strong> × ${i.qty.toLocaleString()}</td><td>${i.warehouse} (${i.location})</td><td>${i.batch} / ${i.marking}</td><td>${stTag(i.status)}</td><td>${i.status==='未核验'?`<button class="p-btn p-btn-xs p-btn-primary" onclick="verifyInbound(${i.id})">核验入库</button>`:'<span class="p-sub">已入账</span>'}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'wh-out') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">出库申请管理</h3><span class="p-sub">点击「核验出库」将实时扣减对应批次库存</span></div></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>出库单号</th><th>来源销售单</th><th>客户</th><th>出库物料 / 数量</th><th>仓库 / 库位</th><th>指定批次</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody>${st.outbounds.map(o=>`<tr><td><strong>${o.outNo}</strong></td><td>${o.sourceNo}</td><td>${o.customer}</td><td><strong>${o.name}</strong> × ${o.qty.toLocaleString()}</td><td>${o.warehouse} (${o.location})</td><td>${o.batch}</td><td>${stTag(o.status)}</td><td>${o.status==='未核验'?`<button class="p-btn p-btn-xs p-btn-primary" onclick="verifyOutbound(${o.id})">核验出库</button>`:'<span class="p-sub">已扣库存</span>'}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'wh-inv') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">库存</h3><div class="p-pills"><button class="${st.invTab==='stock'?'active':''}" onclick="st.invTab='stock';renderErp()">库存列表</button><button class="${st.invTab==='in'?'active':''}" onclick="st.invTab='in';renderErp()">入库明细</button><button class="${st.invTab==='out'?'active':''}" onclick="st.invTab='out';renderErp()">出库明细</button></div></div></div>
+      <div class="p-table-wrap">${st.invTab==='stock' ? `<table class="p-table wide-table">
+        <thead><tr><th>仓库</th><th>库位</th><th>商品名称</th><th>批次号</th><th>印字</th><th>生产日期</th><th>包装 / 最小包装</th><th>当前数量</th><th>锁定数量</th><th>可用数量</th><th>是否紧急</th></tr></thead>
+        <tbody>${st.inventory.map(inv=>`<tr><td>${inv.wh}</td><td><span class="tag tag-blue">${inv.loc}</span></td><td><strong>${inv.name}</strong></td><td>${inv.batch}</td><td>${inv.marking}</td><td>${inv.mfgDate}</td><td>${inv.pack} (${inv.minPack.toLocaleString()})</td><td><strong>${inv.qty.toLocaleString()}</strong></td><td>${inv.locked.toLocaleString()}</td><td><strong style="color:#15803d;">${(inv.qty-inv.locked).toLocaleString()}</strong></td><td>${inv.urgent?'<span class="tag tag-red">紧急库存</span>':'<span class="tag tag-gray">常规</span>'}</td></tr>`).join('')}</tbody>
+      </table>` : st.invTab==='in' ? `<table class="p-table">
+        <thead><tr><th>入库单号</th><th>来源单号</th><th>物料</th><th>批次</th><th>数量</th><th>库位</th><th>状态</th></tr></thead>
+        <tbody>${st.inbounds.map(i=>`<tr><td>${i.inNo}</td><td>${i.sourceNo}</td><td><strong>${i.name}</strong></td><td>${i.batch}</td><td style="color:#15803d;font-weight:700;">+${i.qty.toLocaleString()}</td><td>${i.location}</td><td>${stTag(i.status)}</td></tr>`).join('')}</tbody>
+      </table>` : `<table class="p-table">
+        <thead><tr><th>出库单号</th><th>来源单号</th><th>客户</th><th>物料</th><th>批次</th><th>数量</th><th>状态</th></tr></thead>
+        <tbody>${st.outbounds.map(o=>`<tr><td>${o.outNo}</td><td>${o.sourceNo}</td><td>${o.customer}</td><td><strong>${o.name}</strong></td><td>${o.batch}</td><td style="color:#cf1322;font-weight:700;">-${o.qty.toLocaleString()}</td><td>${stTag(o.status)}</td></tr>`).join('')}</tbody>
+      </table>`}</div>
+    </div>`;
+  }
+
+  /* ---- 6. 出纳管理 (2) ---- */
+  if (r === 'cash-pay') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">支付操作</h3><span class="p-sub">出纳针对已审付款单登记实际打款</span></div></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>付款单号</th><th>供应商</th><th>申请日期</th><th>申请金额</th><th>已付金额</th><th>未付余额</th><th>付款状态</th><th>操作</th></tr></thead>
+        <tbody>${st.payments.map(p=>`<tr><td><strong>${p.payNo}</strong></td><td>${p.supplier}</td><td>${p.date}</td><td>¥${p.applyAmt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td style="color:#15803d;font-weight:700;">¥${p.paidAmt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td style="color:#cf1322;font-weight:700;">¥${(p.applyAmt-p.paidAmt).toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td>${stTag(p.status)}</td><td>${p.paidAmt<p.applyAmt?`<button class="p-btn p-btn-xs p-btn-primary" onclick="payBalance(${p.id})">登记打款结清</button>`:'<span class="p-sub">已结清</span>'}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'cash-rec') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">收款登记</h3><span class="p-sub">出纳确认客户实际回款到账并自动核销应收</span></div></div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>收款单号</th><th>客户</th><th>申请日期</th><th>应收金额</th><th>实收金额</th><th>未收余额</th><th>收款状态</th><th>操作</th></tr></thead>
+        <tbody>${st.receipts.map(x=>`<tr><td><strong>${x.recNo}</strong></td><td>${x.customer}</td><td>${x.date}</td><td>¥${x.applyAmt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td style="color:#15803d;font-weight:700;">¥${x.receivedAmt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td style="color:#cf1322;font-weight:700;">¥${(x.applyAmt-x.receivedAmt).toLocaleString('zh-CN',{minimumFractionDigits:2})}</td><td>${stTag(x.status)}</td><td>${x.receivedAmt<x.applyAmt?`<button class="p-btn p-btn-xs p-btn-primary" onclick="receiveBalance(${x.id})">确认收款到账</button>`:'<span class="p-sub">已收齐</span>'}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+
+  /* ---- 7. 报表管理 (4) ---- */
+  if (r === 'rpt-sales') {
+    const d = { today: ['3 笔','¥32,900','2 单','¥18,500','¥7,400','¥6,420'], month: ['28 笔','¥486,200','24 单','¥412,800','¥24,600','¥158,400'], year: ['312 笔','¥6,240,000','298 单','¥5,890,000','¥64,200','¥2,180,000'] }[st.rptSalesRange];
+    const lbl = { today: '今日', month: '本月', year: '本年' }[st.rptSalesRange];
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">销售报表</h3><div class="p-pills"><button class="${st.rptSalesRange==='today'?'active':''}" onclick="st.rptSalesRange='today';renderErp()">今天</button><button class="${st.rptSalesRange==='month'?'active':''}" onclick="st.rptSalesRange='month';renderErp()">本月</button><button class="${st.rptSalesRange==='year'?'active':''}" onclick="st.rptSalesRange='year';renderErp()">本年</button></div></div></div>
+      <div class="kpi-row-4">
+        <div class="kpi-card-light"><div class="k">${lbl}接单</div><div class="v">${d[0]}</div><div class="s">金额 ${d[1]}</div></div>
+        <div class="kpi-card-light k-blue"><div class="k">${lbl}出货</div><div class="v">${d[2]}</div><div class="s">出货金额 ${d[3]}</div></div>
+        <div class="kpi-card-light k-red"><div class="k">逾期未出货</div><div class="v">${d[4]}</div><div class="s">交期已到仍有未出库</div></div>
+        <div class="kpi-card-light k-gold"><div class="k">${lbl}盈利</div><div class="v">${d[5]}</div><div class="s">销售价 − 采购均价成本</div></div>
+      </div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>发货月份</th><th>合同号</th><th>客户名称</th><th>业务员</th><th>销售单号</th><th>商品名称</th><th>含税单价</th><th>价税合计</th><th>订单已收</th><th>订单未收</th></tr></thead>
+        <tbody>
+          <tr><td>2026-12</td><td>HT-SO-2026121501</td><td>深圳XXX科技有限公司</td><td>销售员A</td><td>SO202612150001</td><td>IC-3328 降压电源芯片</td><td>¥1.85</td><td><strong>¥18,500.00</strong></td><td style="color:#15803d;">¥11,100.00</td><td style="color:#cf1322;">¥7,400.00</td></tr>
+          <tr><td>2026-12</td><td>HT-SO-2026121602</td><td>苏州XXX汽车电子有限公司</td><td>销售员A</td><td>SO202612160002</td><td>PM-9512 锂电保护芯片</td><td>¥0.48</td><td><strong>¥14,400.00</strong></td><td>¥0.00</td><td style="color:#cf1322;">¥14,400.00</td></tr>
+        </tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'rpt-po') {
+    const d = { today: ['2 张','¥20,200','1 张','¥6,400'], month: ['19 张','¥326,400','4 张','¥58,600'], year: ['218 张','¥3,840,000','26 张','¥412,000'] }[st.rptPoRange];
+    const lbl = { today: '今日', month: '本月', year: '本年' }[st.rptPoRange];
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">采购报表</h3><div class="p-pills"><button class="${st.rptPoRange==='today'?'active':''}" onclick="st.rptPoRange='today';renderErp()">今天</button><button class="${st.rptPoRange==='month'?'active':''}" onclick="st.rptPoRange='month';renderErp()">本月</button><button class="${st.rptPoRange==='year'?'active':''}" onclick="st.rptPoRange='year';renderErp()">本年</button></div></div></div>
+      <div class="kpi-row-4" style="grid-template-columns:repeat(2,1fr);">
+        <div class="kpi-card-light k-blue"><div class="k">${lbl}采购单</div><div class="v">${d[0]}</div><div class="s">采购总金额 ${d[1]}</div></div>
+        <div class="kpi-card-light k-red"><div class="k">${lbl}紧急采购</div><div class="v">${d[2]}</div><div class="s">紧急采购金额 ${d[3]}</div></div>
+      </div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>采购单号</th><th>供应商</th><th>下单日期</th><th>总金额</th><th>审批状态</th><th>是否紧急</th></tr></thead>
+        <tbody>${st.purchases.map(p=>`<tr><td><strong>${p.poNo}</strong></td><td>${p.supplier}</td><td>${p.date}</td><td><strong>¥${p.amount.toLocaleString('zh-CN',{minimumFractionDigits:2})}</strong></td><td>${stTag(p.auditStatus)}</td><td>${p.urgent?'<span class="tag tag-red">紧急采购</span>':'<span class="tag tag-gray">常规</span>'}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'rpt-inv') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">库存报表</h3><div class="p-pills"><button class="${st.invRptMode==='product'?'active':''}" onclick="st.invRptMode='product';renderErp()">按商品</button><button class="${st.invRptMode==='loc'?'active':''}" onclick="st.invRptMode='loc';renderErp()">按库位</button></div></div><button class="p-btn p-btn-ai" onclick="openAiAdviceModal('库存库龄报表')">💡 智能分析建议</button></div>
+      <div class="kpi-row-5">
+        <div class="kpi-card-light"><div class="k">库存总价值</div><div class="v">¥343K</div><div class="s">在库合计</div></div>
+        <div class="kpi-card-light k-green"><div class="k">不满一年</div><div class="v">¥248K</div><div class="s">周转正常</div></div>
+        <div class="kpi-card-light k-gold"><div class="k">1–2 年</div><div class="v">¥62K</div><div class="s">关注消化</div></div>
+        <div class="kpi-card-light k-red"><div class="k">＞2 年</div><div class="v">¥18.6K</div><div class="s">积压风险</div></div>
+        <div class="kpi-card-light k-blue"><div class="k">紧急库存</div><div class="v">¥13.8K</div><div class="s">催货入库未出</div></div>
+      </div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>${st.invRptMode==='product'?'商品名称':'库位'}</th><th>仓库</th><th>批次号</th><th>当前数量</th><th>可用数量</th><th>库龄分档</th><th>紧急库存</th></tr></thead>
+        <tbody>${st.inventory.map((inv,i)=>`<tr><td><strong>${st.invRptMode==='product'?inv.name:inv.loc}</strong></td><td>${inv.wh}</td><td>${inv.batch}</td><td>${inv.qty.toLocaleString()}</td><td><strong style="color:#15803d;">${(inv.qty-inv.locked).toLocaleString()}</strong></td><td>${i===2?'<span class="tag tag-orange">1–2年</span>':'<span class="tag tag-green">不满一年</span>'}</td><td>${inv.urgent?'<span class="tag tag-red">紧急</span>':'<span class="tag tag-gray">常规</span>'}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  if (r === 'rpt-profit') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">进销毛利对比（按商品）</h3><span class="p-sub">2026-11-17 ~ 2026-12-17</span></div><button class="p-btn p-btn-ai" onclick="openAiAdviceModal('进销毛利对比（按商品）')">💡 智能分析建议</button></div>
+      <div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:22px;font-size:13.5px;">
+        <span>采购总额：<strong>¥ 129,400.00</strong></span>
+        <span>销售总额：<strong style="color:var(--ant-blue);">¥ 213,500.00</strong></span>
+        <span>毛利总额：<strong style="color:#15803d;">¥ 84,100.00（综合毛利率 39.39%）</strong></span>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-box"><h4>采购 vs 销售（分组柱状图）</h4>
+          <svg viewBox="0 0 380 140" style="width:100%;height:140px;display:block;">
+            <line x1="32" y1="116" x2="365" y2="116" stroke="#e5e7eb"/>
+            <rect x="64" y="50" width="28" height="66" rx="4" fill="#93c5fd"/><rect x="96" y="20" width="28" height="96" rx="4" fill="#1677ff"/>
+            <text x="94" y="132" text-anchor="middle" font-size="11" fill="#4b5563">IC-3328</text>
+            <rect x="174" y="68" width="28" height="48" rx="4" fill="#93c5fd"/><rect x="206" y="40" width="28" height="76" rx="4" fill="#1677ff"/>
+            <text x="204" y="132" text-anchor="middle" font-size="11" fill="#4b5563">PM-9512</text>
+            <rect x="284" y="88" width="28" height="28" rx="4" fill="#93c5fd"/><rect x="316" y="74" width="28" height="42" rx="4" fill="#1677ff"/>
+            <text x="314" y="132" text-anchor="middle" font-size="11" fill="#4b5563">D2835蓝灯</text>
+          </svg>
+        </div>
+        <div class="chart-box"><h4>毛利占比（环图）</h4>
+          <div style="display:flex;align-items:center;gap:16px;margin-top:6px;">
+            <svg viewBox="0 0 120 120" style="width:112px;height:112px;flex-shrink:0;">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#e5e7eb" stroke-width="18"/>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#1677ff" stroke-width="18" stroke-dasharray="152 276" transform="rotate(-90 60 60)"/>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#10b981" stroke-width="18" stroke-dasharray="88 276" stroke-dashoffset="-152" transform="rotate(-90 60 60)"/>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="36 276" stroke-dashoffset="-240" transform="rotate(-90 60 60)"/>
+              <text x="60" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">39.4%</text>
+            </svg>
+            <div style="font-size:12.5px;display:flex;flex-direction:column;gap:6px;">
+              <div><span style="color:#1677ff;">●</span> IC-3328：<strong>55.1%</strong></div>
+              <div><span style="color:#10b981;">●</span> PM-9512：<strong>31.8%</strong></div>
+              <div><span style="color:#f59e0b;">●</span> D2835蓝灯：<strong>13.1%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="p-table-wrap"><table class="p-table">
+        <thead><tr><th>商品编码</th><th>商品名称</th><th>采购总额</th><th>销售总额</th><th>毛利总额</th><th>毛利率</th></tr></thead>
+        <tbody>
+          <tr><td>CC00001</td><td><strong>IC-3328 降压电源芯片</strong></td><td>¥68,500.00</td><td>¥114,800.00</td><td style="color:#15803d;font-weight:700;">¥46,300.00</td><td><span class="tag tag-green">40.33%</span></td></tr>
+          <tr><td>CC00002</td><td><strong>PM-9512 锂电保护芯片</strong></td><td>¥42,100.00</td><td>¥68,850.00</td><td style="color:#15803d;font-weight:700;">¥26,750.00</td><td><span class="tag tag-green">38.85%</span></td></tr>
+          <tr><td>EE00001</td><td><strong>贴片D2835蓝灯-0.1W</strong></td><td>¥18,800.00</td><td>¥29,850.00</td><td style="color:#15803d;font-weight:700;">¥11,050.00</td><td><span class="tag tag-blue">37.02%</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>`;
+  }
+
+  /* ---- 8. 审批管理 (1) ---- */
+  if (r === 'approval') {
+    return `<div class="p-card">
+      <div class="p-toolbar"><div class="p-toolbar-left"><h3 class="p-title">审批列表</h3><div class="p-pills"><button class="${st.approvalTab==='pending'?'active':''}" onclick="st.approvalTab='pending';renderErp()">待审核 (${st.approvalsPending.length})</button><button class="${st.approvalTab==='done'?'active':''}" onclick="st.approvalTab='done';renderErp()">已处理 (${st.approvalsDone.length})</button></div></div></div>
+      <div class="p-table-wrap">${st.approvalTab==='pending' ? `<table class="p-table">
+        <thead><tr><th>单据类型</th><th>单据编号</th><th>摘要</th><th>发起人</th><th>发起时间</th><th>当前节点</th><th>操作</th></tr></thead>
+        <tbody>${st.approvalsPending.length ? st.approvalsPending.map(a=>`<tr><td><span class="tag tag-blue">${a.docType}</span></td><td><strong>${a.docNo}</strong></td><td>${a.summary}</td><td>${a.creator}</td><td>${a.time}</td><td>${a.node}</td><td><button class="p-btn p-btn-xs p-btn-primary" onclick="handleApproval(${a.id},true)">通过</button> <button class="p-btn p-btn-xs p-btn-danger" onclick="handleApproval(${a.id},false)">驳回</button></td></tr>`).join('') : `<tr><td colspan="7" style="text-align:center;color:#9ca3af;padding:22px;">当前待办已全部处理完毕！可在采购单/销售单新建测试新审批。</td></tr>`}</tbody>
+      </table>` : `<table class="p-table">
+        <thead><tr><th>单据类型</th><th>单据编号</th><th>审批流水号</th><th>发起人</th><th>我的操作</th><th>意见</th><th>处理时间</th></tr></thead>
+        <tbody>${st.approvalsDone.map(a=>`<tr><td><span class="tag tag-gray">${a.docType}</span></td><td><strong>${a.docNo}</strong></td><td>${a.flowNo}</td><td>${a.creator}</td><td>${stTag(a.action)}</td><td>${a.comment}</td><td>${a.handleTime}</td></tr>`).join('')}</tbody>
+      </table>`}</div>
+    </div>`;
+  }
+  return '';
+}
+
+/* =========================================================
+   2. SIMULATOR INTERACTIONS & MODALS
+   ========================================================= */
+function openErpModal(title, body, footer) {
+  document.getElementById('erpModalTitle').textContent = title;
+  document.getElementById('erpModalBody').innerHTML = body;
+  document.getElementById('erpModalFooter').innerHTML = footer;
+  document.getElementById('erpModalMask').classList.add('open');
+}
+function closeErpModal() { document.getElementById('erpModalMask').classList.remove('open'); }
+
+function openEditCompanyModal() {
+  openErpModal('编辑公司信息', `
+    <div class="p-form-grid">
+      <div class="p-field"><label>公司名称</label><input id="fCoName" value="${st.company.name}"/></div>
+      <div class="p-field"><label>联系人</label><input id="fCoContact" value="${st.company.contact}"/></div>
+      <div class="p-field"><label>联系电话</label><input id="fCoPhone" value="${st.company.phone}"/></div>
+      <div class="p-field"><label>公司地址</label><input id="fCoAddr" value="${st.company.address}"/></div>
+    </div>
+  `, `<button class="p-btn" onclick="closeErpModal()">取消</button><button class="p-btn p-btn-primary" onclick="st.company.name=document.getElementById('fCoName').value;st.company.contact=document.getElementById('fCoContact').value;closeErpModal();renderErp();showToast('公司信息已更新')">保存</button>`);
+}
+
+function openAddProductModal() {
+  openErpModal('新增物料', `<div class="p-form-grid">
+    <div class="p-field"><label>物料类型</label><select id="fPCat"><option value="芯片">芯片 (CC)</option><option value="电子元件">电子元件 (EE)</option></select></div>
+    <div class="p-field"><label>物料名称</label><input id="fPName" value="MOS-4407 场效应管"/></div>
+    <div class="p-field"><label>规格</label><input id="fPSpec" value="30V/12A"/></div>
+    <div class="p-field"><label>封装</label><input id="fPPkg" value="SOP-8"/></div>
+  </div>`, `<button class="p-btn" onclick="closeErpModal()">取消</button><button class="p-btn p-btn-primary" onclick="submitAddProduct()">保存</button>`);
+}
+function submitAddProduct() {
+  const cat = document.getElementById('fPCat').value;
+  const code = (cat==='芯片'?'CC':'EE') + String(st.products.length+1).padStart(5,'0');
+  st.products.unshift({ id: Date.now(), code, name: document.getElementById('fPName').value||'新物料', cat, unit:'颗', spec: document.getElementById('fPSpec').value, pkg: document.getElementById('fPPkg').value, brand:'DEMO-IC', desc:'演示', status:'启用', date:'2026-12-17' });
+  closeErpModal(); renderErp(); showToast(`已新增物料 ${code}`);
+}
+
+function openAddSupplierModal() {
+  openErpModal('新增供应商', `<div class="p-form-grid">
+    <div class="p-field"><label>供应商名称 *</label><input id="fSupName" value="杭州XXX半导体有限公司"/></div>
+    <div class="p-field"><label>分类</label><input id="fSupCat" value="原厂直供"/></div>
+    <div class="p-field"><label>联系人</label><input id="fSupC" value="林经理"/></div>
+    <div class="p-field"><label>联系电话</label><input id="fSupP" value="138****6655"/></div>
+  </div>`, `<button class="p-btn" onclick="closeErpModal()">取消</button><button class="p-btn p-btn-primary" onclick="st.suppliers.unshift({id:Date.now(),code:'SUP00'+(st.suppliers.length+1),name:document.getElementById('fSupName').value,cat:document.getElementById('fSupCat').value,contact:document.getElementById('fSupC').value,phone:document.getElementById('fSupP').value,email:'-',address:'杭州市XX高新区',enabled:true,date:'2026-12-17'});closeErpModal();renderErp();showToast('已新增供应商')">保存</button>`);
+}
+
+function openAddCustomerModal() {
+  openErpModal('客户新增（含授信与结算配置）', `
+    <div class="p-section-bar">基本信息</div>
+    <div class="p-form-grid">
+      <div class="p-field"><label>客户名称 *</label><input id="fCusName" value="杭州XXX智能科技有限公司"/></div>
+      <div class="p-field"><label>客户分类</label><input id="fCusCat" value="工控大客户"/></div>
+      <div class="p-field"><label>联系人</label><input id="fCusC" value="孙总"/></div>
+      <div class="p-field"><label>联系电话</label><input id="fCusP" value="139****3322"/></div>
+    </div>
+    <div class="p-section-bar">客户授信与结算设置</div>
+    <div class="p-form-grid">
+      <div class="p-field"><label>客户授信管理设置</label><select id="fCusCr"><option>有授信 (¥30万)</option><option>无授信</option></select></div>
+      <div class="p-field"><label>结算方式</label><select id="fCusSt"><option>月结30天</option><option>款到发货</option><option>月结60天</option></select></div>
+    </div>
+  `, `<button class="p-btn" onclick="closeErpModal()">取消</button><button class="p-btn p-btn-primary" onclick="st.customers.unshift({id:Date.now(),code:'CUS00'+(st.customers.length+1),name:document.getElementById('fCusName').value,cat:document.getElementById('fCusCat').value,contact:document.getElementById('fCusC').value,phone:document.getElementById('fCusP').value,credit:document.getElementById('fCusCr').value,settle:document.getElementById('fCusSt').value,sales:'销售员A',address:'杭州市XX科技园',status:'启用',date:'2026-12-17'});closeErpModal();renderErp();showToast('已新增客户及授信/结算配置')">保存</button>`);
+}
+
+function openAddPoModal() {
+  openErpModal('新增采购单（自动推送至审批列表）', `<div class="p-form-grid">
+    <div class="p-field"><label>供应商 *</label><select id="fPoSup">${st.suppliers.map(s=>`<option>${s.name}</option>`).join('')}</select></div>
+    <div class="p-field"><label>采购物料 *</label><select id="fPoProd">${st.products.map((p,i)=>`<option value="${i}">${p.code} · ${p.name}</option>`).join('')}</select></div>
+    <div class="p-field"><label>数量 *</label><input type="number" id="fPoQty" value="10000"/></div>
+    <div class="p-field"><label>含税单价 *</label><input type="number" step="0.01" id="fPoPrice" value="1.10"/></div>
+  </div>`, `<button class="p-btn" onclick="closeErpModal()">取消</button><button class="p-btn p-btn-primary" onclick="submitAddPo()">保存并提交审批</button>`);
+}
+function submitAddPo() {
+  const sup = document.getElementById('fPoSup').value;
+  const p = st.products[Number(document.getElementById('fPoProd').value)];
+  const qty = Number(document.getElementById('fPoQty').value)||10000;
+  const price = Number(document.getElementById('fPoPrice').value)||1.1;
+  const amt = qty * price;
+  const poNo = 'PO20261217000' + (st.purchases.length + 1);
+  st.purchases.unshift({ id:Date.now(), poNo, contractNo:'HT-'+poNo, supplier:sup, date:'2026-12-17', amount:amt, auditStatus:'待审核', applyInStatus:'未申请', actualInStatus:'未入库', creator:'演示管理员', urgent:false, payMethod:'月结30天', items:[{code:p.code,name:p.name,pkg:p.pkg,qty,price,amt}] });
+  st.approvalsPending.unshift({ id:Date.now()+1, docType:'采购单', docNo:poNo, flowNo:'WF-1217-0'+(st.approvalsPending.length+2), creator:'演示管理员', time:'2026-12-17 15:40', node:'采购主管审批', summary:`${sup} · ¥${amt.toLocaleString('zh-CN',{minimumFractionDigits:2})}` });
+  closeErpModal(); renderErp(); showToast(`采购单 ${poNo} 已提交，请到「审批管理 → 审批列表」审批！`);
+}
+
+function openPoDetailModal(id) {
+  const p = st.purchases.find(x=>x.id===id); if(!p) return;
+  openErpModal(`采购订单 · ${p.poNo}`, `
+    <div class="p-section-bar">基本信息</div>
+    <div class="p-meta-grid">
+      <div><span class="k">采购单号：</span><span class="v">${p.poNo}</span></div>
+      <div><span class="k">合同号：</span><span class="v">${p.contractNo}</span></div>
+      <div><span class="k">供应商：</span><span class="v">${p.supplier}</span></div>
+      <div><span class="k">结算方式：</span><span class="v">${p.payMethod}</span></div>
+      <div><span class="k">审批状态：</span>${stTag(p.auditStatus)}</div>
+      <div><span class="k">入库状态：</span>${stTag(p.actualInStatus)}</div>
+    </div>
+    <div class="p-section-bar">物料信息</div>
+    <div class="p-table-wrap"><table class="p-table" style="min-width:480px;"><thead><tr><th>编码</th><th>名称</th><th>封装</th><th>数量</th><th>单价</th><th>金额</th></tr></thead><tbody>${p.items.map(it=>`<tr><td>${it.code}</td><td><strong>${it.name}</strong></td><td>${it.pkg}</td><td>${it.qty.toLocaleString()}</td><td>¥${it.price}</td><td><strong>¥${it.amt.toLocaleString('zh-CN',{minimumFractionDigits:2})}</strong></td></tr>`).join('')}</tbody></table></div>
+  `, `<button class="p-btn p-btn-primary" onclick="closeErpModal()">关闭</button>`);
+}
+
+function openAddSoModal() {
+  openErpModal('新增销售单（同步写入 Backlog 与审批列表）', `<div class="p-form-grid">
+    <div class="p-field"><label>客户 *</label><select id="fSoCust">${st.customers.map(c=>`<option>${c.name}</option>`).join('')}</select></div>
+    <div class="p-field"><label>销售物料 *</label><select id="fSoProd">${st.products.map((p,i)=>`<option value="${i}">${p.name} (${p.pkg})</option>`).join('')}</select></div>
+    <div class="p-field"><label>数量 *</label><input type="number" id="fSoQty" value="5000"/></div>
+    <div class="p-field"><label>含税单价 *</label><input type="number" step="0.01" id="fSoPrice" value="1.85"/></div>
+  </div>`, `<button class="p-btn" onclick="closeErpModal()">取消</button><button class="p-btn p-btn-primary" onclick="submitAddSo()">保存并提交审批</button>`);
+}
+function submitAddSo() {
+  const cust = document.getElementById('fSoCust').value;
+  const p = st.products[Number(document.getElementById('fSoProd').value)];
+  const qty = Number(document.getElementById('fSoQty').value)||5000;
+  const price = Number(document.getElementById('fSoPrice').value)||1.85;
+  const amt = qty*price;
+  const soNo = 'SO20261217000' + (st.sales.length + 1);
+  st.sales.unshift({ id:Date.now(), soNo, contractNo:'HT-'+soNo, customer:cust, date:'2026-12-17', amount:amt, auditStatus:'待审核', applyOutStatus:'未申请', actualOutStatus:'未出库', creator:'演示管理员', code:p.code, model:p.name, pkg:p.pkg, qty, price });
+  st.backlogs.unshift({ id:Date.now()+1, orderDate:'2026-12-17', customer:cust, model:p.name.split(' ')[0], pkg:p.pkg, unshipped:qty, ord:'2027-01-20', crd:'2027-01-20', osd:'2027-01-20', csd:'2027-01-20', delayDays:0, sales:'演示管理员', outStatus:'未出库', soNo });
+  st.approvalsPending.unshift({ id:Date.now()+2, docType:'销售单', docNo:soNo, flowNo:'WF-1217-0'+(st.approvalsPending.length+2), creator:'演示管理员', time:'2026-12-17 15:42', node:'销售总监审批', summary:`${cust} · ¥${amt.toLocaleString('zh-CN',{minimumFractionDigits:2})}` });
+  closeErpModal(); renderErp(); showToast(`销售单 ${soNo} 已提交，已同步写入 Backlog 与审批列表！`);
+}
+
+function createOutboundFromSo(id) {
+  const s = st.sales.find(x=>x.id===id); if(!s) return;
+  const outNo = 'OUT20261217000' + (st.outbounds.length + 1);
+  st.outbounds.unshift({ id:Date.now(), outNo, type:'销售出库', sourceNo:s.soNo, contractNo:s.contractNo, customer:s.customer, warehouse:'WH0001 商品良品仓上海库', status:'未核验', date:'2026-12-17', code:s.code, name:s.model, qty:Math.min(2000, s.qty), batch:'LOT261215B', location:'A-02-01' });
+  s.applyOutStatus = '已申请';
+  openRoute('wh-out');
+  showToast(`已由 ${s.soNo} 生成出库申请 ${outNo}，请在此核验出库！`);
+}
+
+function verifyInbound(id) {
+  const i = st.inbounds.find(x=>x.id===id); if(!i || i.status==='已核验') return;
+  i.status = '已核验';
+  st.inventory.unshift({ id:Date.now(), wh:i.warehouse, loc:i.location, code:i.code, name:i.name, batch:i.batch, marking:i.marking, mfgDate:'2026-12-10', pack:'编带卷盘', minPack:2000, qty:i.qty, locked:0, urgent:false, partner:i.supplier, contractNo:i.contractNo });
+  const po = st.purchases.find(p=>p.poNo===i.sourceNo); if(po) po.actualInStatus='已全部入库';
+  openRoute('wh-inv');
+  showToast(`入库单 ${i.inNo} 核验成功！实时库存已增加 ${i.qty.toLocaleString()} 颗（批次 ${i.batch}）`);
+}
+
+function verifyOutbound(id) {
+  const o = st.outbounds.find(x=>x.id===id); if(!o || o.status==='已核验') return;
+  o.status = '已核验';
+  const inv = st.inventory.find(x=>x.code===o.code);
+  if (inv) inv.qty = Math.max(0, inv.qty - o.qty);
+  openRoute('wh-inv');
+  showToast(`出库单 ${o.outNo} 核验出库成功！库存已自动扣减 ${o.qty.toLocaleString()} 颗`);
+}
+
+function payBalance(id) { const p=st.payments.find(x=>x.id===id); if(!p)return; p.paidAmt=p.applyAmt; p.status='已付清'; renderErp(); showToast(`付款单 ${p.payNo} 已完成打款结清！`); }
+function receiveBalance(id) { const r=st.receipts.find(x=>x.id===id); if(!r)return; r.receivedAmt=r.applyAmt; r.status='已收齐'; renderErp(); showToast(`收款单 ${r.recNo} 已确认收款到账！`); }
+
+function handleApproval(id, pass) {
+  const idx = st.approvalsPending.findIndex(x=>x.id===id); if(idx<0) return;
+  const item = st.approvalsPending.splice(idx,1)[0];
+  st.approvalsDone.unshift({ ...item, action: pass?'通过':'驳回', comment: pass?'同意执行':'请核对单价后重提', handleTime:'2026-12-17 15:45' });
+  const po = st.purchases.find(p=>p.poNo===item.docNo); if(po) po.auditStatus = pass?'已通过':'已驳回';
+  const so = st.sales.find(s=>s.soNo===item.docNo); if(so) so.auditStatus = pass?'已通过':'已驳回';
+  renderErp(); showToast(`单据 ${item.docNo} 已${pass?'审批通过':'驳回'}，原单状态已同步更新！`);
+}
+
+function openAiAdviceModal(scene) {
+  openErpModal(`${scene} · 智能分析建议`, `
+    <div style="background:#f0f7ff;border:1px solid #bae0ff;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#1e3a8a;">
+      系统自动提取当前报表汇总指标与商品样本交由 AI 生成经营建议。
+    </div>
+    <div class="p-field" style="margin-bottom:12px;"><label>您的问题（选填）</label><textarea rows="2">请结合毛利率、库龄与延期订单给出下周优先经营动作。</textarea></div>
+    <div id="aiResultBox" style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:13px;font-size:13px;line-height:1.75;">点击「生成建议」实时体验 AI 经营参谋分析输出。</div>
+  `, `<button class="p-btn" onclick="closeErpModal()">关闭</button><button class="p-btn p-btn-primary" onclick="runAiDiag()">✨ 生成建议</button>`);
+}
+function runAiDiag() {
+  const box = document.getElementById('aiResultBox');
+  box.innerHTML = '<span style="color:#1677ff;font-weight:700;">正在结合进销毛利与库龄明细生成分析…</span>';
+  setTimeout(() => {
+    box.innerHTML = `<b>📊 AI 经营诊断报告（模拟）</b><ol style="margin:6px 0 0;padding-left:18px;"><li><b>高毛利核心款（IC-3328）</b>：毛利率 40.33%、贡献 55.1% 毛利，当前有 1 笔延期 6 天订单，建议优先锁定新入库批次发运。</li><li><b>长库龄去化</b>：1–2 年及 ＞2 年库存占 23.6%，建议对慢周转贴片元件做阶梯促销回笼资金。</li><li><b>应收催收</b>：当前部分收款客户未收余额 ¥21,800，建议结合月结对账单跟进回款。</li></ol>`;
+  }, 550);
+}
+
+/* =========================================================
+   3. BOSS V2 INTERACTIVE COCKPIT (Sales & Purchase Range + Drilldown)
+   ========================================================= */
+(function initBossCockpit() {
+  const sCards = document.querySelectorAll('#v2SalesCards .dkpi');
+  const sDrills = { orders: document.getElementById('drill-orders'), ship: document.getElementById('drill-ship'), late: document.getElementById('drill-late'), profit: document.getElementById('drill-profit') };
+  sCards.forEach(c => c.addEventListener('click', () => {
+    sCards.forEach(x => x.setAttribute('aria-pressed', x===c?'true':'false'));
+    Object.entries(sDrills).forEach(([k, el]) => el.classList.toggle('hide', k !== c.dataset.panel));
+  }));
+
+  const sRanges = {
+    day: { t:'今日销售', chip:'按天 · 示意', dt:'2026-12-17', lead:'看今天接了几单、出了多少货、金额多少。点数字可下钻看明细，也可以按月看、按年看。', ol:'今日接单', ov:'12 <small>笔</small>', od:'金额 ¥186,400', sl:'今日出货', sv:'9 <small>单</small>', sd:'出货金额 ¥142,800', pl:'今日盈利', pv:'¥38,620', oh:'今日接单明细', sh:'今日出货明细', ph:'今日盈利提示', pm:'今天出货盈利 <b style="color:var(--gold);font-size:20px;">¥38,620</b>' },
+    month: { t:'本月销售', chip:'按月 · 示意', dt:'2026-12', lead:'看这个月接了几单、出了多少货、金额多少。点数字可下钻看明细。', ol:'本月接单', ov:'186 <small>笔</small>', od:'金额 ¥3,120,000', sl:'本月出货', sv:'164 <small>单</small>', sd:'出货金额 ¥2,840,000', pl:'本月盈利', pv:'¥684,500', oh:'本月接单明细', sh:'本月出货明细', ph:'本月盈利提示', pm:'本月出货盈利 <b style="color:var(--gold);font-size:20px;">¥684,500</b>' },
+    year: { t:'本年销售', chip:'按年 · 示意', dt:'2026', lead:'看今年累计接了几单、出了多少货、总盈利多少。点数字可下钻看明细。', ol:'本年接单', ov:'2,140 <small>笔</small>', od:'金额 ¥38,600,000', sl:'本年出货', sv:'1,980 <small>单</small>', sd:'出货金额 ¥35,400,000', pl:'本年盈利', pv:'¥8,420,000', oh:'本年接单明细', sh:'本年出货明细', ph:'本年盈利提示', pm:'今年出货盈利 <b style="color:var(--gold);font-size:20px;">¥8,420,000</b>' }
+  };
+  document.querySelectorAll('[data-sales-range]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-sales-range]').forEach(b => b.classList.toggle('on', b===btn));
+    const r = sRanges[btn.dataset.salesRange];
+    document.getElementById('v2-sales-title').textContent = r.t;
+    document.getElementById('v2-sales-chip').textContent = r.chip;
+    document.getElementById('v2-sales-date').textContent = r.dt;
+    document.getElementById('v2-sales-lead').textContent = r.lead;
+    document.getElementById('s-ord-l').textContent = r.ol; document.getElementById('s-ord-v').innerHTML = r.ov; document.getElementById('s-ord-d').textContent = r.od;
+    document.getElementById('s-ship-l').textContent = r.sl; document.getElementById('s-ship-v').innerHTML = r.sv; document.getElementById('s-ship-d').textContent = r.sd;
+    document.getElementById('s-prf-l').textContent = r.pl; document.getElementById('s-prf-v').textContent = r.pv;
+    document.getElementById('dh-orders').innerHTML = r.oh + ' <span>（示意）</span>';
+    document.getElementById('dh-ship').innerHTML = r.sh + ' <span>（示意）</span>';
+    document.getElementById('dh-profit').innerHTML = r.ph + ' <span>（示意）</span>';
+    document.getElementById('dh-profit-main').innerHTML = r.pm;
+  }));
+
+  let poRange = 'day', poKey = 'req';
+  const poData = {
+    day: { t:'今日采购', chip:'按天 · 示意', dt:'2026-12-17', rl:'今日申购单', rv:'3 <small>张</small>', rd:'申请金额 ¥54,800', pl:'今日采购单', pv:'7 <small>张</small>', pd:'采购金额 ¥268,900', ul:'今日紧急采购单', uv:'2 <small>张</small>', ud:'紧急采购金额 ¥58,600',
+      req: { h:'今日申购单明细', cols:['申购单','物料','数量','供应商'], rows:[['PR-1217-01','电阻 0402','100 颗','未指定'],['PR-1217-02','电容 0603','200 颗','未指定'],['PR-1217-03','连接器','50 个','未指定']] },
+      po: { h:'今日采购单明细', cols:['采购单','供应商','金额','类型'], rows:[['PO-1217-01','北京XXX微电子','¥86,000','常规'],['PO-1217-02','上海XXX电子','¥42,500','常规'],['PO-1217-03','杭州XXX半导体','¥31,200','常规']] },
+      urgent: { h:'今日紧急采购单明细', cols:['采购单','供应商','金额','类型'], rows:[['PO-1217-08','上海XXX电子','¥36,400','紧急采购'],['PO-1217-09','北京XXX微电子','¥22,200','紧急采购']] }
+    },
+    month: { t:'本月采购', chip:'按月 · 示意', dt:'2026-12', rl:'未转采购的申购单', rv:'5 <small>张</small>', rd:'申请金额 ¥86,200', pl:'本月采购单', pv:'96 <small>张</small>', pd:'采购金额 ¥3,420,000', ul:'本月紧急采购单', uv:'11 <small>张</small>', ud:'紧急采购金额 ¥286,000',
+      req: { h:'未转采购的申购单明细', cols:['申购单','物料','数量','供应商'], rows:[['PR-1202-01','电源芯片','80 颗','未指定'],['PR-1217-01','电阻 0402','100 颗','未指定']] },
+      po: { h:'本月采购单明细', cols:['采购单','供应商','金额','类型'], rows:[['PO-1203-06','北京XXX微电子','¥128,000','由申购转入'],['PO-1216-02','上海XXX电子','¥76,400','常规']] },
+      urgent: { h:'本月紧急采购单明细', cols:['采购单','供应商','金额','类型'], rows:[['PO-1204-11','上海XXX电子','¥48,000','紧急采购'],['PO-1217-08','北京XXX微电子','¥31,500','紧急采购']] }
+    },
+    year: { t:'本年采购', chip:'按年 · 示意', dt:'2026', rl:'未转采购的申购单', rv:'8 <small>张</small>', rd:'申请金额 ¥132,000', pl:'本年采购单', pv:'1,080 <small>张</small>', pd:'采购金额 ¥36,800,000', ul:'本年紧急采购单', uv:'74 <small>张</small>', ud:'紧急采购金额 ¥2,140,000',
+      req: { h:'未转采购的申购单明细', cols:['申购单','物料','数量','供应商'], rows:[['PR-0918-02','晶振','60 颗','未指定'],['PR-1217-01','电阻 0402','100 颗','未指定']] },
+      po: { h:'本年采购单明细', cols:['采购单','供应商','金额','类型'], rows:[['PO-0312-08','北京XXX微电子','¥210,000','由申购转入'],['PO-1216-01','上海XXX电子','¥96,000','常规']] },
+      urgent: { h:'本年紧急采购单明细', cols:['采购单','供应商','金额','类型'], rows:[['PO-0415-06','上海XXX电子','¥64,000','紧急采购'],['PO-1217-08','北京XXX微电子','¥38,800','紧急采购']] }
+    }
+  };
+  function renderPoDrill() {
+    const r = poData[poRange];
+    document.getElementById('v2-po-title').textContent = r.t;
+    document.getElementById('v2-po-chip').textContent = r.chip;
+    document.getElementById('v2-po-date').textContent = r.dt;
+    document.getElementById('p-req-l').textContent = r.rl; document.getElementById('p-req-v').innerHTML = r.rv; document.getElementById('p-req-d').textContent = r.rd;
+    document.getElementById('p-po-l').textContent = r.pl; document.getElementById('p-po-v').innerHTML = r.pv; document.getElementById('p-po-d').textContent = r.pd;
+    document.getElementById('p-urg-l').textContent = r.ul; document.getElementById('p-urg-v').innerHTML = r.uv; document.getElementById('p-urg-d').textContent = r.ud;
+    const d = r[poKey];
+    document.getElementById('drill-po-box').innerHTML = `
+      <div class="drill-h">${d.h} <span>（示意）</span></div>
+      <div class="dt-row head">${d.cols.map(x=>`<span>${x}</span>`).join('')}</div>
+      ${d.rows.map(row=>`<div class="dt-row">${row.map((c,i)=>`<span class="${i===3&&c==='紧急采购'?'tag-u':''}">${c}</span>`).join('')}</div>`).join('')}
+    `;
+  }
+  document.querySelectorAll('[data-po-range]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-po-range]').forEach(b=>b.classList.toggle('on', b===btn));
+    poRange = btn.dataset.poRange; renderPoDrill();
+  }));
+  document.querySelectorAll('#v2PoCards .dkpi').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('#v2PoCards .dkpi').forEach(x=>x.setAttribute('aria-pressed', x===c?'true':'false'));
+    poKey = c.dataset.po; renderPoDrill();
+  }));
+  renderPoDrill();
+})();
+
+/* =========================================================
+   4. BOSS V2 AUTO-PLAY AI CHAT -> PO FORM FILLING
+   ========================================================= */
+(function initAiDemo() {
+  const chat = document.getElementById('ai-chat-b');
+  const blank = document.getElementById('po-blank');
+  const sheet = document.getElementById('po-sheet');
+  const replay = document.getElementById('ai-replay');
+  const steps = [
+    { who:'me', text:'下采购订单' }, { show:true },
+    { who:'ai', text:'已打开一张空白采购订单。下给哪家供应商？' },
+    { who:'me', text:'北京XXX微电子' },
+    { fill:'supplier', text:'北京XXX微电子有限公司' }, { fills:[['settle','月结30天'],['dept','采购部 / 演示管理员']] },
+    { who:'ai', text:'物料编码是哪个？' }, { who:'me', text:'3328' },
+    { who:'ai', text:'你只说了一部分。完整物料编码请选：', picks:['CC00001 · IC-3328'] },
+    { who:'me', text:'CC00001' },
+    { fill:'part', text:'CC00001' },
+    { fills:[['mname','IC-3328 降压芯片'],['brand','DEMO-IC'],['pmodel','IC-3328S'],['pkg','ESOP-8'],['unit','颗'],['stdcost','1.10'],['currency','RMB'],['tax','13.0']] },
+    { who:'ai', text:'数量是多少？' }, { who:'me', text:'12000' }, { fill:'qty', text:'12,000' },
+    { who:'ai', text:'单价用上次下单价，还是标准成本？', picks:['上次下单价 (¥1.15)','标准成本 (¥1.10)'] },
+    { who:'me', text:'用上次下单价' }, { fill:'price', text:'1.15' }, { fill:'amount', text:'¥ 13,800.00' },
+    { fills:[['pono','PO202612170009'],['contract','HT-PO-2026121709'],['orderdate','2026-12-17'],['addr','上海市XX科技园A区仓库']] },
+    { who:'ai', text:'采购订单已按刚才的对话填好。即将进入审批流，请确认。' },
+    { who:'me', text:'确定' }, { who:'ai', text:'好的，已下推至审批中心。' }
+  ];
+  let timer = null, run = 0;
+  const field = n => sheet.querySelector('[data-f="'+n+'"]');
+  function reset() {
+    chat.innerHTML = ''; blank.classList.remove('hide'); sheet.classList.add('hide');
+    sheet.querySelectorAll('[data-f]').forEach(el => { el.textContent = ''; el.classList.remove('filled'); });
+  }
+  function addBubble(s) {
+    const el = document.createElement('div');
+    el.className = 'bubble ' + (s.who==='me'?'me':'ai');
+    el.innerHTML = `<small>${s.who==='me'?'你':'AI'}</small>${s.text}` + (s.picks ? `<div class="pick">${s.picks.map(p=>`<span>${p}</span>`).join('')}</div>` : '');
+    chat.appendChild(el); chat.scrollTop = chat.scrollHeight;
+  }
+  function play() {
+    run++; const mine = run; if (timer) clearTimeout(timer); reset(); let i = 0;
+    const next = () => {
+      if (mine !== run || i >= steps.length) return;
+      const s = steps[i++];
+      if (s.show) { blank.classList.add('hide'); sheet.classList.remove('hide'); timer = setTimeout(next, 550); return; }
+      if (s.fills) { s.fills.forEach(([k,v])=>{ const el=field(k); if(el){ el.textContent=v; el.classList.add('filled'); }}); timer = setTimeout(next, 450); return; }
+      if (s.fill) { const el=field(s.fill); if(el){ el.textContent=s.text; el.classList.add('filled'); } timer = setTimeout(next, 450); return; }
+      addBubble(s); timer = setTimeout(next, 750);
+    };
+    timer = setTimeout(next, 300);
+  }
+  replay.addEventListener('click', play);
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: 0.25 });
+  io.observe(document.getElementById('ai-demo'));
+})();
+
+/* Utilities */
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = Math.min(100, Math.max(0, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100)) + '%';
+});
+const menuBtn = document.getElementById('menuBtn'), mDrawer = document.getElementById('mDrawer');
+menuBtn.addEventListener('click', () => mDrawer.classList.toggle('open'));
+mDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mDrawer.classList.remove('open')));
+
+renderErp();
+</script>
+</body>
+</html>
